@@ -19,7 +19,7 @@ export function Spinner({
   const t = useTranslations("common");
   const { brandSpinner } = useCui();
   const shared = {
-    className: cn('animate-spin text-slate-400', className),
+    className: cn('animate-spin text-subtle', className),
     xmlns: 'http://www.w3.org/2000/svg',
     fill: 'none',
     'aria-label': t("loading"),

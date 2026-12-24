@@ -22,12 +22,12 @@ export function KeyValueList({ entries, className }: KeyValueListProps) {
     >
       {entries.map((entry) => (
         <div key={entry.key} className="contents">
-          <dt className="text-slate-500 dark:text-slate-400">{entry.key}</dt>
+          <dt className="text-muted">{entry.key}</dt>
           <dd
             className={
               typeof entry.value === "string"
-                ? "min-w-0 break-all font-mono text-slate-800 dark:text-slate-100"
-                : "min-w-0 text-slate-800 dark:text-slate-100"
+                ? "min-w-0 break-all font-mono text-ink-800 dark:text-foreground"
+                : "min-w-0 text-ink-800 dark:text-foreground"
             }
           >
             {entry.value}

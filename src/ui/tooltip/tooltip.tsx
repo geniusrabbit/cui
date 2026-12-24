@@ -101,7 +101,7 @@ export function Tooltip({ content, children, className }: TooltipProps) {
                   : 'translate(-50%, -100%)',
             }}
             className={cn(
-              'pointer-events-none fixed z-[300] whitespace-nowrap rounded-md bg-slate-900 px-2 py-1 text-xs font-normal text-white shadow-md dark:bg-slate-100 dark:text-slate-900',
+              'pointer-events-none fixed z-[300] whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-xs font-normal text-surface shadow-popover',
               className,
             )}
             role="tooltip"

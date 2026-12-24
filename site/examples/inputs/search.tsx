@@ -7,7 +7,7 @@ export default function Search() {
   return (
     <div className="max-w-sm space-y-2">
       <SearchBar value={query} onSearch={setQuery} placeholder="Name, URL or ID" />
-      <p className="text-xs text-slate-500 dark:text-muted">
+      <p className="text-xs text-muted">
         {query ? `Searching for “${query}”` : "Nothing searched yet"}
       </p>
     </div>

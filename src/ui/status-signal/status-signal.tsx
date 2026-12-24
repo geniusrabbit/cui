@@ -21,38 +21,38 @@ const STATUS_CONFIG: Record<
   StatusConfig & { defaultPulse: StatusSignalPulse | null }
 > = {
   APPROVED: {
-    ring: "bg-emerald-400",
-    dot: "bg-emerald-500",
+    ring: "bg-success-400",
+    dot: "bg-success-500",
     defaultPulse: "low",
   },
   PENDING: {
-    ring: "bg-amber-400",
-    dot: "bg-amber-500",
+    ring: "bg-warning-400",
+    dot: "bg-warning-500",
     defaultPulse: "high",
   },
   REJECTED: {
-    ring: "bg-red-400",
-    dot: "bg-red-500",
+    ring: "bg-destructive-400",
+    dot: "bg-destructive-500",
     defaultPulse: "low",
   },
   ARCHIVED: {
-    ring: "bg-slate-400",
-    dot: "bg-slate-500",
+    ring: "bg-subtle",
+    dot: "bg-muted",
     defaultPulse: null,
   },
 };
 
 const DEFAULT_CONFIG: StatusConfig & { defaultPulse: StatusSignalPulse } = {
-  ring: "bg-slate-400",
-  dot: "bg-slate-500",
+  ring: "bg-subtle",
+  dot: "bg-muted",
   defaultPulse: "high",
 };
 
 const CASCADE_TONE: Record<EntityStatusDotTone, StatusConfig> = {
-  gray: { ring: "bg-slate-400", dot: "bg-slate-500" },
-  red: { ring: "bg-red-400", dot: "bg-red-500" },
-  amber: { ring: "bg-amber-400", dot: "bg-amber-500" },
-  green: { ring: "bg-emerald-400", dot: "bg-emerald-500" },
+  gray: { ring: "bg-subtle", dot: "bg-muted" },
+  red: { ring: "bg-destructive-400", dot: "bg-destructive-500" },
+  amber: { ring: "bg-warning-400", dot: "bg-warning-500" },
+  green: { ring: "bg-success-400", dot: "bg-success-500" },
 };
 
 // high → Tailwind animate-ping (1 s cycle, continuous)

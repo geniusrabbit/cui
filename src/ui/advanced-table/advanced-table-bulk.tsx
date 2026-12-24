@@ -93,7 +93,7 @@ export function createDefaultBulkActions<T extends RowWithId>(handlers: {
       id: "run",
       label: handlers.labels?.run ?? "Run",
       icon: (
-        <PlayIcon className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+        <PlayIcon className="h-4 w-4 text-success-600 dark:text-success-400" />
       ),
       onClick: (rows) => handlers.onRun!(rows.map(idOf)),
     });
@@ -103,7 +103,7 @@ export function createDefaultBulkActions<T extends RowWithId>(handlers: {
       id: "pause",
       label: handlers.labels?.pause ?? "Pause",
       icon: (
-        <PauseIcon className="h-4 w-4 text-amber-500 dark:text-amber-400" />
+        <PauseIcon className="h-4 w-4 text-warning-500 dark:text-warning-400" />
       ),
       onClick: (rows) => handlers.onPause!(rows.map(idOf)),
     });
@@ -222,22 +222,22 @@ function selectControlVariantClasses(
   switch (variant) {
     case "default":
       return cn(
-        "border border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-100",
-        "dark:border-slate-700 dark:bg-slate-900 dark:hover:border-slate-600 dark:hover:bg-slate-800",
-        open &&
-          "border-slate-300 bg-slate-100 dark:border-slate-600 dark:bg-slate-800",
+        "border hover:border-border-strong hover:bg-surface-hover dark:hover:border-ink-600",
+        open
+          ? "border-border-strong bg-surface-hover dark:border-ink-600"
+          : "border-border/80 bg-surface dark:border-border-strong",
       );
     case "outline":
       return cn(
-        "border border-slate-200 bg-transparent hover:border-slate-300 hover:bg-slate-50",
-        "dark:border-slate-700 dark:hover:border-slate-600 dark:hover:bg-slate-900/40",
-        open &&
-          "border-slate-300 bg-slate-50 dark:border-slate-600 dark:bg-slate-900/40",
+        "border hover:border-border-strong hover:bg-background dark:hover:border-ink-600 dark:hover:bg-surface/40",
+        open
+          ? "border-border-strong bg-background dark:border-ink-600 dark:bg-surface/40"
+          : "border-border bg-transparent dark:border-border-strong",
       );
     case "ghost":
       return cn(
-        "hover:bg-slate-100 dark:hover:bg-slate-800",
-        open && "bg-slate-100 dark:bg-slate-800",
+        "hover:bg-surface-hover",
+        open && "bg-surface-hover",
       );
   }
 }
@@ -300,7 +300,7 @@ export function AdvancedTableSelectHeader<T>({
           <div
             ref={menuRef}
             style={{ top: menuPosition.top, left: menuPosition.left }}
-            className="fixed z-[200] min-w-44 rounded-xl bg-white py-1 font-normal shadow-lg dark:bg-slate-900"
+            className="fixed z-[200] min-w-44 rounded-xl bg-surface py-1 font-normal shadow-popover"
           >
             <DropdownItem
               type="button"
@@ -364,7 +364,7 @@ export function AdvancedTableSelectHeader<T>({
             }}
             className={cn(
               "inline-flex items-center justify-center px-1 py-1.5 transition-colors",
-              "text-slate-500 group-hover:text-slate-700 dark:text-slate-400 dark:group-hover:text-slate-200",
+              "text-muted group-hover:text-ink-700 dark:group-hover:text-border-strong",
             )}
           >
             <ChevronDownFilledIcon className="h-3.5 w-3.5" />
@@ -395,12 +395,12 @@ export function AdvancedTableBulkActionBar<T>({
   if (count === 0) return null;
 
   return (
-    <div className="flex flex-wrap items-center gap-3 border-b border-slate-200/60 bg-blue-50/80 pl-1.5 pr-4 py-2.5 dark:border-slate-700/60 dark:bg-blue-950/30">
-      <div className="flex items-center gap-2 text-sm font-normal text-slate-600 dark:text-slate-300">
+    <div className="flex flex-wrap items-center gap-3 border-b border-border/60 bg-info-50/80 pl-1.5 pr-4 py-2.5 dark:border-border-strong/60 dark:bg-info-950/30">
+      <div className="flex items-center gap-2 text-sm font-normal text-ink-600 dark:text-ink-300">
         <button
           type="button"
           onClick={onClear}
-          className="inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-500 hover:bg-white/80 dark:hover:bg-slate-800"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted hover:bg-surface/80 dark:hover:bg-surface-hover"
           aria-label={t("clearSelection")}
         >
           <CloseIcon className="h-4 w-4" />
@@ -451,7 +451,7 @@ export function AdvancedTableSelectCell({
 }
 
 export const selectionCheckboxClassName =
-  "h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-500 dark:border-slate-600 dark:bg-slate-800";
+  "h-4 w-4 rounded-sm border-border-strong text-foreground focus:ring-muted dark:border-ink-600 dark:bg-surface-hover";
 
 export const selectionCheckboxWrapperClassName =
   "flex cursor-pointer items-center pl-1.5 pr-0.5 py-1.5";

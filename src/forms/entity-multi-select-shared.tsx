@@ -70,8 +70,8 @@ export function EntityMultiSelectOptionContent({
       {showValueMeta ? (
         <span
           className={cn(
-            "shrink-0 rounded px-1.5 py-0.5 font-mono text-[11px] leading-none tabular-nums",
-            "bg-slate-100 text-slate-500 dark:bg-surface-hover dark:text-slate-400",
+            "shrink-0 rounded-sm px-1.5 py-0.5 font-mono text-[11px] leading-none tabular-nums",
+            "bg-surface-hover text-muted",
           )}
           title={option.value}
         >
@@ -277,11 +277,11 @@ export function EntityMultiSelectShell({
   const field = (
     <div
       className={cn(
-        embedded ? "bg-transparent" : "bg-white dark:bg-surface",
+        embedded ? "bg-transparent" : "bg-surface",
         chromeBorderClass(
           resolvedBorder,
           tone === "exclude"
-            ? { light: "border-rose-300", dark: "dark:border-rose-700" }
+            ? { light: "border-exclude-300", dark: "dark:border-exclude-700" }
             : undefined,
         ),
         compact
@@ -299,17 +299,17 @@ export function EntityMultiSelectShell({
                 (placement === "bottom" ? "border-b-0" : "border-t-0"),
             )
           : cn(
-              "rounded-lg shadow-sm",
+              "rounded-lg shadow-card",
               resolvedBorder &&
                 (tone === "exclude"
-                  ? "focus-within:border-rose-400 focus-within:ring-2 focus-within:ring-rose-200 dark:focus-within:border-rose-500 dark:focus-within:ring-rose-900"
-                  : "focus-within:border-slate-400 focus-within:ring-2 focus-within:ring-slate-200 dark:focus-within:border-slate-500 dark:focus-within:ring-slate-800"),
+                  ? "focus-within:border-exclude-400 focus-within:ring-2 focus-within:ring-exclude-200 dark:focus-within:border-exclude-500 dark:focus-within:ring-exclude-900"
+                  : "focus-within:border-subtle focus-within:ring-2 focus-within:ring-border dark:focus-within:border-muted"),
             ),
         error && chromeBorderErrorClass(resolvedBorder),
         error &&
           resolvedBorder &&
           !attached &&
-          "focus-within:border-red-400 focus-within:ring-red-200",
+          "focus-within:border-destructive-400 focus-within:ring-destructive-200",
         isDisabled && "cursor-not-allowed opacity-50",
       )}
       onClick={onContainerClick}
@@ -343,11 +343,11 @@ export function EntityMultiSelectShell({
                         ? "h-6 rounded-md"
                         : "min-h-7 rounded-md py-0.5"
                       : compact
-                        ? "h-6 rounded"
-                        : "h-7 rounded",
+                        ? "h-6 rounded-sm"
+                        : "h-7 rounded-sm",
                     tone === "exclude"
-                      ? "bg-rose-50 text-rose-800 ring-rose-200 dark:bg-rose-950/40 dark:text-rose-200 dark:ring-rose-800"
-                      : "bg-slate-100 text-slate-800 ring-slate-500/10 dark:bg-surface-hover dark:text-foreground dark:ring-border-strong",
+                      ? "bg-exclude-50 text-exclude-800 ring-exclude-200 dark:bg-exclude-950/40 dark:text-exclude-200 dark:ring-exclude-800"
+                      : "bg-surface-hover text-ink-800 ring-muted/10 dark:text-foreground dark:ring-border-strong",
                   )}
                 >
                   {chip.icon ? (
@@ -357,7 +357,7 @@ export function EntityMultiSelectShell({
                   ) : null}
                   <span className="inline-flex min-w-0 items-center gap-1 leading-none">
                     {chip.showValue ? (
-                      <span className="shrink-0 text-[10px] font-normal text-slate-500 dark:text-slate-400">
+                      <span className="shrink-0 text-[10px] font-normal text-muted">
                         {item}
                       </span>
                     ) : null}
@@ -369,8 +369,8 @@ export function EntityMultiSelectShell({
                       className={cn(
                         "rounded-full p-0.5 transition-colors",
                         tone === "exclude"
-                          ? "text-rose-600 hover:bg-rose-100 hover:text-rose-900 dark:text-rose-300 dark:hover:bg-rose-900/50 dark:hover:text-rose-100"
-                          : "text-slate-500 hover:bg-slate-200 hover:text-slate-800 dark:text-muted dark:hover:bg-border-strong dark:hover:text-foreground",
+                          ? "text-exclude-600 hover:bg-exclude-100 hover:text-exclude-900 dark:text-exclude-300 dark:hover:bg-exclude-900/50 dark:hover:text-exclude-100"
+                          : "text-muted hover:bg-border hover:text-ink-800 dark:hover:bg-border-strong dark:hover:text-foreground",
                       )}
                       aria-label={`Remove ${chip.label}${chip.showValue ? ` (${item})` : ""}`}
                       onClick={(event) => {
@@ -386,7 +386,7 @@ export function EntityMultiSelectShell({
             })}
 
           {singleValueSelected ? (
-            <span className="flex flex-1 items-center gap-2 text-sm text-slate-900 dark:text-slate-100">
+            <span className="flex flex-1 items-center gap-2 text-sm text-foreground">
               {singleValueIcon ? (
                 <span aria-hidden className="text-sm leading-none">
                   {singleValueIcon}
@@ -410,7 +410,7 @@ export function EntityMultiSelectShell({
               aria-controls={listboxId}
               aria-autocomplete="list"
               className={cn(
-                "flex-1 border-0 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-slate-100 dark:placeholder:text-slate-500",
+                "flex-1 border-0 bg-transparent text-sm text-foreground outline-none placeholder:text-subtle",
                 multiple
                   ? compact
                     ? "h-6 min-w-[120px] px-1 py-0 leading-6"
@@ -430,8 +430,8 @@ export function EntityMultiSelectShell({
           <button
             type="button"
             className={cn(
-              "shrink-0 rounded p-0.5 transition-colors",
-              "text-slate-400 hover:bg-slate-100 hover:text-slate-600",
+              "shrink-0 rounded-sm p-0.5 transition-colors",
+              "text-subtle hover:bg-surface-hover hover:text-ink-600",
               "dark:text-muted dark:hover:bg-surface-hover dark:hover:text-foreground",
             )}
             aria-label={`Clear ${singleValueLabel}`}
@@ -451,7 +451,7 @@ export function EntityMultiSelectShell({
               className={cn(
                 "shrink-0 rounded-md p-1 transition-colors",
                 !compact && "mt-0.5",
-                "text-slate-400 hover:bg-slate-100 hover:text-slate-700",
+                "text-subtle hover:bg-surface-hover hover:text-ink-700",
                 "dark:text-muted dark:hover:bg-surface-hover dark:hover:text-foreground",
               )}
               aria-label={clearAllTooltip}
@@ -471,17 +471,17 @@ export function EntityMultiSelectShell({
           sheet ? (
             <div
               ref={listboxRef}
-              className="fixed inset-0 z-[400] flex flex-col bg-white dark:bg-slate-900"
+              className="fixed inset-0 z-[400] flex flex-col bg-surface"
               data-multiselect-sheet=""
               onPointerDown={(event) => event.stopPropagation()}
             >
-              <div className="flex shrink-0 items-start gap-2 border-b border-slate-200 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 dark:border-border">
+              <div className="flex shrink-0 items-start gap-2 border-b border-border px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
                 <div className="max-h-[40dvh] min-w-0 flex-1 overflow-y-auto overscroll-contain">
                   {field}
                 </div>
                 <button
                   type="button"
-                  className="shrink-0 rounded-md p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                  className="shrink-0 rounded-md p-1 text-muted hover:bg-surface-hover hover:text-ink-800 dark:hover:text-foreground"
                   aria-label={translate("close")}
                   onClick={(event) => {
                     event.stopPropagation();
@@ -522,14 +522,14 @@ export function EntityMultiSelectShell({
         <Label>
           {label}
           {showSelectedCount && selectedCount > 0 ? (
-            <span className="ml-1.5 font-normal text-slate-500 dark:text-slate-400">
+            <span className="ml-1.5 font-normal text-muted">
               ({selectedCount})
             </span>
           ) : null}
         </Label>
       )}
       {description && (
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-muted">
           {description}
         </p>
       )}
@@ -543,11 +543,11 @@ export function EntityMultiSelectShell({
             !embedded &&
             cn(
               tone === "exclude"
-                ? "ring-2 ring-rose-200 dark:ring-rose-900"
-                : "ring-2 ring-slate-200 dark:ring-slate-800",
+                ? "ring-2 ring-exclude-200 dark:ring-exclude-900"
+                : "ring-2 ring-border",
               placement === "bottom" ? "rounded-t-lg" : "rounded-b-lg",
             ),
-          error && attached && "ring-red-200 dark:ring-red-500/40",
+          error && attached && "ring-destructive-200 dark:ring-destructive-500/40",
         )}
       >
         {sheet ? null : field}
@@ -555,7 +555,7 @@ export function EntityMultiSelectShell({
       </div>
 
       {error && (
-        <p className="text-xs text-red-600 dark:text-red-400">{error}</p>
+        <p className="text-xs text-destructive-600 dark:text-destructive-400">{error}</p>
       )}
     </div>
   );
@@ -569,8 +569,8 @@ export function entityMultiSelectListboxClassName(
   fill = false,
 ) {
   return cn(
-    "w-full overflow-auto overscroll-contain bg-white py-1 dark:bg-slate-900",
-    fill ? "min-h-0 flex-1 max-h-none" : "max-h-48 shadow-lg",
+    "w-full overflow-auto overscroll-contain bg-surface py-1",
+    fill ? "min-h-0 flex-1 max-h-none" : "max-h-48 shadow-popover",
     !fill && (placement === "bottom" ? "rounded-b-lg" : "rounded-t-lg"),
     !fill && chromeBorderClass(border),
     !fill && border && (placement === "bottom" ? "border-t-0" : "border-b-0"),

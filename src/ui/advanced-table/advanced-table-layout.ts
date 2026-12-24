@@ -152,18 +152,18 @@ export function resolveColumnChrome<T extends ColumnLike>(
 }
 
 export const columnDividerBeforeClassName =
-  "border-l border-slate-300/80 dark:border-slate-600/80";
+  "border-l border-border-strong/80 dark:border-ink-600/80";
 export const columnDividerAfterClassName =
-  "border-r border-slate-300/80 dark:border-slate-600/80";
+  "border-r border-border-strong/80 dark:border-ink-600/80";
 
 /**
  * Freeze-edge 1px rule painted on the sticky cell (`::after`).
  * CSS `border-*` on sticky cells disappears under `border-collapse`.
  */
 export const stickyLeftEdgeLineClassName =
-  "after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:z-[1] after:w-px after:bg-slate-300/80 dark:after:bg-slate-600/80";
+  "after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:z-[1] after:w-px after:bg-border-strong/80 dark:after:bg-ink-600/80";
 export const stickyRightEdgeLineClassName =
-  "after:pointer-events-none after:absolute after:inset-y-0 after:left-0 after:z-[1] after:w-px after:bg-slate-300/80 dark:after:bg-slate-600/80";
+  "after:pointer-events-none after:absolute after:inset-y-0 after:left-0 after:z-[1] after:w-px after:bg-border-strong/80 dark:after:bg-ink-600/80";
 
 export const stickyLeftEdgeShadowClassName =
   "shadow-[2px_0_4px_-2px_rgba(15,23,42,0.12)] dark:shadow-[2px_0_4px_-2px_rgba(0,0,0,0.45)]";
@@ -171,15 +171,15 @@ export const stickyRightEdgeShadowClassName =
   "shadow-[-2px_0_4px_-2px_rgba(15,23,42,0.12)] dark:shadow-[-2px_0_4px_-2px_rgba(0,0,0,0.45)]";
 
 /** Sticky cells must use fully opaque backgrounds — alpha lets scrolled cells show through. */
-export const stickyHeaderBgClassName = "bg-slate-100 dark:bg-slate-800";
+export const stickyHeaderBgClassName = "bg-surface-hover";
 /**
  * Row hover on every body `td`. A background on `tr` does not paint the other
  * cells when a column is `position: sticky` under `border-collapse`.
  */
 export const bodyRowHoverBgClassName =
-  "group-hover:bg-slate-50 dark:group-hover:bg-slate-800";
+  "group-hover:bg-background dark:group-hover:bg-surface-hover";
 export const stickyBodyBgClassName =
-  "bg-white group-hover:bg-slate-50 dark:bg-slate-900 dark:group-hover:bg-slate-800";
+  "bg-surface group-hover:bg-background dark:group-hover:bg-surface-hover";
 export const stickyBodySelectedBgClassName =
-  "bg-blue-50 group-hover:bg-blue-50 dark:bg-blue-950 dark:group-hover:bg-blue-950";
-export const stickySummaryBgClassName = "bg-slate-100 dark:bg-slate-950";
+  "bg-info-50 group-hover:bg-info-50 dark:bg-info-950 dark:group-hover:bg-info-950";
+export const stickySummaryBgClassName = "bg-surface-hover dark:bg-background";

@@ -15,7 +15,7 @@ export function DateSortToggle({ value, onChange }: DateSortToggleProps) {
   const t = useTranslations("common.dateSort");
   return (
     <div role="group" aria-label={t("label")} className="flex items-center gap-2">
-      <span aria-hidden className="text-xs text-slate-500 dark:text-muted">
+      <span aria-hidden className="text-xs text-muted">
         {t("label")}
       </span>
       <ToggleGroup

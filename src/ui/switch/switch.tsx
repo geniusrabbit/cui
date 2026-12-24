@@ -25,11 +25,11 @@ export function Switch({ label, description, className, id, ...props }: SwitchPr
         />
         <div
           className={cn(
-            'h-5 w-9 rounded-full bg-slate-200 transition-colors',
-            'peer-checked:bg-blue-500',
-            'peer-focus-visible:ring-2 peer-focus-visible:ring-blue-400 peer-focus-visible:ring-offset-2',
+            'h-5 w-9 rounded-full bg-border transition-colors',
+            'peer-checked:bg-info-500',
+            'peer-focus-visible:ring-2 peer-focus-visible:ring-info-400 peer-focus-visible:ring-offset-2',
             'peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
-            'dark:bg-slate-700 dark:peer-checked:bg-blue-600',
+            'dark:bg-border-strong dark:peer-checked:bg-info-600',
             'after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow after:transition-transform',
             'peer-checked:after:translate-x-4',
             className,
@@ -39,12 +39,12 @@ export function Switch({ label, description, className, id, ...props }: SwitchPr
       {(label || description) && (
         <div>
           {label && (
-            <p id={`${switchId}-label`} className="text-sm font-medium text-slate-700 dark:text-slate-300">
+            <p id={`${switchId}-label`} className="text-sm font-medium text-ink-700 dark:text-ink-300">
               {label}
             </p>
           )}
           {description && (
-            <p id={`${switchId}-description`} className="text-xs text-slate-500 dark:text-slate-400">
+            <p id={`${switchId}-description`} className="text-xs text-muted">
               {description}
             </p>
           )}

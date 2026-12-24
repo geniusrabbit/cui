@@ -48,7 +48,7 @@ export function ConfirmDialog({
       }
     >
       {description ? (
-        <p className="text-sm text-slate-600 dark:text-slate-400">{description}</p>
+        <p className="text-sm text-ink-600 dark:text-muted">{description}</p>
       ) : null}
     </Modal>
   );

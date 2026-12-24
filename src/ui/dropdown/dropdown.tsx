@@ -26,12 +26,12 @@ export type DropdownProps = {
 /**
  * Pair each `hover:` utility with `dropdown-open:` so an open menu keeps the trigger highlight.
  * The twins below are written out so Tailwind's source scan emits them (the helper builds the same names at runtime).
- * dropdown-open:bg-slate-800 dark:dropdown-open:bg-accent-hover
- * dropdown-open:bg-slate-200 dark:dropdown-open:bg-slate-700
- * dropdown-open:bg-slate-50 dark:dropdown-open:bg-surface-hover
- * dropdown-open:text-slate-900 dropdown-open:bg-slate-100 dark:dropdown-open:text-foreground
- * dropdown-open:bg-amber-600 dropdown-open:bg-red-700 dark:dropdown-open:bg-red-500
- * dropdown-open:text-slate-800 dropdown-open:bg-black/50
+ * dropdown-open:bg-ink-800 dark:dropdown-open:bg-accent-hover
+ * dropdown-open:bg-border dark:dropdown-open:bg-border-strong
+ * dropdown-open:bg-background dark:dropdown-open:bg-surface-hover
+ * dropdown-open:text-foreground dropdown-open:bg-surface-hover dark:dropdown-open:text-foreground
+ * dropdown-open:bg-warning-600 dropdown-open:bg-destructive-700 dark:dropdown-open:bg-destructive-500
+ * dropdown-open:text-ink-800 dropdown-open:bg-black/50
  */
 export function withDropdownOpenHover(classes: string) {
   return classes
@@ -47,7 +47,7 @@ export function withDropdownOpenHover(classes: string) {
 
 /** Shared glass plaque: 60% fill, 20px blur, 1px stroke at half opacity. */
 export const glassPanelClassName =
-  "rounded-xl border border-slate-200/50 bg-white/60 shadow-[0_4px_16px_rgba(0,0,0,0.32)] backdrop-blur-[20px] dark:border-border/50 dark:bg-surface/60 dark:shadow-[inset_0.5px_0.5px_0.5px_0_rgba(255,255,255,0.32),inset_-0.5px_-0.5px_0.5px_0_rgba(255,255,255,0.16),0_4px_16px_rgba(0,0,0,0.32)]";
+  "rounded-xl border border-border/50 bg-surface/60 shadow-menu backdrop-blur-[20px]";
 
 /** Menu plaque. A direct child divider keeps 4px before the next row. */
 export const dropdownPanelClassName = `${glassPanelClassName} px-1 py-1 [&>.border-b]:mb-1 [&>.border-t]:pt-1`;

@@ -8,7 +8,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 /* Tailwind reapplies the built-in hover variant after @custom-variant, so this name stays. */
 @custom-variant dropdown-open ([data-dropdown-open] &);
-@source inline("dropdown-open:bg-slate-800 dark:dropdown-open:bg-accent-hover dropdown-open:bg-slate-50 dark:dropdown-open:bg-surface-hover dropdown-open:text-slate-900 dropdown-open:bg-slate-100 dark:dropdown-open:text-foreground dropdown-open:bg-amber-600 dropdown-open:bg-red-700 dark:dropdown-open:bg-red-500 dropdown-open:text-slate-800 dropdown-open:bg-black/50");
+@source inline("dropdown-open:bg-ink-800 dark:dropdown-open:bg-accent-hover dropdown-open:bg-background dark:dropdown-open:bg-surface-hover dropdown-open:text-foreground dropdown-open:bg-surface-hover dark:dropdown-open:text-foreground dropdown-open:bg-warning-600 dropdown-open:bg-destructive-700 dark:dropdown-open:bg-destructive-500 dropdown-open:text-ink-800 dropdown-open:bg-black/50");
 
 @theme inline {
   --color-background: var(--background);
@@ -28,36 +28,133 @@
   --color-destructive: var(--destructive);
   --color-success: var(--success);
   --color-warning: var(--warning);
+  --color-subtle: var(--subtle);
+  --color-info: var(--info);
+  --color-overlay: var(--overlay);
+  --color-floating: var(--floating);
+  --color-floating-hover: var(--floating-hover);
+  --color-floating-foreground: var(--floating-foreground);
+
+  --shadow-card: var(--card-shadow);
+  --shadow-popover: var(--popover-shadow);
+  --shadow-dialog: var(--dialog-shadow);
+  --shadow-menu: var(--menu-shadow);
+
   --font-sans: var(--font-geist-sans, ui-sans-serif, system-ui, sans-serif);
   --font-mono: var(--font-geist-mono, ui-monospace, monospace);
+
+  /* Shades for cui itself, see the end of the token list. */
+  --color-ink-300: var(--ink-300);
+  --color-ink-600: var(--ink-600);
+  --color-ink-700: var(--ink-700);
+  --color-ink-800: var(--ink-800);
+  --color-info-50: var(--info-50);
+  --color-info-100: var(--info-100);
+  --color-info-200: var(--info-200);
+  --color-info-300: var(--info-300);
+  --color-info-400: var(--info-400);
+  --color-info-500: var(--info-500);
+  --color-info-600: var(--info-600);
+  --color-info-700: var(--info-700);
+  --color-info-800: var(--info-800);
+  --color-info-900: var(--info-900);
+  --color-info-950: var(--info-950);
+  --color-success-50: var(--success-50);
+  --color-success-200: var(--success-200);
+  --color-success-400: var(--success-400);
+  --color-success-500: var(--success-500);
+  --color-success-600: var(--success-600);
+  --color-success-700: var(--success-700);
+  --color-success-800: var(--success-800);
+  --color-success-900: var(--success-900);
+  --color-warning-50: var(--warning-50);
+  --color-warning-200: var(--warning-200);
+  --color-warning-300: var(--warning-300);
+  --color-warning-400: var(--warning-400);
+  --color-warning-500: var(--warning-500);
+  --color-warning-600: var(--warning-600);
+  --color-warning-700: var(--warning-700);
+  --color-warning-900: var(--warning-900);
+  --color-warning-950: var(--warning-950);
+  --color-destructive-50: var(--destructive-50);
+  --color-destructive-200: var(--destructive-200);
+  --color-destructive-300: var(--destructive-300);
+  --color-destructive-400: var(--destructive-400);
+  --color-destructive-500: var(--destructive-500);
+  --color-destructive-600: var(--destructive-600);
+  --color-destructive-700: var(--destructive-700);
+  --color-destructive-800: var(--destructive-800);
+  --color-destructive-900: var(--destructive-900);
+  --color-exclude-50: var(--exclude-50);
+  --color-exclude-100: var(--exclude-100);
+  --color-exclude-200: var(--exclude-200);
+  --color-exclude-300: var(--exclude-300);
+  --color-exclude-400: var(--exclude-400);
+  --color-exclude-500: var(--exclude-500);
+  --color-exclude-600: var(--exclude-600);
+  --color-exclude-700: var(--exclude-700);
+  --color-exclude-800: var(--exclude-800);
+  --color-exclude-900: var(--exclude-900);
+  --color-exclude-950: var(--exclude-950);
+  --color-pending-50: var(--pending-50);
+  --color-pending-700: var(--pending-700);
 }
 
-/* ───────────────────────────────────────────
-   CSS Variables — Light theme
-─────────────────────────────────────────── */
+/*
+ * The tokens a project overrides, after this file: `:root` for the light theme, `:root.dark` for the
+ * dark one. Every color of a component comes from this list.
+ */
 :root {
+  /* Surfaces and text */
   --background: #f8fafc;
   --foreground: #0f172a;
   --surface: #ffffff;
   --surface-hover: #f1f5f9;
   --border: #e2e8f0;
   --border-strong: #cbd5e1;
+  --muted: #64748b;
+  --muted-bg: #f1f5f9;
+  --subtle: #90a1b9;
+
+  /* Main button; focus and active elements; links, switches and picked dates */
   --primary: #0f172a;
   --primary-hover: #1e293b;
   --primary-foreground: #ffffff;
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
+  --accent: #2b7fff;
+  --accent-hover: #155dfc;
   --accent-foreground: #ffffff;
-  --muted: #64748b;
-  --muted-bg: #f1f5f9;
-  --destructive: #ef4444;
-  --success: #22c55e;
-  --warning: #f59e0b;
+  --info: var(--accent);
+
+  /* Statuses */
+  --success: #00bc7d;
+  --warning: #fe9a00;
+  --destructive: #fb2c36;
+  --pending: #8e51ff;
+
+  /* Charts */
+  --chart-1: #3b82f6;
+  --chart-2: #10b981;
+  --chart-3: #f59e0b;
+  --chart-4: #ef4444;
+  --chart-5: #8b5cf6;
+  --chart-6: #06b6d4;
+  --chart-axis: #94a3b8;
+  --chart-grid: #e2e8f0;
+  --chart-tooltip: #0f172a;
+  --chart-tooltip-border: #1e293b;
+  --chart-tooltip-foreground: #f8fafc;
+
+  /* Shadows, the backdrop of dialogs, the floating scroll-to-top button */
+  --card-shadow: 0 1px 3px 0 #0000001a, 0 1px 2px -1px #0000001a;
+  --popover-shadow: 0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a;
+  --dialog-shadow: 0 25px 50px -12px #00000040;
+  --menu-shadow: 0 4px 16px #00000052;
+  --overlay: #020618;
+  --floating: #2b3139;
+  --floating-hover: #3c4450;
+  --floating-foreground: #ffffff;
 }
 
-/* ───────────────────────────────────────────
-   CSS Variables — Dark theme (Binance-inspired)
-─────────────────────────────────────────── */
 :root.dark {
   --background: #181a20;
   --foreground: #eaecef;
@@ -65,81 +162,124 @@
   --surface-hover: #2b3139;
   --border: #2b3139;
   --border-strong: #474d57;
+  --muted: #848e9c;
+  --muted-bg: #181a20;
+  --subtle: #848e9c;
+
   --primary: #fcd535;
   --primary-hover: #f0b90b;
   --primary-foreground: #181a20;
   --accent: #fcd535;
   --accent-hover: #f0b90b;
   --accent-foreground: #181a20;
-  --muted: #848e9c;
-  --muted-bg: #181a20;
-  --destructive: #f6465d;
+  --info: #2b7fff;
+
   --success: #0ecb81;
   --warning: #fcd535;
+  --destructive: #f6465d;
 
-  --color-slate-950: #181a20;
-  --color-slate-900: #1e2329;
-  --color-slate-800: #2b3139;
-  --color-slate-700: #474d57;
-  --color-slate-600: #5e6673;
-  --color-slate-500: #848e9c;
-  --color-slate-400: #848e9c;
-  --color-slate-300: #b7bdc6;
-  --color-slate-200: #474d57;
-  --color-slate-100: #eaecef;
-  --color-slate-50: #2b3139;
+  --chart-grid: #1e293b;
 
-  --color-emerald-400: #0ecb81;
-  --color-emerald-500: #0ecb81;
-  --color-emerald-600: #0ecb81;
-  --color-red-400: #f6465d;
-  --color-red-500: #f6465d;
-  --color-red-600: #f6465d;
-  --color-amber-400: #fcd535;
-  --color-amber-500: #fcd535;
+  --menu-shadow: inset 0.5px 0.5px 0.5px 0 #ffffff52, inset -0.5px -0.5px 0.5px 0 #ffffff29,
+    0 4px 16px #00000052;
+  --overlay: #181a20;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) {
-    --background: #181a20;
-    --foreground: #eaecef;
-    --surface: #1e2329;
-    --surface-hover: #2b3139;
-    --border: #2b3139;
-    --border-strong: #474d57;
-    --primary: #fcd535;
-  --primary-hover: #f0b90b;
-  --primary-foreground: #181a20;
-  --accent: #fcd535;
-    --accent-hover: #f0b90b;
-    --accent-foreground: #181a20;
-    --muted: #848e9c;
-    --muted-bg: #181a20;
-    --destructive: #f6465d;
-    --success: #0ecb81;
-    --warning: #fcd535;
+/*
+ * Shades that cui derives from the tokens above. Do not set them in a project: change the token.
+ * 50 to 300 are light fills and strokes, 400 to 700 sit around the token, 800 to 950 are dark fills.
+ */
+:root {
+  --ink-300: color-mix(in srgb, var(--foreground), var(--muted));
+  --ink-600: color-mix(in srgb, var(--muted) 66%, var(--foreground));
+  --ink-700: color-mix(in srgb, var(--muted) 44%, var(--foreground));
+  --ink-800: color-mix(in srgb, var(--muted) 18%, var(--foreground));
 
-    --color-slate-950: #181a20;
-    --color-slate-900: #1e2329;
-    --color-slate-800: #2b3139;
-    --color-slate-700: #474d57;
-    --color-slate-600: #5e6673;
-    --color-slate-500: #848e9c;
-    --color-slate-400: #848e9c;
-    --color-slate-300: #b7bdc6;
-    --color-slate-200: #474d57;
-    --color-slate-100: #eaecef;
-    --color-slate-50: #2b3139;
+  --info-50: oklch(from var(--info) 0.97 calc(c * 0.07) calc(h - 5));
+  --info-100: oklch(from var(--info) 0.932 calc(c * 0.15) calc(h - 4));
+  --info-200: oklch(from var(--info) 0.882 calc(c * 0.29) calc(h - 5));
+  --info-300: oklch(from var(--info) 0.809 calc(c * 0.51) calc(h - 7));
+  --info-400: oklch(from var(--info) calc(l + 0.088) calc(c * 0.8) calc(h - 5));
+  --info-500: var(--info);
+  --info-600: oklch(from var(--info) calc(l - 0.073) calc(c * 1.19) calc(h + 4));
+  --info-700: oklch(from var(--info) calc(l - 0.131) calc(c * 1.18) calc(h + 5));
+  --info-800: oklch(from var(--info) 0.424 calc(c * 0.96) calc(h + 6));
+  --info-900: oklch(from var(--info) 0.379 calc(c * 0.71) calc(h + 6));
+  --info-950: oklch(from var(--info) 0.282 calc(c * 0.44) calc(h + 9));
 
-    --color-emerald-400: #0ecb81;
-    --color-emerald-500: #0ecb81;
-    --color-emerald-600: #0ecb81;
-    --color-red-400: #f6465d;
-    --color-red-500: #f6465d;
-    --color-red-600: #f6465d;
-    --color-amber-400: #fcd535;
-    --color-amber-500: #fcd535;
-  }
+  --success-50: oklch(from var(--success) 0.979 calc(c * 0.13) calc(h + 6));
+  --success-200: oklch(from var(--success) 0.905 calc(c * 0.59) calc(h + 4));
+  --success-400: oklch(from var(--success) calc(l + 0.063) calc(c * 1.12) calc(h + 3));
+  --success-500: var(--success);
+  --success-600: oklch(from var(--success) calc(l - 0.106) calc(c * 0.92) calc(h + 3));
+  --success-700: oklch(from var(--success) calc(l - 0.194) calc(c * 0.75) calc(h + 5));
+  --success-800: oklch(from var(--success) 0.432 calc(c * 0.6) calc(h + 6));
+  --success-900: oklch(from var(--success) 0.378 calc(c * 0.49) calc(h + 9));
+
+  --warning-50: oklch(from var(--warning) 0.987 calc(c * 0.13) calc(h + 30));
+  --warning-200: oklch(from var(--warning) 0.924 calc(c * 0.69) calc(h + 30));
+  --warning-300: oklch(from var(--warning) 0.879 calc(c * 0.98) calc(h + 26));
+  --warning-400: oklch(from var(--warning) calc(l + 0.056) calc(c * 1.09) calc(h + 19));
+  --warning-500: var(--warning);
+  --warning-600: oklch(from var(--warning) calc(l - 0.106) calc(c * 1.04) calc(h - 7));
+  --warning-700: oklch(from var(--warning) calc(l - 0.217) calc(c * 0.94) calc(h - 16));
+  --warning-900: oklch(from var(--warning) 0.414 calc(c * 0.65) calc(h - 19));
+  --warning-950: oklch(from var(--warning) 0.279 calc(c * 0.45) calc(h - 20));
+
+  --destructive-50: oklch(from var(--destructive) 0.971 calc(c * 0.05) calc(h - 8));
+  --destructive-200: oklch(from var(--destructive) 0.885 calc(c * 0.26) calc(h - 7));
+  --destructive-300: oklch(from var(--destructive) 0.808 calc(c * 0.48) calc(h - 6));
+  --destructive-400: oklch(from var(--destructive) calc(l + 0.066) calc(c * 0.8) calc(h - 3));
+  --destructive-500: var(--destructive);
+  --destructive-600: oklch(from var(--destructive) calc(l - 0.061) calc(c * 1.03) calc(h + 2));
+  --destructive-700: oklch(from var(--destructive) calc(l - 0.133) calc(c * 0.9) calc(h + 2));
+  --destructive-800: oklch(from var(--destructive) 0.444 calc(c * 0.75) calc(h + 1));
+  --destructive-900: oklch(from var(--destructive) 0.396 calc(c * 0.59) h);
+
+  --exclude-50: oklch(from var(--destructive) 0.969 calc(c * 0.06) calc(h - 13));
+  --exclude-100: oklch(from var(--destructive) 0.941 calc(c * 0.13) calc(h - 13));
+  --exclude-200: oklch(from var(--destructive) 0.892 calc(c * 0.24) calc(h - 15));
+  --exclude-300: oklch(from var(--destructive) 0.81 calc(c * 0.49) calc(h - 14));
+  --exclude-400: oklch(from var(--destructive) calc(l + 0.074) calc(c * 0.82) calc(h - 12));
+  --exclude-500: oklch(from var(--destructive) calc(l + 0.007) calc(c * 1.04) calc(h - 9));
+  --exclude-600: oklch(from var(--destructive) calc(l - 0.052) calc(c * 1.07) calc(h - 8));
+  --exclude-700: oklch(from var(--destructive) calc(l - 0.124) calc(c * 0.94) calc(h - 9));
+  --exclude-800: oklch(from var(--destructive) 0.455 calc(c * 0.79) calc(h - 12));
+  --exclude-900: oklch(from var(--destructive) 0.41 calc(c * 0.67) calc(h - 15));
+  --exclude-950: oklch(from var(--destructive) 0.271 calc(c * 0.44) calc(h - 13));
+
+  --pending-50: oklch(from var(--pending) 0.969 calc(c * 0.07) h);
+  --pending-700: oklch(from var(--pending) calc(l - 0.11) calc(c * 1.11) calc(h - 1));
+}
+
+:root.dark {
+  --ink-600: color-mix(in srgb, var(--muted) 39%, var(--border-strong));
+
+  --success-400: var(--success);
+  --success-600: var(--success);
+  --warning-400: var(--warning);
+  --warning-600: oklch(from var(--warning) calc(l - 0.075) calc(c * 0.95) calc(h - 12));
+  --destructive-400: var(--destructive);
+  --destructive-600: var(--destructive);
+  --success-800: oklch(from var(--success) 0.432 calc(c * 0.55) calc(h + 9));
+  --success-900: oklch(from var(--success) 0.378 calc(c * 0.45) calc(h + 11));
+  --warning-200: oklch(from var(--warning) 0.924 calc(c * 0.72) calc(h + 2));
+  --warning-300: oklch(from var(--warning) 0.879 calc(c * 1.01) calc(h - 3));
+  --warning-700: oklch(from var(--warning) 0.555 calc(c * 0.97) h);
+  --warning-900: oklch(from var(--warning) 0.414 calc(c * 0.67) h);
+  --warning-950: oklch(from var(--warning) 0.279 calc(c * 0.46) h);
+  --destructive-300: oklch(from var(--destructive) 0.808 calc(c * 0.54) calc(h + 1));
+  --destructive-500: var(--destructive);
+  --destructive-800: oklch(from var(--destructive) 0.444 calc(c * 0.84) calc(h + 9));
+  --destructive-900: oklch(from var(--destructive) 0.396 calc(c * 0.67) calc(h + 8));
+  --exclude-100: oklch(from var(--destructive) 0.941 calc(c * 0.14) calc(h - 6));
+  --exclude-200: oklch(from var(--destructive) 0.892 calc(c * 0.27) calc(h - 8));
+  --exclude-300: oklch(from var(--destructive) 0.81 calc(c * 0.55) calc(h - 7));
+  --exclude-500: oklch(from var(--destructive) 0.645 calc(c * 1.17) calc(h - 2));
+  --exclude-700: oklch(from var(--destructive) 0.514 calc(c * 1.05) calc(h - 1));
+  --exclude-800: oklch(from var(--destructive) 0.455 calc(c * 0.89) calc(h - 4));
+  --exclude-900: oklch(from var(--destructive) 0.41 calc(c * 0.75) calc(h - 8));
+  --exclude-950: oklch(from var(--destructive) 0.271 calc(c * 0.50) calc(h - 6));
 }
 
 /* Page defaults. `--font-geist-sans` / `--font-geist-mono` come from next/font or @fontsource. */
@@ -257,7 +397,7 @@ body {
 
 /* Wrapper for HTML without classes, e.g. rendered Markdown. */
 .markdown-content {
-  @apply text-sm leading-relaxed text-slate-700 dark:text-slate-300;
+  @apply text-sm leading-relaxed text-ink-700 dark:text-ink-300;
 }
 
 .markdown-content > :first-child {
@@ -269,16 +409,16 @@ body {
 }
 
 .markdown-content h1 {
-  @apply mt-8 mb-3 text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100;
+  @apply mt-8 mb-3 text-xl font-semibold tracking-tight text-foreground;
 }
 
 .markdown-content h2 {
-  @apply mt-8 mb-2 text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100;
+  @apply mt-8 mb-2 text-base font-semibold tracking-tight text-foreground;
 }
 
 .markdown-content h3,
 .markdown-content h4 {
-  @apply mt-6 mb-2 text-sm font-semibold text-slate-900 dark:text-slate-100;
+  @apply mt-6 mb-2 text-sm font-semibold text-foreground;
 }
 
 .markdown-content p {
@@ -303,7 +443,7 @@ body {
 }
 
 .markdown-content strong {
-  @apply font-semibold text-slate-900 dark:text-slate-100;
+  @apply font-semibold text-foreground;
 }
 
 .markdown-content em {
@@ -315,19 +455,19 @@ body {
 }
 
 .markdown-content hr {
-  @apply my-6 border-0 border-t border-slate-200 dark:border-border;
+  @apply my-6 border-0 border-t border-border;
 }
 
 .markdown-content blockquote {
-  @apply my-3 border-l-2 border-slate-200 pl-4 text-slate-600 italic dark:border-border dark:text-muted;
+  @apply my-3 border-l-2 border-border pl-4 text-ink-600 italic dark:text-muted;
 }
 
 .markdown-content code {
-  @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.8125rem] dark:bg-slate-800;
+  @apply rounded bg-surface-hover px-1 py-0.5 font-mono text-[0.8125rem];
 }
 
 .markdown-content pre:not(.shiki) {
-  @apply my-3 overflow-x-auto rounded-lg bg-slate-100 p-3 font-mono text-[0.8125rem] dark:bg-slate-800;
+  @apply my-3 overflow-x-auto rounded-lg bg-surface-hover p-3 font-mono text-[0.8125rem];
 }
 
 .markdown-content pre.shiki {
@@ -361,15 +501,15 @@ html.dark .markdown-content .shiki span {
 }
 
 .markdown-content th {
-  @apply border-b border-slate-200 px-3 py-2 font-medium text-slate-900 dark:border-border dark:text-slate-100;
+  @apply border-b border-border px-3 py-2 font-medium text-foreground;
 }
 
 .markdown-content td {
-  @apply border-b border-slate-200 px-3 py-2 align-top dark:border-border;
+  @apply border-b border-border px-3 py-2 align-top;
 }
 
 .markdown-content .footnotes {
-  @apply mt-10 border-t border-slate-200 pt-4 text-xs text-slate-500 dark:border-border dark:text-muted;
+  @apply mt-10 border-t border-border pt-4 text-xs text-muted;
 }
 
 .markdown-content .footnotes ol {
@@ -384,14 +524,11 @@ html.dark .markdown-content .shiki span {
 thead[data-stuck] th {
   position: relative;
   z-index: 30;
-  background-color: var(--color-slate-100);
+  background-color: var(--surface-hover);
 }
 thead[data-stuck] th.sticky {
   position: sticky;
   z-index: 32;
-}
-.dark thead[data-stuck] th {
-  background-color: var(--color-slate-800);
 }
 
 /* `unpinColumnsBelowLg`: left pins scroll away below lg. The header row still sticks. */
@@ -414,10 +551,7 @@ thead[data-stuck] th.sticky {
   }
 }
 
-/* Chart grid. Light lines stay quiet on a white card; dark keeps the old slate. */
+/* Chart grid. */
 .recharts-cartesian-grid-horizontal line {
-  stroke: #e2e8f0;
-}
-.dark .recharts-cartesian-grid-horizontal line {
-  stroke: #1e293b;
+  stroke: var(--chart-grid);
 }

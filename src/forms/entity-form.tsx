@@ -59,7 +59,7 @@ export function EntityForm({
       {error ? <Callout variant="error">{error}</Callout> : null}
       <FormFieldsLocked locked={readOnly}>{children}</FormFieldsLocked>
       {readOnly ? null : (
-        <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-end gap-3 border-t border-border pt-4">
           {actionsStart ? <div className="mr-auto flex items-center gap-3">{actionsStart}</div> : null}
           {cancel ? (
             <Button variant="secondary" onClick={cancel}>

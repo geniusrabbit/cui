@@ -17,7 +17,7 @@ function formatGhostLabel(children: ReactNode): ReactNode {
 }
 
 const solidClasses =
-  "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400";
+  "bg-surface-hover text-ink-600 dark:text-muted";
 
 export function Tag({
   children,
@@ -30,11 +30,11 @@ export function Tag({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded px-2 py-0.5 text-xs font-medium transition-colors",
+        "inline-flex items-center rounded-sm px-2 py-0.5 text-xs font-medium transition-colors",
         isGhost
           ? cn(
-              "bg-transparent text-slate-500 dark:text-muted",
-              "hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-400",
+              "bg-transparent text-muted",
+              "hover:bg-surface-hover hover:text-ink-600 dark:hover:text-muted",
             )
           : solidClasses,
         className,

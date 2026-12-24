@@ -23,10 +23,10 @@ export type EntityStatusIndicatorProps = {
 };
 
 const DOT_CLASSES: Record<EntityStatusDotTone, { dot: string; ring: string }> = {
-  gray: { dot: "bg-slate-400 dark:bg-slate-500", ring: "bg-slate-400" },
-  red: { dot: "bg-red-500 dark:bg-destructive", ring: "bg-red-400" },
-  amber: { dot: "bg-amber-400 dark:bg-warning", ring: "bg-amber-400" },
-  green: { dot: "bg-emerald-500 dark:bg-success", ring: "bg-emerald-400" },
+  gray: { dot: "bg-subtle dark:bg-muted", ring: "bg-subtle" },
+  red: { dot: "bg-destructive-500 dark:bg-destructive", ring: "bg-destructive-400" },
+  amber: { dot: "bg-warning-400 dark:bg-warning", ring: "bg-warning-400" },
+  green: { dot: "bg-success-500 dark:bg-success", ring: "bg-success-400" },
 };
 
 const SIZE = {
@@ -128,7 +128,7 @@ export function EntityStatusIndicator({
       {isPrivate ? (
         <span
           className={cn(
-            "flex items-center justify-center rounded-full bg-white text-slate-500 shadow-sm ring-1 ring-slate-200 dark:bg-surface dark:text-muted dark:ring-border",
+            "flex items-center justify-center rounded-full bg-surface text-muted shadow-card ring-1 ring-border",
             s.lockPos,
             s.lockWrap,
           )}

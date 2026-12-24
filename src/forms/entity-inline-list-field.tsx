@@ -95,35 +95,35 @@ export function EntityInlineListField(props: EntityInlineListFieldProps) {
         <Label>
           {label}
           {showSelectedCount && selected.length > 0 ? (
-            <span className="ml-1.5 font-normal text-slate-500 dark:text-slate-400">
+            <span className="ml-1.5 font-normal text-muted">
               ({selected.length})
             </span>
           ) : null}
         </Label>
       )}
       {description && (
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-muted">
           {description}
         </p>
       )}
 
       <div
         className={cn(
-          "rounded-lg border bg-white dark:bg-slate-900",
+          "rounded-lg border bg-surface",
           error
-            ? "border-red-400 dark:border-red-500"
-            : "border-slate-200 dark:border-slate-700",
+            ? "border-destructive-400 dark:border-destructive-500"
+            : "border-border dark:border-border-strong",
           isDisabled && "opacity-50",
         )}
       >
         {searchable && (
-          <div className="border-b border-slate-200 px-3 py-2 dark:border-slate-700">
+          <div className="border-b border-border px-3 py-2 dark:border-border-strong">
             <input
               type="text"
               value={query}
               disabled={isDisabled}
               placeholder={loading ? t("loading") : placeholder}
-              className="w-full border-0 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-slate-100 dark:placeholder:text-slate-500"
+              className="w-full border-0 bg-transparent text-sm text-foreground outline-none placeholder:text-subtle"
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
@@ -146,8 +146,8 @@ export function EntityInlineListField(props: EntityInlineListFieldProps) {
                     className={cn(
                       "flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-left text-sm transition-colors",
                       isSelected
-                        ? "bg-accent/10 font-medium text-amber-700 dark:bg-accent/15 dark:text-amber-400"
-                        : "text-slate-700 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800/60",
+                        ? "bg-accent/10 font-medium text-warning-700 dark:bg-accent/15 dark:text-warning-400"
+                        : "text-ink-700 hover:bg-background dark:text-ink-300 dark:hover:bg-surface-hover/60",
                       isDisabled && "cursor-not-allowed",
                     )}
                     onMouseDown={(e) => e.preventDefault()}
@@ -166,7 +166,7 @@ export function EntityInlineListField(props: EntityInlineListFieldProps) {
                     {isSelected && (
                       <span
                         aria-hidden
-                        className="ml-auto shrink-0 text-amber-500 dark:text-amber-400"
+                        className="ml-auto shrink-0 text-warning-500 dark:text-warning-400"
                       >
                         ✓
                       </span>
@@ -176,7 +176,7 @@ export function EntityInlineListField(props: EntityInlineListFieldProps) {
               );
             })
           ) : (
-            <li className="px-3 py-2 text-sm text-slate-400 dark:text-slate-500">
+            <li className="px-3 py-2 text-sm text-subtle">
               {loading ? t("loading") : t("noOptions")}
             </li>
           )}
@@ -184,7 +184,7 @@ export function EntityInlineListField(props: EntityInlineListFieldProps) {
       </div>
 
       {error && (
-        <p className="text-xs text-red-600 dark:text-red-400">{error}</p>
+        <p className="text-xs text-destructive-600 dark:text-destructive-400">{error}</p>
       )}
     </div>
   );

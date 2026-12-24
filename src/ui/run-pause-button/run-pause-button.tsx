@@ -18,10 +18,10 @@ export type RunPauseButtonProps = {
 };
 
 const runPauseDangerClass =
-  'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-destructive transition-colors hover:bg-red-50 dark:hover:bg-red-900/20';
+  'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-destructive transition-colors hover:bg-destructive-50 dark:hover:bg-destructive-900/20';
 
 const runPausePendingClass =
-  'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800';
+  'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-subtle transition-colors hover:bg-surface-hover';
 
 export function RunPauseButton({
   active,
@@ -49,8 +49,8 @@ export function RunPauseButton({
               : isActive && danger
                 ? runPauseDangerClass
                 : isActive
-                  ? 'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-amber-500 transition-colors hover:bg-amber-50 dark:text-amber-400 dark:hover:bg-amber-900/20'
-                  : 'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-emerald-600 transition-colors hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-900/20'
+                  ? 'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-warning-500 transition-colors hover:bg-warning-50 dark:text-warning-400 dark:hover:bg-warning-900/20'
+                  : 'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-success-600 transition-colors hover:bg-success-50 dark:text-success-400 dark:hover:bg-success-900/20'
         }
       >
         {isActive ? <PauseIcon className="h-4 w-4" /> : <PlayIcon className="h-4 w-4" />}

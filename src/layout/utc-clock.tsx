@@ -25,7 +25,7 @@ export function UtcClock() {
 
   return (
     <span
-      className="inline-flex h-7 items-center gap-1 px-1.5 text-xs tabular-nums text-slate-600 dark:text-muted"
+      className="inline-flex h-7 items-center gap-1 px-1.5 text-xs tabular-nums text-ink-600 dark:text-muted"
       aria-label={t("utcTime")}
     >
       <ClockIcon className="h-3.5 w-3.5 shrink-0" />

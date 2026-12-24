@@ -223,12 +223,12 @@ export function WindowFileDropProvider({ children }: { children: ReactNode }) {
       {isOverlayVisible &&
         createPortal(
           <div
-            className="pointer-events-none fixed inset-0 z-[500] bg-slate-950/30 p-4"
+            className="pointer-events-none fixed inset-0 z-[500] bg-overlay/30 p-4"
             data-testid="window-file-drop-overlay"
             aria-hidden="true"
           >
             <div className="flex h-full w-full items-center justify-center rounded-2xl border-2 border-dashed border-white/90">
-              <div className="flex flex-col items-center gap-3 rounded-2xl bg-slate-950/80 px-8 py-6 text-white shadow-2xl">
+              <div className="flex flex-col items-center gap-3 rounded-2xl bg-overlay/80 px-8 py-6 text-white shadow-dialog">
                 <UploadIcon className="h-10 w-10" />
                 <span className="text-lg font-semibold">
                   {t("windowDropHint")}

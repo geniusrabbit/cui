@@ -43,12 +43,12 @@ export function RangeSlider({
         <div className="min-w-0">
           {label && <Label htmlFor={inputId}>{label}</Label>}
           {hint && (
-            <p id={`${inputId}-hint`} className="text-xs text-slate-500 dark:text-slate-400">
+            <p id={`${inputId}-hint`} className="text-xs text-muted">
               {hint}
             </p>
           )}
         </div>
-        <span className="shrink-0 tabular-nums text-sm font-medium text-slate-700 dark:text-slate-300">
+        <span className="shrink-0 tabular-nums text-sm font-medium text-ink-700 dark:text-ink-300">
           {formatValue ? formatValue(shown) : `${shown}%`}
         </span>
       </div>

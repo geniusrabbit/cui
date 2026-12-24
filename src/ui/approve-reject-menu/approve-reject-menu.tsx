@@ -149,14 +149,14 @@ export function ApproveRejectMenu({
             role="dialog"
             aria-label={labels.triggerAria}
             style={{ top: position.top, left: position.left, width: PANEL_WIDTH }}
-            className="fixed z-[400] rounded-xl bg-white p-3 shadow-lg dark:bg-surface dark:shadow-black/40"
+            className="fixed z-[400] rounded-xl bg-surface p-3 shadow-popover"
             onPointerDown={(event) => event.stopPropagation()}
           >
             {blockedReason ? (
-              <p className="text-sm text-slate-600 dark:text-muted">{blockedReason}</p>
+              <p className="text-sm text-ink-600 dark:text-muted">{blockedReason}</p>
             ) : (
               <label className="block space-y-1.5">
-                <span className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-muted">
+                <span className="text-xs font-medium uppercase tracking-wide text-muted">
                   {labels.commentLabel}
                 </span>
                 <textarea
@@ -166,7 +166,7 @@ export function ApproveRejectMenu({
                   rows={3}
                   disabled={submitting}
                   autoFocus
-                  className="w-full resize-none rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 disabled:opacity-50 dark:border-border dark:bg-background dark:text-foreground dark:placeholder:text-muted"
+                  className="w-full resize-none rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground outline-none placeholder:text-subtle focus:ring-2 focus:ring-info-500 disabled:opacity-50 dark:bg-background"
                 />
               </label>
             )}
@@ -205,10 +205,10 @@ export function ApproveRejectMenu({
         onPointerDown={(event) => event.stopPropagation()}
         className={cn(
           "inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-subtle",
           variant === "approve"
-            ? "hover:bg-emerald-50 dark:hover:bg-emerald-900/20"
-            : "hover:bg-amber-50 dark:hover:bg-amber-900/20",
+            ? "hover:bg-success-50 dark:hover:bg-success-900/20"
+            : "hover:bg-warning-50 dark:hover:bg-warning-900/20",
         )}
       >
         {startIcon}

@@ -30,20 +30,20 @@ export function Card({
   return (
     <Component
       className={cn(
-        "rounded-xl bg-white shadow-sm dark:bg-surface dark:shadow-none",
+        "rounded-xl bg-surface shadow-card dark:shadow-none",
         chromeBorderClass(border),
         className,
       )}
       {...props}
     >
       {header && (
-        <div className="border-b border-slate-200 px-4 py-3 dark:border-border">
+        <div className="border-b border-border px-4 py-3">
           {header}
         </div>
       )}
       <div className={paddingStyles[padding]}>{children}</div>
       {footer && (
-        <div className="border-t border-slate-200 px-4 py-3 dark:border-border">
+        <div className="border-t border-border px-4 py-3">
           {footer}
         </div>
       )}

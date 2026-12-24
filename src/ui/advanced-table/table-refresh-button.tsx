@@ -26,7 +26,7 @@ export function TableRefreshButton({ onRefresh, loading = false }: TableRefreshB
         aria-label={t("refresh")}
         aria-busy={loading || undefined}
         disabled={loading}
-        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-transparent text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-transparent text-muted transition-colors hover:bg-surface-hover hover:text-ink-700 disabled:pointer-events-none disabled:opacity-50 dark:hover:text-border-strong"
       >
         {loading ? (
           <svg className="h-4 w-4 shrink-0 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden>

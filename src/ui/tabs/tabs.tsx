@@ -115,8 +115,8 @@ export function Tabs({
           'flex min-w-0 flex-nowrap overflow-x-auto overflow-y-hidden overscroll-x-contain [touch-action:pan-x]',
           '[scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden',
           variant === 'underline'
-            ? 'border-b border-slate-200 dark:border-slate-800'
-            : 'gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800',
+            ? 'border-b border-border'
+            : 'gap-1 rounded-lg bg-surface-hover p-1',
         )}
       >
         {tabs.map((tab) => (
@@ -137,15 +137,15 @@ export function Tabs({
                 ? cn(
                     'border-b-2 px-4 py-2 text-sm font-medium -mb-px',
                     tab.id === activeTab
-                      ? 'border-slate-900 text-slate-900 dark:border-slate-100 dark:text-slate-100'
-                      : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200',
+                      ? 'border-foreground text-foreground'
+                      : 'border-transparent text-muted hover:text-ink-700 dark:hover:text-border-strong',
                     tab.disabled && 'cursor-not-allowed opacity-50',
                   )
                 : cn(
                     'rounded-md px-3 py-1.5 text-sm font-medium',
                     tab.id === activeTab
-                      ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-slate-100'
-                      : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200',
+                      ? 'bg-surface text-foreground shadow-card'
+                      : 'text-muted hover:text-ink-700 dark:hover:text-border-strong',
                     tab.disabled && 'cursor-not-allowed opacity-50',
                   ),
             )}

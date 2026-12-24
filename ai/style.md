@@ -11,9 +11,12 @@
 
 ## Color
 
-- Use tokens and the `slate` scale: `bg-surface`, `text-foreground`, `text-muted`, `border-border`. In the
-  dark theme `slate` is already remapped, so a hex value or `bg-gray-*` will stand out.
-- Test every page in both themes. Dark variants use the `dark:` prefix.
+- Use tokens only: `bg-surface`, `text-foreground`, `text-muted`, `text-subtle`, `border-border`, `text-info`.
+  A hex value or a Tailwind palette class (`bg-gray-*`, `text-slate-*`, `text-blue-*`) ignores the colors of
+  the project and does not follow the dark theme.
+- Tokens change with the theme by themselves. Add a `dark:` variant only when the dark theme needs another
+  token. Shades such as `ink-700` or `success-50` are internal to cui.
+- Test every page in both themes.
 - Status colors mean one thing: green is running or approved, amber is paused or needs attention, red is
   rejected or failed, gray is waiting or draft. Always with text or a tooltip.
 - One primary button per page. Delete is `danger` in a dialog and `destructive` in a menu.

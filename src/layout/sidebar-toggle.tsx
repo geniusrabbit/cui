@@ -19,7 +19,7 @@ export function SidebarToggle({ className }: SidebarToggleProps) {
       type="button"
       onClick={toggle}
       className={cn(
-        'inline-flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-800 dark:text-slate-400 dark:hover:bg-slate-800',
+        'inline-flex h-7 w-7 items-center justify-center rounded-md border border-border text-ink-600 transition-colors hover:bg-surface-hover dark:text-muted',
         className,
       )}
       aria-label={t(expanded ? "collapseMenu" : "expandMenu")}

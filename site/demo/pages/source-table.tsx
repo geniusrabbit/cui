@@ -56,7 +56,7 @@ export function SourceTable({
       header: "ID",
       align: "right",
       sortable: true,
-      cellClassName: "font-mono text-xs text-slate-500 dark:text-slate-400",
+      cellClassName: "font-mono text-xs text-muted",
       accessor: "id",
     },
     {
@@ -82,11 +82,11 @@ export function SourceTable({
           <div className="min-w-0">
             <Link
               href={`/demo/sources/${row.id}/edit`}
-              className="text-blue-600 hover:underline dark:text-blue-400"
+              className="text-info-600 hover:underline dark:text-info-400"
             >
               {row.title}
             </Link>
-            <span className="mt-0.5 block max-w-[260px] truncate text-xs text-slate-500 dark:text-slate-400">
+            <span className="mt-0.5 block max-w-[260px] truncate text-xs text-muted">
               {row.url}
             </span>
           </div>

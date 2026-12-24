@@ -366,11 +366,11 @@ export function RightDrawer({
 
   const nestedTitle = screenHeader?.nestedTitle;
   const headerClassName = screenHeader
-    ? "flex items-center justify-between gap-3 border-b border-slate-200 px-6 py-4 dark:border-slate-800"
-    : "flex items-center justify-between border-b border-slate-200 px-6 py-4 dark:border-slate-800";
+    ? "flex items-center justify-between gap-3 border-b border-border px-6 py-4"
+    : "flex items-center justify-between border-b border-border px-6 py-4";
   const headerTitleClassName = screenHeader
-    ? "truncate text-lg font-semibold text-slate-900 dark:text-slate-100"
-    : "text-lg font-semibold text-slate-900 dark:text-slate-100";
+    ? "truncate text-lg font-semibold text-foreground"
+    : "text-lg font-semibold text-foreground";
   const headerTitle = nestedTitle ?? screenHeader?.title ?? title;
   const headerTitleElement = (
     <h2 id={headerTitleId} className={headerTitleClassName}>
@@ -382,15 +382,15 @@ export function RightDrawer({
   const panel = (
     <div
       className={cn(
-        "flex flex-col bg-white shadow-2xl dark:bg-slate-950",
+        "flex flex-col bg-surface shadow-dialog dark:bg-background",
         isModal
           ? cn(
-              "pointer-events-auto relative max-h-[calc(100%-3rem)] w-full rounded-xl border border-slate-200 transition-opacity dark:border-slate-800",
+              "pointer-events-auto relative max-h-[calc(100%-3rem)] w-full rounded-xl border border-border transition-opacity",
               width === "narrow" ? "max-w-md" : "max-w-[1024px]",
               isVisible ? "opacity-100 duration-300 ease-out" : "opacity-0 duration-300 ease-in",
             )
           : cn(
-              "absolute top-0 border-slate-200 transition-transform dark:border-slate-800",
+              "absolute top-0 border-border transition-transform",
               isFullscreen
                 ? "inset-0 h-full w-full"
                 : cn(
@@ -431,7 +431,7 @@ export function RightDrawer({
               <Tooltip key={mode} content={translate(labelKey)}>
                 <Button
                   variant="ghost"
-                  className="h-9 w-9 px-0 aria-pressed:bg-slate-100 aria-pressed:text-slate-900 dark:aria-pressed:bg-surface-hover dark:aria-pressed:text-foreground"
+                  className="h-9 w-9 px-0 aria-pressed:bg-surface-hover aria-pressed:text-foreground"
                   onClick={() => selectPresentation(mode)}
                   aria-label={translate(labelKey)}
                   aria-pressed={presentation === mode}
@@ -461,7 +461,7 @@ export function RightDrawer({
         <div className="fixed inset-0 z-50">
           <div
             className={cn(
-              "absolute inset-0 bg-slate-950/40 backdrop-blur-xs transition-opacity duration-300",
+              "absolute inset-0 bg-overlay/40 backdrop-blur-xs transition-opacity duration-300",
               isVisible ? "opacity-100" : "opacity-0",
             )}
             onMouseDown={handleBackdropMouseDown}

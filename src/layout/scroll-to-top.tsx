@@ -12,7 +12,7 @@ export type ScrollToTopProps = {
 };
 
 const FLOATING_BUTTON =
-  'pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full bg-[#2b3139] text-white shadow-lg transition-colors hover:bg-[#3c4450] disabled:cursor-default disabled:hover:bg-[#2b3139]';
+  'pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full bg-floating text-floating-foreground shadow-popover transition-colors hover:bg-floating-hover disabled:cursor-default disabled:hover:bg-floating';
 
 /**
  * Bottom-right floating buttons: scroll to top, and to its left the refresh of

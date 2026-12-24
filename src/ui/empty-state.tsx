@@ -15,15 +15,15 @@ export function EmptyState({ title, description, icon, action, className }: Empt
   return (
     <div
       className={cn(
-        "flex flex-col items-center gap-3 rounded-lg border border-dashed border-slate-300 px-6 py-12 text-center dark:border-border",
+        "flex flex-col items-center gap-3 rounded-lg border border-dashed border-border-strong px-6 py-12 text-center dark:border-border",
         className,
       )}
     >
-      {icon ? <div className="text-slate-400 dark:text-muted [&_svg]:h-8 [&_svg]:w-8">{icon}</div> : null}
+      {icon ? <div className="text-subtle [&_svg]:h-8 [&_svg]:w-8">{icon}</div> : null}
       <div className="max-w-md space-y-1">
-        <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{title}</p>
+        <p className="text-sm font-semibold text-foreground">{title}</p>
         {description ? (
-          <p className="text-sm text-slate-500 dark:text-muted">{description}</p>
+          <p className="text-sm text-muted">{description}</p>
         ) : null}
       </div>
       {action}

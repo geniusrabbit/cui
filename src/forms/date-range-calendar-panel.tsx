@@ -40,23 +40,23 @@ function dayCellClassName(state: DayCellState, options: DayStyleOptions) {
     'relative z-[1] h-8 w-full text-xs transition-colors',
     selected &&
       (state === 'start' || state === 'end' || state === 'single') &&
-      'bg-blue-500 font-medium text-white hover:bg-blue-600 dark:bg-blue-500 dark:hover:bg-blue-400',
-    selected && state === 'middle' && 'bg-blue-100 font-medium text-blue-900 dark:bg-blue-950/70 dark:text-blue-100',
+      'bg-info-500 font-medium text-white hover:bg-info-600 dark:hover:bg-info-400',
+    selected && state === 'middle' && 'bg-info-100 font-medium text-info-900 dark:bg-info-950/70 dark:text-info-100',
     selected && state === 'start' && 'rounded-l-md',
     selected && state === 'end' && 'rounded-r-md',
     selected && state === 'single' && 'rounded-md',
     !selected &&
       state === 'outside' &&
-      'text-slate-300 hover:bg-transparent dark:text-slate-700',
+      'text-border-strong hover:bg-transparent',
     !selected &&
       state !== 'outside' &&
       options.dimPastDates &&
       options.isPast &&
-      'font-normal text-slate-400 hover:bg-slate-50 dark:text-slate-600 dark:hover:bg-slate-800/50',
+      'font-normal text-subtle hover:bg-background dark:text-ink-600 dark:hover:bg-surface-hover/50',
     !selected &&
       state !== 'outside' &&
       (!options.dimPastDates || !options.isPast) &&
-      'font-medium text-slate-800 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-slate-800',
+      'font-medium text-ink-800 hover:bg-surface-hover dark:text-foreground',
     !selected &&
       options.highlightWeekends &&
       options.isWeekend &&
@@ -69,8 +69,8 @@ function pickerCellClassName(active = false) {
   return cn(
     'rounded-md px-2 py-2 text-xs font-medium transition-colors',
     active
-      ? 'bg-blue-500 text-white dark:bg-blue-500'
-      : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800',
+      ? 'bg-info-500 text-white'
+      : 'text-ink-700 hover:bg-surface-hover dark:text-border-strong',
   );
 }
 
@@ -141,7 +141,7 @@ export function DateRangeCalendarPanel({
         {showNavigation || (enableMonthYearPicker && pickerMode !== 'days') ? (
           <button
             type="button"
-            className="rounded-md p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+            className="rounded-md p-1 text-muted hover:bg-surface-hover hover:text-ink-800 dark:hover:text-foreground"
             aria-label={t("previousMonth")}
             onClick={() => {
               if (pickerMode === 'years') {
@@ -167,8 +167,8 @@ export function DateRangeCalendarPanel({
           className={cn(
             'min-w-0 flex-1 truncate px-1 text-center text-sm font-semibold',
             enableMonthYearPicker
-              ? 'text-slate-900 hover:text-blue-600 dark:text-slate-100 dark:hover:text-blue-400'
-              : 'cursor-default text-slate-900 dark:text-slate-100',
+              ? 'text-foreground hover:text-info-600 dark:hover:text-info-400'
+              : 'cursor-default text-foreground',
           )}
           onClick={openYearPicker}
         >
@@ -178,7 +178,7 @@ export function DateRangeCalendarPanel({
         {showNavigation || (enableMonthYearPicker && pickerMode !== 'days') ? (
           <button
             type="button"
-            className="rounded-md p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+            className="rounded-md p-1 text-muted hover:bg-surface-hover hover:text-ink-800 dark:hover:text-foreground"
             aria-label={t("nextMonth")}
             onClick={() => {
               if (pickerMode === 'years') {
@@ -240,12 +240,12 @@ export function DateRangeCalendarPanel({
                 'flex flex-col',
                 highlightWeekends &&
                   isWeekendColumn(columnIndex) &&
-                  'rounded-sm bg-slate-50 dark:bg-slate-800/45',
+                  'rounded-sm bg-background dark:bg-surface-hover/45',
               )}
             >
               <div
                 className={cn(
-                  'flex h-7 items-center justify-center text-[11px] text-slate-500 dark:text-slate-400',
+                  'flex h-7 items-center justify-center text-[11px] text-muted',
                   highlightWeekends && isWeekendColumn(columnIndex) && 'font-semibold',
                 )}
               >

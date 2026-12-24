@@ -48,7 +48,7 @@ export function TableRowActionsMenu({
             type="button"
             aria-label={ariaLabel}
             startIcon={
-              <EllipsisIcon className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+              <EllipsisIcon className="h-4 w-4 text-muted" />
             }
           />
         </Tooltip>
@@ -59,7 +59,7 @@ export function TableRowActionsMenu({
           index === separatorBefore ? (
             <div
               role="separator"
-              className="-mx-1 my-1 border-t border-slate-100 dark:border-border"
+              className="-mx-1 my-1 border-t border-surface-hover dark:border-border"
             />
           ) : null;
         if (action.href) {
@@ -72,8 +72,8 @@ export function TableRowActionsMenu({
                 className={cn(
                   "flex w-full items-center gap-2 px-4 py-2 text-sm transition-colors",
                   action.destructive
-                    ? "text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20"
-                    : "text-slate-700 hover:bg-slate-100 dark:text-foreground dark:hover:bg-surface-hover",
+                    ? "text-destructive-600 hover:bg-destructive-50 dark:text-destructive-400 dark:hover:bg-destructive-900/20"
+                    : "text-ink-700 hover:bg-surface-hover dark:text-foreground",
                   action.disabled && "pointer-events-none opacity-50",
                 )}
               >

@@ -138,24 +138,44 @@ Texts of the project itself stay in the project's own translations.
 
 ## Own colors
 
-Override the variables after the theme import, or after `styles.css`. The full list is on the
-[Colors and type](#/components/colors) page.
+Every color of the components comes from one list of CSS variables. Override the ones you need after the
+theme import, or after `styles.css`. The [Colors and type](#/components/colors) page shows them all.
 
 ```css
 :root {
   --primary: #0f766e;
   --primary-hover: #115e59;
+  --accent: #0d9488;
+  --accent-hover: #0f766e;
 }
 :root.dark {
   --primary: #2dd4bf;
   --primary-hover: #14b8a6;
   --primary-foreground: #042f2e;
+  --accent: #2dd4bf;
+  --accent-hover: #14b8a6;
+  --accent-foreground: #042f2e;
+  --info: #2dd4bf;
 }
 ```
 
+| Variables | What they color |
+| --- | --- |
+| `--background`, `--surface`, `--surface-hover`, `--muted-bg` | Page, blocks on it, hover, quiet fills |
+| `--foreground`, `--muted`, `--subtle` | Text, secondary text, placeholders and icons |
+| `--border`, `--border-strong` | Dividers and strokes |
+| `--primary`, `--primary-hover`, `--primary-foreground` | Main button |
+| `--accent`, `--accent-hover`, `--accent-foreground` | Focus and active elements |
+| `--info` | Links, switches, picked dates; follows `--accent` in the light theme |
+| `--success`, `--warning`, `--destructive`, `--pending` | Statuses, notices, delete buttons |
+| `--chart-1` to `--chart-6` | Chart series in order |
+| `--chart-axis`, `--chart-grid`, `--chart-tooltip`, `--chart-tooltip-border`, `--chart-tooltip-foreground` | The rest of a chart |
+| `--card-shadow`, `--popover-shadow`, `--dialog-shadow`, `--menu-shadow` | Shadows |
+| `--overlay`, `--floating`, `--floating-hover`, `--floating-foreground` | Backdrop of dialogs, scroll-to-top button |
+
 - Write the dark theme as `:root.dark`. A plain `.dark` is weaker than the selector of cui and has no effect.
-- Many components use the Tailwind scales directly. Override those the same way: `--color-slate-*` for
-  text, borders and fills, `--color-blue-*` for switches and the active menu item, `--color-emerald-*`,
-  `--color-amber-*` and `--color-red-*` for statuses.
-- Chart series do not follow the variables. Pass `color` in `series` of `ChartCard`. The tooltip and the axis
-  labels of a chart, and the scroll-to-top button, have fixed colors.
+- A variable set in `:root` applies to the dark theme too, unless cui or the project sets it in `:root.dark`.
+- Light and dark shades, such as the fill of a badge or the text on it, are computed from these variables. Do
+  not set `--success-50`, `--ink-700` and the like.
+- Size and type: `--radius-sm` to `--radius-2xl` for corners, `--spacing` for density, `--text-xs` to
+  `--text-2xl` for font sizes, `--font-geist-sans` and `--font-geist-mono` for fonts.

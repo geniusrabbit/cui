@@ -28,12 +28,12 @@ export function HeaderBreadcrumbs({ crumbs, ariaLabel }: HeaderBreadcrumbsProps)
         const className =
           'block h-7 min-w-0 truncate leading-7 ' +
           (last
-            ? 'text-slate-900 dark:text-foreground'
-            : 'text-slate-500 transition-colors hover:text-slate-900 dark:text-muted dark:hover:text-foreground');
+            ? 'text-foreground'
+            : 'text-muted transition-colors hover:text-foreground');
         return (
           <span key={`${crumb.href ?? 'current'}-${index}`} className="contents">
             {index > 0 ? (
-              <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-slate-400 dark:text-muted" />
+              <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-subtle" />
             ) : null}
             {last || !crumb.href ? (
               <span title={crumb.label} className={className} aria-current={last ? 'page' : undefined}>
