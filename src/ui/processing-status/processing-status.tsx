@@ -6,13 +6,13 @@ import { cn } from "../../lib/cn";
 type BadgeVariant = "info" | "warning" | "error" | "neutral";
 
 const VARIANT_STYLES: Record<BadgeVariant, string> = {
-  info: "bg-blue-50 text-blue-700 ring-blue-700/10 dark:bg-accent/10 dark:text-accent dark:ring-accent/30",
+  info: "bg-info-50 text-info-700 ring-info-700/10 dark:bg-accent/10 dark:text-accent dark:ring-accent/30",
   warning:
-    "bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-warning/10 dark:text-warning dark:ring-warning/30",
+    "bg-warning-50 text-warning-700 ring-warning-600/20 dark:bg-warning/10 dark:text-warning dark:ring-warning/30",
   error:
-    "bg-red-50 text-red-700 ring-red-600/20 dark:bg-destructive/10 dark:text-destructive dark:ring-destructive/30",
+    "bg-destructive-50 text-destructive-700 ring-destructive-600/20 dark:bg-destructive/10 dark:text-destructive dark:ring-destructive/30",
   neutral:
-    "bg-slate-100 text-slate-600 ring-slate-500/10 dark:bg-surface-hover dark:text-muted dark:ring-border",
+    "bg-surface-hover text-ink-600 ring-muted/10 dark:text-muted dark:ring-border",
 };
 
 /** Lifecycle of a file or a background job. */

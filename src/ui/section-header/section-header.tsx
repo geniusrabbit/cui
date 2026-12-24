@@ -20,14 +20,14 @@ export function SectionHeader({
     <div className={cn('flex items-center justify-between gap-4', className)} {...props}>
       <div className="flex items-center gap-3 min-w-0">
         {icon ? (
-          <span className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-600 dark:border-slate-800 dark:text-slate-200">
+          <span className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-border text-ink-600 dark:text-border-strong">
             {icon}
           </span>
         ) : null}
         <div className="min-w-0">
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">{title}</h2>
+          <h2 className="text-lg font-semibold text-foreground">{title}</h2>
           {description ? (
-            <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{description}</p>
+            <p className="mt-0.5 text-sm text-muted">{description}</p>
           ) : null}
         </div>
       </div>

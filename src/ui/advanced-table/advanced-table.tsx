@@ -229,10 +229,10 @@ function resolveAlignment(align?: AdvancedTableColumn<TableRow>["align"]) {
 }
 
 const tableFrameClassName =
-  "overflow-hidden rounded-lg bg-white dark:bg-slate-900";
+  "overflow-hidden rounded-lg bg-surface";
 
 const tableRowDividerClassName =
-  "border-t border-slate-200/50 dark:border-slate-800/70";
+  "border-t border-border/50 dark:border-border/70";
 
 function dividerClassNames(before: boolean, after: boolean) {
   return cn(before && columnDividerBeforeClassName, after && columnDividerAfterClassName);
@@ -741,7 +741,7 @@ export function AdvancedTable<T extends TableRow>({
         {tree.hasChildren ? (
           <button
             type="button"
-            className="-my-1 flex h-6 w-6 shrink-0 items-center justify-center rounded text-slate-400 transition-colors hover:bg-slate-500/15 hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:focus-visible:ring-accent"
+            className="-my-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-sm text-subtle transition-colors hover:bg-muted/15 hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-info-500 dark:focus-visible:ring-accent"
             aria-expanded={tree.expanded}
             aria-label={tree.expanded ? t("collapseRow") : t("expandRow")}
             onClick={(event) => {
@@ -831,7 +831,7 @@ export function AdvancedTable<T extends TableRow>({
         />
       )}
       {showToolbar && (
-        <div className="flex flex-wrap items-center gap-2 border-b border-slate-200/60 pl-1.5 pr-4 py-1.5 dark:border-slate-700/60">
+        <div className="flex flex-wrap items-center gap-2 border-b border-border/60 pl-1.5 pr-4 py-1.5 dark:border-border-strong/60">
           {onRefresh ? (
             <TableRefreshButton onRefresh={handleRefresh} loading={toolbarBusy} />
           ) : null}
@@ -859,7 +859,7 @@ export function AdvancedTable<T extends TableRow>({
             aria-hidden={!toolbarBusy}
           >
             <div
-              className="absolute inset-y-0 w-1/2 bg-blue-500 dark:bg-blue-400"
+              className="absolute inset-y-0 w-1/2 bg-info-500 dark:bg-info-400"
               style={{
                 animation: toolbarBusy ? "table-indeterminate 1.5s linear infinite" : "none",
               }}
@@ -872,7 +872,7 @@ export function AdvancedTable<T extends TableRow>({
         <table className="w-full border-collapse text-left text-sm">
           <thead
             ref={theadRef}
-            className="bg-slate-100 text-xs font-light uppercase tracking-[0.14em] text-slate-500 dark:bg-slate-800 dark:text-slate-400 [&_th]:font-light"
+            className="bg-surface-hover text-xs font-light uppercase tracking-[0.14em] text-muted [&_th]:font-light"
           >
             <tr
               className={cn(
@@ -964,7 +964,7 @@ export function AdvancedTable<T extends TableRow>({
             {summaryRow && (
               <tr
                 className={cn(
-                  "group border-b-2 border-slate-200 bg-slate-50/70 font-semibold text-slate-800 dark:border-slate-800 dark:bg-slate-950/40 dark:text-slate-100",
+                  "group border-b-2 border-border bg-background/70 font-semibold text-ink-800 dark:bg-background/40 dark:text-foreground",
                   summaryRowClassName,
                 )}
               >
@@ -994,7 +994,7 @@ export function AdvancedTable<T extends TableRow>({
                 <td
                   className={cn(
                     spacing.loadingCell,
-                    "text-center text-sm text-slate-500 dark:text-slate-400",
+                    "text-center text-sm text-muted",
                   )}
                   colSpan={colSpan}
                 >
@@ -1009,7 +1009,7 @@ export function AdvancedTable<T extends TableRow>({
                 <td
                   className={cn(
                     spacing.emptyCell,
-                    "text-center text-sm text-slate-500 dark:text-slate-400",
+                    "text-center text-sm text-muted",
                   )}
                   colSpan={colSpan}
                 >
@@ -1029,9 +1029,9 @@ export function AdvancedTable<T extends TableRow>({
                       className={cn(
                         "group",
                         tableRowDividerClassName,
-                        "text-slate-600 transition hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-900/40",
+                        "text-ink-600 transition hover:bg-background dark:text-ink-300 dark:hover:bg-surface/40",
                         rowClickable && "cursor-pointer",
-                        isSelected && "bg-blue-50/50 dark:bg-blue-950/20",
+                        isSelected && "bg-info-50/50 dark:bg-info-950/20",
                         rowClassName?.(row),
                       )}
                       style={rowStyle?.(row)}
@@ -1079,7 +1079,7 @@ export function AdvancedTable<T extends TableRow>({
                         >
                           <ChevronDownIcon
                             className={cn(
-                              "mx-auto h-4 w-4 text-slate-400 transition-transform",
+                              "mx-auto h-4 w-4 text-subtle transition-transform",
                               isExpanded && "rotate-180",
                             )}
                           />
@@ -1107,7 +1107,7 @@ export function AdvancedTable<T extends TableRow>({
                           colSpan={colSpan}
                           className={cn(
                             spacing.bodyCell,
-                            "bg-slate-50 dark:bg-slate-950/40",
+                            "bg-background dark:bg-background/40",
                           )}
                           onClick={(event) => event.stopPropagation()}
                         >
@@ -1130,7 +1130,7 @@ export function AdvancedTable<T extends TableRow>({
           aria-hidden={!toolbarBusy}
         >
           <div
-            className="absolute inset-y-0 w-1/2 bg-blue-500 dark:bg-blue-400"
+            className="absolute inset-y-0 w-1/2 bg-info-500 dark:bg-info-400"
             style={{
               animation: toolbarBusy
                 ? "table-indeterminate 1.5s linear infinite"

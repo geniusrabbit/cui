@@ -89,8 +89,8 @@ export function InlineEdit({
         placeholder={placeholder}
         aria-label={ariaLabel}
         className={cn(
-          "block w-full min-w-0 rounded-md border border-blue-400 bg-transparent px-2 py-0.5 outline-none ring-2 ring-blue-100 transition-colors",
-          "dark:border-blue-500 dark:ring-blue-950",
+          "block w-full min-w-0 rounded-md border border-info-400 bg-transparent px-2 py-0.5 outline-none ring-2 ring-info-100 transition-colors",
+          "dark:border-info-500 dark:ring-info-950",
           isSaving && "opacity-60",
           className,
         )}
@@ -107,8 +107,8 @@ export function InlineEdit({
       onKeyDown={(e) => e.key === "Enter" && startEditing()}
       className={cn(
         "group/ie inline-flex cursor-text items-center gap-1 rounded-md px-2 py-0.5 transition-all select-none",
-        "ring-0 hover:ring-1 hover:ring-slate-300 dark:hover:ring-slate-600",
-        "hover:bg-slate-50/50 dark:hover:bg-slate-800/40",
+        "ring-0 hover:ring-1 hover:ring-border-strong dark:hover:ring-ink-600",
+        "hover:bg-background/50 dark:hover:bg-surface-hover/40",
         disabled && "pointer-events-none opacity-60",
         className,
       )}
@@ -116,10 +116,10 @@ export function InlineEdit({
       {value ? (
         <span className="min-w-0 truncate">{value}</span>
       ) : (
-        <span className="min-w-0 truncate text-slate-400">{placeholder}</span>
+        <span className="min-w-0 truncate text-subtle">{placeholder}</span>
       )}
       <PencilIcon
-        className="h-3.5 w-3.5 shrink-0 text-slate-400 opacity-0 transition-opacity group-hover/ie:opacity-100"
+        className="h-3.5 w-3.5 shrink-0 text-subtle opacity-0 transition-opacity group-hover/ie:opacity-100"
         aria-hidden="true"
       />
     </div>

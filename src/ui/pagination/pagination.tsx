@@ -75,7 +75,7 @@ export function Pagination({
             className="h-8 min-w-[4.5rem] !py-1"
           />
         ) : null}
-        <p className="text-slate-500 dark:text-slate-400">
+        <p className="text-muted">
           {t("pageOf", { page, totalPages, total })}
         </p>
       </div>
@@ -91,7 +91,7 @@ export function Pagination({
           </Button>
           {getPages().map((p, i) =>
             p === "..." ? (
-              <span key={`ellipsis-${i}`} className="px-2 text-slate-400">
+              <span key={`ellipsis-${i}`} className="px-2 text-subtle">
                 …
               </span>
             ) : (
@@ -104,8 +104,8 @@ export function Pagination({
                   "h-7 min-w-7 rounded-md px-2 text-xs font-medium transition-colors",
                   disabled && "cursor-not-allowed opacity-50",
                   p === page
-                    ? "bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900"
-                    : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800",
+                    ? "bg-foreground text-surface"
+                    : "text-ink-600 hover:bg-surface-hover dark:text-ink-300",
                 )}
               >
                 {p}

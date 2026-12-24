@@ -75,7 +75,7 @@ Application shell: menu, scrolling content column and overlay slot. Mount once, 
 | --- | --- | --- | --- |
 | `variant` | `"error" \| "success" \| "warning" \| "neutral" \| "info" \| "pending"` | `"neutral"` |  |
 | `size` | `'sm' \| 'md'` | `"sm"` |  |
-| `pill` | `boolean` | `true` | Default pill (`rounded-full`). `false` → square (`rounded`) for codes. |
+| `pill` | `boolean` | `true` | Default pill (`rounded-full`). `false` → square (`rounded-sm`) for codes. |
 
 + native
 

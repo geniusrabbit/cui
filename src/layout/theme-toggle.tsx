@@ -36,7 +36,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
     return (
       <div
         className={cn(
-          "h-7 w-7 rounded-md border border-slate-200 dark:border-border",
+          "h-7 w-7 rounded-md border border-border",
           className,
         )}
       />
@@ -51,7 +51,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       onClick={handleToggle}
       aria-label={t(isDark ? "lightTheme" : "darkTheme")}
       className={cn(
-        "inline-flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 text-slate-600 transition-colors hover:bg-slate-100 dark:border-border dark:text-muted dark:hover:bg-surface-hover",
+        "inline-flex h-7 w-7 items-center justify-center rounded-md border border-border text-ink-600 transition-colors hover:bg-surface-hover dark:text-muted",
         className,
       )}
     >

@@ -45,7 +45,7 @@ export function LinkTabs({ label, tabs, className }: LinkTabsProps) {
   }, [activeHref]);
 
   return (
-    <div className={cn('border-b border-slate-200 dark:border-border', className)}>
+    <div className={cn('border-b border-border', className)}>
       <nav
         ref={listRef}
         aria-label={label}
@@ -63,11 +63,11 @@ export function LinkTabs({ label, tabs, className }: LinkTabsProps) {
               className={cn(
                 'group shrink-0 whitespace-nowrap border-b-2 px-1 py-1 text-sm font-medium -mb-px transition-colors',
                 active
-                  ? 'border-slate-900 text-slate-900 dark:border-slate-100 dark:text-slate-100'
-                  : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-foreground',
+                  ? 'border-foreground text-foreground'
+                  : 'border-transparent text-muted hover:text-ink-700 dark:hover:text-foreground',
               )}
             >
-              <span className="block rounded-lg px-3 py-1 group-hover:bg-slate-100 dark:group-hover:bg-surface-hover">
+              <span className="block rounded-lg px-3 py-1 group-hover:bg-surface-hover">
                 {tab.label}
               </span>
             </Link>

@@ -23,7 +23,7 @@ export function LayoutPage() {
   return (
     <GeneralLayout title={layout.title} icon={<Icon />}>
       <div className="space-y-8">
-        <p className="max-w-3xl text-sm text-slate-500 dark:text-muted">{layout.description}</p>
+        <p className="max-w-3xl text-sm text-muted">{layout.description}</p>
 
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -43,14 +43,14 @@ export function LayoutPage() {
             key={layout.demo}
             title={`${layout.title} demo`}
             src={demoUrl}
-            className="mx-auto block h-[44rem] rounded-lg border border-slate-200 bg-background dark:border-border"
+            className="mx-auto block h-[44rem] rounded-lg border border-border bg-background"
             style={{ width: width === "phone" ? 390 : "100%" }}
           />
         </section>
 
         <section className="max-w-3xl space-y-3">
-          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Rules</h2>
-          <ul className="list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
+          <h2 className="text-base font-semibold text-foreground">Rules</h2>
+          <ul className="list-disc space-y-1 pl-5 text-sm text-ink-700 dark:text-ink-300">
             {layout.rules.map((rule) => (
               <li key={rule}>{rule}</li>
             ))}
@@ -58,7 +58,7 @@ export function LayoutPage() {
         </section>
 
         <section className="max-w-5xl space-y-3">
-          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Code</h2>
+          <h2 className="text-base font-semibold text-foreground">Code</h2>
           <Tabs
             tabs={layout.files.map((file) => ({
               id: file,

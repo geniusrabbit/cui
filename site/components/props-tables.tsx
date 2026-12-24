@@ -22,14 +22,14 @@ export function PropsTables({ names }: { names: string[] }) {
 
   return (
     <section className="space-y-6">
-      <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Props</h2>
+      <h2 className="text-base font-semibold text-foreground">Props</h2>
       {components.map((component) => (
         <div key={component.name} className="space-y-2">
-          <h3 className="font-mono text-sm font-medium text-slate-900 dark:text-slate-100">
+          <h3 className="font-mono text-sm font-medium text-foreground">
             {component.name}
           </h3>
           {component.doc ? (
-            <p className="text-sm text-slate-500 dark:text-muted">
+            <p className="text-sm text-muted">
               <DocText>{component.doc}</DocText>
             </p>
           ) : null}
@@ -44,7 +44,7 @@ export function PropsTables({ names }: { names: string[] }) {
                   <>
                     {prop.name}
                     {prop.required ? (
-                      <span className="text-red-500 dark:text-red-400" title="Required">
+                      <span className="text-destructive-500 dark:text-destructive-400" title="Required">
                         {" "}
                         *
                       </span>
@@ -57,7 +57,7 @@ export function PropsTables({ names }: { names: string[] }) {
                 header: "Type",
                 cellClassName: "align-top",
                 render: (prop) => (
-                  <span className="block min-w-48 max-w-sm whitespace-normal break-words font-mono text-xs text-slate-600 dark:text-slate-300">
+                  <span className="block min-w-48 max-w-sm whitespace-normal break-words font-mono text-xs text-ink-600 dark:text-ink-300">
                     {prop.type}
                   </span>
                 ),
@@ -73,7 +73,7 @@ export function PropsTables({ names }: { names: string[] }) {
                 header: "Notes",
                 cellClassName: "align-top",
                 render: (prop) => (
-                  <span className="block min-w-56 whitespace-normal text-xs text-slate-600 dark:text-slate-300">
+                  <span className="block min-w-56 whitespace-normal text-xs text-ink-600 dark:text-ink-300">
                     <DocText>{prop.doc}</DocText>
                   </span>
                 ),
@@ -81,7 +81,7 @@ export function PropsTables({ names }: { names: string[] }) {
             ]}
           />
           {component.native ? (
-            <p className="text-xs text-slate-500 dark:text-muted">
+            <p className="text-xs text-muted">
               Also takes the attributes of its HTML element.
             </p>
           ) : null}

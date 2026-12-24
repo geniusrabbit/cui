@@ -26,10 +26,10 @@ export function NavSectionComponent({
   return (
     <div>
       {showDivider ? (
-        <hr className="mx-2 mb-2 border-slate-200 dark:border-slate-800" />
+        <hr className="mx-2 mb-2 border-border" />
       ) : null}
       {!collapsed ? (
-        <p className="mb-1.5 px-3 text-xs font-semibold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">
+        <p className="mb-1.5 px-3 text-xs font-semibold uppercase tracking-[0.2em] text-subtle">
           {section.title}
         </p>
       ) : null}

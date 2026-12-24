@@ -13,7 +13,7 @@ export function GuidePage() {
   return (
     <GeneralLayout title={guide.title} icon={<Icon />}>
       <div className="max-w-3xl">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-500 dark:text-muted">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
           <p>
             AI agents read this page from the package:{" "}
             <code className="font-mono text-xs">@geniusrabbit/cui/ai/{guide.file}</code>

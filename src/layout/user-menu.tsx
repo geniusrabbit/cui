@@ -21,7 +21,7 @@ function Avatar({ name, url }: { name: string; url?: string | null }) {
   return (
     <span
       aria-hidden="true"
-      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs font-semibold text-slate-700 dark:bg-slate-700 dark:text-slate-100"
+      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-border text-xs font-semibold text-ink-700 dark:bg-border-strong dark:text-foreground"
     >
       {name.trim().charAt(0).toUpperCase() || "?"}
     </span>
@@ -44,7 +44,7 @@ export function UserMenu({ name, subtitle, avatarUrl, actions }: UserMenuProps) 
           aria-haspopup="menu"
           className={cn(
             withDropdownOpenHover(
-              "flex items-center gap-2 rounded-lg p-1 transition-colors hover:bg-slate-100 dark:hover:bg-surface-hover",
+              "flex items-center gap-2 rounded-lg p-1 transition-colors hover:bg-surface-hover",
             ),
             !compact && "w-full",
           )}
@@ -52,11 +52,11 @@ export function UserMenu({ name, subtitle, avatarUrl, actions }: UserMenuProps) 
           <Avatar name={name} url={avatarUrl} />
           {compact ? null : (
             <span className="min-w-0 text-left">
-              <span className="block truncate text-xs font-medium leading-none text-slate-900 dark:text-slate-100">
+              <span className="block truncate text-xs font-medium leading-none text-foreground">
                 {name}
               </span>
               {subtitle ? (
-                <span className="mt-1 block truncate text-xs leading-none text-slate-500 dark:text-muted">
+                <span className="mt-1 block truncate text-xs leading-none text-muted">
                   {subtitle}
                 </span>
               ) : null}

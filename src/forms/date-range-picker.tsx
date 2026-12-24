@@ -379,7 +379,7 @@ export function DateRangePicker({
               // panel left = trigger left (grow right) or panel right = trigger right (grow left).
               'fixed z-[400] flex flex-col p-4',
               compact
-                ? 'inset-0 bg-white dark:bg-slate-900'
+                ? 'inset-0 bg-surface'
                 : cn(
                     glassPanelClassName,
                     'max-h-[calc(100dvh-1rem)] max-w-[92vw]',
@@ -387,11 +387,11 @@ export function DateRangePicker({
                   ),
             )}
           >
-            <div className="mb-4 flex shrink-0 items-center justify-between gap-3 border-b border-slate-100 pb-3 dark:border-slate-800">
+            <div className="mb-4 flex shrink-0 items-center justify-between gap-3 border-b border-surface-hover pb-3 dark:border-border">
               {!independentCalendars ? (
                 <button
                   type="button"
-                  className="rounded-md p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                  className="rounded-md p-1 text-muted hover:bg-surface-hover hover:text-ink-800 dark:hover:text-foreground"
                   aria-label={t("previousMonth")}
                   onClick={() => setLinkedViewMonth(nextViewMonth(linkedViewMonth, -1))}
                 >
@@ -401,15 +401,15 @@ export function DateRangePicker({
                 <span className="w-6 shrink-0" aria-hidden="true" />
               )}
 
-              <div className="flex min-w-0 flex-1 items-center justify-center gap-2 text-sm font-medium text-slate-900 dark:text-slate-100">
-                <CalendarIcon className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
+              <div className="flex min-w-0 flex-1 items-center justify-center gap-2 text-sm font-medium text-foreground">
+                <CalendarIcon className="h-4 w-4 shrink-0 text-subtle" />
                 <span className="truncate">{draftDisplayValue}</span>
               </div>
 
               {!independentCalendars ? (
                 <button
                   type="button"
-                  className="rounded-md p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                  className="rounded-md p-1 text-muted hover:bg-surface-hover hover:text-ink-800 dark:hover:text-foreground"
                   aria-label={t("nextMonth")}
                   onClick={() => setLinkedViewMonth(nextViewMonth(linkedViewMonth, 1))}
                 >
@@ -422,7 +422,7 @@ export function DateRangePicker({
               {compact ? (
                 <button
                   type="button"
-                  className="rounded-md p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                  className="rounded-md p-1 text-muted hover:bg-surface-hover hover:text-ink-800 dark:hover:text-foreground"
                   aria-label={closeLabel}
                   onClick={closePicker}
                 >
@@ -433,7 +433,7 @@ export function DateRangePicker({
 
             <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto md:flex-row">
               {resolvedPresets && resolvedPresets.length > 0 ? (
-                <div className="flex shrink-0 flex-col gap-0.5 border-b border-slate-100 pb-4 dark:border-slate-800 md:w-36 md:border-b-0 md:border-r md:pr-4 md:pb-0">
+                <div className="flex shrink-0 flex-col gap-0.5 border-b border-surface-hover pb-4 dark:border-border md:w-36 md:border-b-0 md:border-r md:pr-4 md:pb-0">
                   {resolvedPresets.map((preset) => (
                     <button
                       key={preset.id}
@@ -442,8 +442,8 @@ export function DateRangePicker({
                       className={cn(
                         'rounded-md px-2 py-1.5 text-left text-sm transition-colors',
                         isPresetActive(preset)
-                          ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
-                          : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100',
+                          ? 'bg-foreground text-surface'
+                          : 'text-ink-600 hover:bg-surface-hover hover:text-foreground dark:text-ink-300',
                       )}
                     >
                       {preset.label}
@@ -483,7 +483,7 @@ export function DateRangePicker({
             <div
               className={cn(
                 'mt-4 flex shrink-0 justify-end gap-2',
-                compact && 'border-t border-slate-100 pt-3 dark:border-slate-800',
+                compact && 'border-t border-surface-hover pt-3 dark:border-border',
               )}
             >
               <Button type="button" variant="ghost" size="sm" onClick={closePicker}>
@@ -502,7 +502,7 @@ export function DateRangePicker({
     <div className={cn('space-y-1', className)} ref={containerRef}>
       {label ? <Label>{label}</Label> : null}
       {description ? (
-        <p className="text-xs text-slate-500 dark:text-slate-400">{description}</p>
+        <p className="text-xs text-muted">{description}</p>
       ) : null}
 
       <div>
@@ -512,33 +512,33 @@ export function DateRangePicker({
           disabled={disabled}
           aria-expanded={open}
           className={cn(
-            'inline-flex w-fit max-w-full items-center gap-2 rounded-lg bg-white px-3 py-2 text-left text-sm',
+            'inline-flex w-fit max-w-full items-center gap-2 rounded-lg bg-surface px-3 py-2 text-left text-sm',
             'transition-colors focus:outline-none',
             'dark:bg-surface',
             chromeBorderClass(resolvedBorder),
             resolvedBorder &&
-              'shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200 dark:focus:border-slate-500 dark:focus:ring-slate-800',
+              'shadow-card focus:border-subtle focus:ring-2 focus:ring-border dark:focus:border-muted',
             // The trigger is always a complete, independently-rounded control — the
             // popover below is its own separate floating panel (with its own header, see below),
             // not a visually-merged extension of this button, since the popover can be wider
             // than the trigger (min-w-[36rem] for the two calendar panels).
             resolvedBorder &&
               open &&
-              'border-slate-400 ring-2 ring-slate-200 dark:border-slate-500 dark:ring-slate-800',
-            !resolvedBorder && 'hover:bg-slate-50 dark:hover:bg-surface-hover',
-            !resolvedBorder && open && 'bg-slate-50 dark:bg-surface-hover',
+              'border-subtle ring-2 ring-border dark:border-muted',
+            !resolvedBorder && 'hover:bg-background dark:hover:bg-surface-hover',
+            !resolvedBorder && open && 'bg-background dark:bg-surface-hover',
             error && chromeBorderErrorClass(resolvedBorder),
             disabled && 'cursor-not-allowed opacity-50',
           )}
           onClick={() => (open ? closePicker() : openPicker())}
         >
-          <CalendarIcon className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
+          <CalendarIcon className="h-4 w-4 shrink-0 text-subtle" />
           <span
             className={cn(
               'whitespace-nowrap',
               !value.start && !value.end
-                ? 'text-slate-400 dark:text-slate-500'
-                : 'text-slate-900 dark:text-slate-100',
+                ? 'text-subtle'
+                : 'text-foreground',
             )}
           >
             {displayValue}
@@ -547,7 +547,7 @@ export function DateRangePicker({
         {popover}
       </div>
 
-      {error ? <p className="text-xs text-red-600 dark:text-red-400">{error}</p> : null}
+      {error ? <p className="text-xs text-destructive-600 dark:text-destructive-400">{error}</p> : null}
     </div>
   );
 }

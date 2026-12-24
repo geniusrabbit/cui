@@ -87,13 +87,13 @@ export function Modal({
       )}
     >
       <div
-        className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-overlay/60 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
       <div
         className={cn(
-          'relative z-10 flex min-h-0 w-full flex-col overflow-hidden bg-white shadow-2xl dark:bg-slate-900',
+          'relative z-10 flex min-h-0 w-full flex-col overflow-hidden bg-surface shadow-dialog',
           'animate-in fade-in-0 zoom-in-95 duration-200',
           isFull
             ? 'h-full rounded-none sm:rounded-2xl'
@@ -107,19 +107,19 @@ export function Modal({
         aria-modal="true"
       >
         {title && (
-          <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-6 py-4 dark:border-slate-800">
+          <div className="flex shrink-0 items-center justify-between border-b border-border px-6 py-4">
             <div className="flex min-w-0 items-center gap-2 pr-3">
               {titleLeading}
               <div className="min-w-0">
                 <h2
                   id={titleId}
-                  className="truncate text-lg font-semibold text-slate-900 dark:text-slate-100"
+                  className="truncate text-lg font-semibold text-foreground"
                   title={title}
                 >
                   {title}
                 </h2>
                 {description && (
-                  <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{description}</p>
+                  <p className="mt-0.5 text-sm text-muted">{description}</p>
                 )}
               </div>
             </div>
@@ -127,7 +127,7 @@ export function Modal({
               type="button"
               aria-label={t("close")}
               onClick={onClose}
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-300"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-subtle transition-colors hover:bg-surface-hover hover:text-ink-600 dark:hover:text-ink-300"
             >
               <CloseIcon className="h-4 w-4" />
             </button>
@@ -137,7 +137,7 @@ export function Modal({
           {children}
         </div>
         {footer && (
-          <div className="shrink-0 border-t border-slate-200 px-6 py-4 dark:border-slate-800">
+          <div className="shrink-0 border-t border-border px-6 py-4">
             {footer}
           </div>
         )}

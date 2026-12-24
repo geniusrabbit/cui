@@ -41,19 +41,19 @@ const variants: Record<ButtonVariant, string> = {
     "bg-primary text-primary-foreground hover:bg-primary-hover",
   ),
   secondary: withDropdownOpenHover(
-    "bg-white text-slate-700 hover:bg-slate-50 dark:bg-surface dark:text-foreground dark:hover:bg-surface-hover",
+    "bg-surface text-ink-700 hover:bg-background dark:text-foreground dark:hover:bg-surface-hover",
   ),
   ghost: withDropdownOpenHover(
-    "text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-muted dark:hover:text-foreground dark:hover:bg-surface-hover",
+    "text-ink-600 hover:text-foreground hover:bg-surface-hover dark:text-muted",
   ),
   success: withDropdownOpenHover(
-    "bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-success dark:text-white dark:hover:bg-emerald-400",
+    "bg-success-600 text-white hover:bg-success-700 dark:bg-success dark:hover:bg-success-400",
   ),
   warn: withDropdownOpenHover(
-    "bg-amber-500 text-white hover:bg-amber-600 dark:bg-warning dark:text-accent-foreground dark:hover:bg-accent-hover",
+    "bg-warning-500 text-white hover:bg-warning-600 dark:bg-warning dark:text-background",
   ),
   danger: withDropdownOpenHover(
-    "bg-red-600 text-white hover:bg-red-700 dark:bg-destructive dark:text-white dark:hover:bg-red-500",
+    "bg-destructive-600 text-white hover:bg-destructive-700 dark:bg-destructive dark:hover:bg-destructive-500",
   ),
 };
 
@@ -124,7 +124,7 @@ export function Button({
 
   const sharedClassName = cn(
     "inline-flex items-center justify-center gap-2 font-medium transition-colors cursor-pointer",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-subtle focus-visible:ring-offset-2",
     "disabled:pointer-events-none disabled:opacity-50",
     "dark:focus-visible:ring-accent/40 dark:focus-visible:ring-offset-background",
     variants[variant],

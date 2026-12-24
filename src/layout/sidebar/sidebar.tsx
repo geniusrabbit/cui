@@ -34,11 +34,11 @@ export function Sidebar({ sections, brand, version, footer, className }: Sidebar
   return (
     <aside
       className={cn(
-        'fixed inset-y-0 left-0 z-30 flex h-full max-h-screen min-h-0 flex-col overflow-hidden border-r bg-white transition-[width,transform,border-color] duration-200',
+        'fixed inset-y-0 left-0 z-30 flex h-full max-h-screen min-h-0 flex-col overflow-hidden border-r bg-surface transition-[width,transform,border-color] duration-200',
         'dark:bg-surface',
         edgeActive
-          ? 'border-slate-400 dark:border-muted'
-          : 'border-slate-200 dark:border-border',
+          ? 'border-subtle dark:border-muted'
+          : 'border-border',
         mobileOpen ? 'translate-x-0' : '-translate-x-full',
         'lg:static lg:translate-x-0',
         className,
@@ -57,18 +57,18 @@ export function Sidebar({ sections, brand, version, footer, className }: Sidebar
           desktopCollapsed ? 'justify-center px-2' : 'px-4',
         )}
       >
-          <SidebarToggle className="border-0 text-slate-500 hover:bg-slate-100 dark:text-muted dark:hover:bg-surface-hover" />
+          <SidebarToggle className="border-0 text-muted hover:bg-surface-hover" />
           {brand && !desktopCollapsed ? <div className="min-w-0 flex-1 truncate">{brand}</div> : null}
       </div>
 
-      <div className="flex h-14 items-center justify-between border-b border-slate-200 px-4 dark:border-border lg:hidden">
+      <div className="flex h-14 items-center justify-between border-b border-border px-4 lg:hidden">
         {brand ?? (
-          <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">{t("menu")}</span>
+          <span className="text-sm font-semibold text-foreground">{t("menu")}</span>
         )}
         <button
           type="button"
           onClick={closeMobile}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-subtle hover:bg-surface-hover"
           aria-label={t("closeMenu")}
         >
           <CloseIcon className="h-4 w-4" />
@@ -89,7 +89,7 @@ export function Sidebar({ sections, brand, version, footer, className }: Sidebar
           ))}
         </div>
         {version && !desktopCollapsed ? (
-          <div className="min-w-0 truncate px-3 pt-4 font-mono text-[11px] leading-4 text-slate-400 dark:text-muted">
+          <div className="min-w-0 truncate px-3 pt-4 font-mono text-[11px] leading-4 text-subtle">
             {version}
           </div>
         ) : null}
@@ -98,7 +98,7 @@ export function Sidebar({ sections, brand, version, footer, className }: Sidebar
       {footer ? (
         <div
           className={cn(
-            'border-t border-slate-200 p-2 dark:border-border',
+            'border-t border-border p-2',
             desktopCollapsed && 'flex justify-center',
           )}
         >

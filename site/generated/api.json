@@ -322,7 +322,7 @@
           "type": "boolean",
           "required": false,
           "default": "true",
-          "doc": "Default pill (`rounded-full`). `false` → square (`rounded`) for codes."
+          "doc": "Default pill (`rounded-full`). `false` → square (`rounded-sm`) for codes."
         }
       ]
     },

@@ -13,7 +13,7 @@ export function ComponentsPage() {
   return (
     <GeneralLayout title={group.title} icon={<Icon />}>
       <div className="max-w-5xl space-y-10">
-        <p className="text-sm text-slate-500 dark:text-muted">{group.description}</p>
+        <p className="text-sm text-muted">{group.description}</p>
         {group.examples.map((example) => (
           <ExampleBlock key={example.file} groupId={group.id} example={example} />
         ))}

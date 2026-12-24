@@ -60,10 +60,10 @@ export function CopyInput({
           type="button"
           aria-label={copied ? (copiedLabel ?? t("copied")) : (copyLabel ?? t("copy"))}
           onClick={() => void handleCopy()}
-          className="inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 dark:text-muted dark:hover:bg-slate-800"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface-hover"
         >
           {copied ? (
-            <CheckIcon className="h-4 w-4 text-emerald-600 dark:text-success" />
+            <CheckIcon className="h-4 w-4 text-success-600 dark:text-success" />
           ) : (
             <CopyIcon className="h-4 w-4" />
           )}

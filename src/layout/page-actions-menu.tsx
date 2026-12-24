@@ -28,14 +28,14 @@ export function PageActionItems({ actions }: { actions: PageAction[] }) {
           <span className="flex w-full items-center justify-between gap-3">
             <span>{action.label}</span>
             {action.shortcut ? (
-              <span className="text-xs text-slate-400 dark:text-muted">{action.shortcut}</span>
+              <span className="text-xs text-subtle">{action.shortcut}</span>
             ) : null}
           </span>
         );
         const separator = action.separated ? (
           <div
             role="separator"
-            className="-mx-1 border-t border-slate-100 dark:border-border"
+            className="-mx-1 border-t border-surface-hover dark:border-border"
           />
         ) : null;
 
@@ -48,8 +48,8 @@ export function PageActionItems({ actions }: { actions: PageAction[] }) {
                 className={cn(
                   'flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors',
                   action.destructive
-                    ? 'text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20'
-                    : 'text-slate-700 hover:bg-slate-100 dark:text-foreground dark:hover:bg-surface-hover',
+                    ? 'text-destructive-600 hover:bg-destructive-50 dark:text-destructive-400 dark:hover:bg-destructive-900/20'
+                    : 'text-ink-700 hover:bg-surface-hover dark:text-foreground',
                 )}
               >
                 {action.icon ? <span className="h-4 w-4">{action.icon}</span> : null}
@@ -101,7 +101,7 @@ export function PageActionsMenu({
         <button
           type="button"
           className={withDropdownOpenHover(
-            'inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 dark:text-muted dark:hover:bg-surface-hover dark:hover:text-foreground',
+            'inline-flex h-7 w-7 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface-hover hover:text-ink-800 dark:hover:text-foreground',
           )}
           aria-label={ariaLabel}
         >

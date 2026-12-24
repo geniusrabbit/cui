@@ -13,17 +13,17 @@ export type CalloutProps = {
 
 const variantFill: Record<CalloutVariant, string> = {
   error:
-    "bg-red-50 text-sm text-red-700 dark:bg-red-900/20 dark:text-red-400",
+    "bg-destructive-50 text-sm text-destructive-700 dark:bg-destructive-900/20 dark:text-destructive-400",
   warning:
-    "bg-amber-50 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200",
+    "bg-warning-50 text-sm text-warning-900 dark:bg-warning-950/40 dark:text-warning-200",
   success:
-    "bg-emerald-50 text-sm text-emerald-800 dark:bg-emerald-900/20 dark:text-emerald-400",
+    "bg-success-50 text-sm text-success-800 dark:bg-success-900/20 dark:text-success-400",
 };
 
 const variantBorder: Record<CalloutVariant, { light: string; dark: string }> = {
-  error: { light: "border-red-200", dark: "dark:border-red-800" },
-  warning: { light: "border-amber-200", dark: "dark:border-amber-900/50" },
-  success: { light: "border-emerald-200", dark: "dark:border-emerald-800" },
+  error: { light: "border-destructive-200", dark: "dark:border-destructive-800" },
+  warning: { light: "border-warning-200", dark: "dark:border-warning-900/50" },
+  success: { light: "border-success-200", dark: "dark:border-success-800" },
 };
 
 export function Callout({

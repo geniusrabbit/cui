@@ -29,7 +29,7 @@ export function CursorPagination({
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-      <p className="text-slate-500 dark:text-slate-400">{t("page", { page })}</p>
+      <p className="text-muted">{t("page", { page })}</p>
       <div className="flex items-center gap-1">
         <Button variant="secondary" size="sm" disabled={isPreviousDisabled} onClick={onPrevious}>
           {t("previous")}

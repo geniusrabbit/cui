@@ -5,7 +5,7 @@ type CodeBlockProps = { source: { code: string; html: string } };
 export function CodeBlock({ source }: CodeBlockProps) {
   return (
     <div className="relative">
-      <div className="absolute right-2 top-2 z-10 rounded-md bg-white dark:bg-surface">
+      <div className="absolute right-2 top-2 z-10 rounded-md bg-surface">
         <CopyButton text={source.code} />
       </div>
       {/* Highlighted at build time from files of this repository. */}

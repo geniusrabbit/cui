@@ -22,29 +22,29 @@ type ItemStyleConfig = {
 const variantStyles: Record<NotificationVariant, ItemStyleConfig> = {
   info: {
     wrapper:
-      "border-blue-200 bg-white dark:border-blue-800/60 dark:bg-slate-900",
-    iconColor: "text-blue-500 dark:text-blue-400",
+      "border-info-200 bg-surface dark:border-info-800/60",
+    iconColor: "text-info-500 dark:text-info-400",
     linkColor:
-      "text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300",
+      "text-info-600 hover:text-info-700 dark:text-info-400 dark:hover:text-info-300",
   },
   warning: {
     wrapper:
-      "border-amber-200 bg-white dark:border-amber-700/60 dark:bg-slate-900",
-    iconColor: "text-amber-500 dark:text-amber-400",
+      "border-warning-200 bg-surface dark:border-warning-700/60",
+    iconColor: "text-warning-500 dark:text-warning-400",
     linkColor:
-      "text-amber-600 hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300",
+      "text-warning-600 hover:text-warning-700 dark:text-warning-400 dark:hover:text-warning-300",
   },
   error: {
-    wrapper: "border-red-200 bg-white dark:border-red-800/60 dark:bg-slate-900",
-    iconColor: "text-red-500 dark:text-red-400",
+    wrapper: "border-destructive-200 bg-surface dark:border-destructive-800/60",
+    iconColor: "text-destructive-500 dark:text-destructive-400",
     linkColor:
-      "text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300",
+      "text-destructive-600 hover:text-destructive-700 dark:text-destructive-400 dark:hover:text-destructive-300",
   },
   accent: {
     wrapper:
-      "border-accent/50 bg-white dark:border-accent/40 dark:bg-slate-900",
-    iconColor: "text-accent dark:text-accent",
-    linkColor: "text-accent hover:text-accent-hover dark:hover:text-yellow-300",
+      "border-accent/50 bg-surface dark:border-accent/40",
+    iconColor: "text-accent",
+    linkColor: "text-accent hover:text-accent-hover",
   },
   primary: {
     wrapper:
@@ -98,7 +98,7 @@ export function NotificationItem({
   return (
     <div
       className={cn(
-        "pointer-events-auto w-full max-w-sm overflow-hidden rounded-xl border shadow-lg",
+        "pointer-events-auto w-full max-w-sm overflow-hidden rounded-xl border shadow-popover",
         "transition-all duration-300 ease-out",
         visible && !exiting
           ? "translate-x-0 opacity-100"
@@ -116,11 +116,11 @@ export function NotificationItem({
           {iconNode}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 leading-snug">
+          <p className="text-sm font-semibold text-foreground leading-snug">
             {title}
           </p>
           {body && (
-            <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs leading-relaxed text-muted">
               {body}
             </p>
           )}
@@ -129,7 +129,7 @@ export function NotificationItem({
           <button
             type="button"
             onClick={() => onDismiss(id)}
-            className="flex-shrink-0 rounded-md p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-300"
+            className="flex-shrink-0 rounded-md p-1 text-subtle transition-colors hover:bg-surface-hover hover:text-ink-600 dark:hover:text-ink-300"
             aria-label={t("dismissNotification")}
           >
             <CloseIcon className="h-4 w-4" />
@@ -157,7 +157,7 @@ export function NotificationItem({
 
       {/* Link */}
       {link && (
-        <div className="border-t border-slate-100 px-4 py-2.5 dark:border-slate-800">
+        <div className="border-t border-surface-hover px-4 py-2.5 dark:border-border">
           <a
             href={link.href}
             className={cn(

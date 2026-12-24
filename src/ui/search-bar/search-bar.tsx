@@ -48,7 +48,7 @@ export function SearchBar({
   return (
     <div className={cn('relative', className)}>
       <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-        <SearchIcon className="h-4 w-4 text-slate-400" />
+        <SearchIcon className="h-4 w-4 text-subtle" />
       </div>
       <input
         type="search"
@@ -57,14 +57,14 @@ export function SearchBar({
         placeholder={placeholder}
         aria-label={placeholder}
         className={cn(
-          'h-9 w-full rounded-lg bg-white pl-9 pr-3 text-sm text-slate-900 shadow-sm',
-          'placeholder:text-slate-400',
-          'focus:outline-none focus:ring-2 focus:ring-slate-200',
+          'h-9 w-full rounded-lg bg-surface pl-9 pr-3 text-sm text-foreground shadow-card',
+          'placeholder:text-subtle',
+          'focus:outline-none focus:ring-2 focus:ring-border',
           'dark:bg-muted-bg dark:text-foreground dark:placeholder:text-muted',
           'dark:focus:ring-accent/20',
           chromeBorderClass(resolvedBorder),
           resolvedBorder &&
-            'focus:border-slate-400 dark:focus:border-accent',
+            'focus:border-subtle dark:focus:border-accent',
         )}
       />
     </div>

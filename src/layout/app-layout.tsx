@@ -34,7 +34,7 @@ function MobileOverlay() {
   return (
     <div
       className={cn(
-        "fixed inset-0 z-20 bg-slate-950/40 transition-opacity lg:hidden",
+        "fixed inset-0 z-20 bg-overlay/40 transition-opacity lg:hidden",
         mobileOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
       )}
       onClick={closeMobile}
@@ -58,7 +58,7 @@ function AppLayoutInner({
   return (
     <AppLayoutContext.Provider value={context}>
       <FloatingRefreshProvider scrollerRef={scrollerRef}>
-        <div className="flex h-dvh bg-slate-50 dark:bg-background">
+        <div className="flex h-dvh bg-background">
           <MobileOverlay />
           <Sidebar sections={sections} brand={brand} version={version} footer={sidebarFooter} />
           {/* `isolate` keeps sticky headers under the mobile menu; `relative` anchors `sr-only` nodes. */}

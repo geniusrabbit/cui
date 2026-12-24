@@ -30,8 +30,8 @@ export function SortableHeader({ label, align, active, direction, onClick }: Sor
       onClick={onClick}
       className={cn(
         'inline-flex items-center gap-1 font-light uppercase tracking-[0.14em] transition-colors',
-        'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200',
-        active && 'text-slate-700 dark:text-slate-200',
+        'hover:text-ink-700 dark:hover:text-border-strong',
+        active ? 'text-ink-700 dark:text-muted' : 'text-muted',
         align === 'right' && 'ml-auto',
         align === 'center' && 'mx-auto',
       )}
@@ -44,7 +44,7 @@ export function SortableHeader({ label, align, active, direction, onClick }: Sor
           <ChevronUpIcon className="h-3.5 w-3.5 shrink-0" />
         )
       ) : (
-        <SortIcon className="h-3.5 w-3.5 shrink-0 text-slate-400/45 dark:text-slate-500/45" />
+        <SortIcon className="h-3.5 w-3.5 shrink-0 text-subtle/45 dark:text-muted/45" />
       )}
     </button>
   );

@@ -71,7 +71,7 @@ export function Input({
             {prefixInteractive ? (
               prefix
             ) : (
-              <span className="text-slate-400 dark:text-slate-500">{prefix}</span>
+              <span className="text-subtle">{prefix}</span>
             )}
           </div>
         )}
@@ -79,20 +79,20 @@ export function Input({
           ref={ref}
           id={inputId}
           className={cn(
-            "block w-full rounded-lg bg-white px-3 py-2 text-sm text-slate-900 shadow-sm",
-            "placeholder:text-slate-400",
+            "block w-full rounded-lg bg-surface px-3 py-2 text-sm text-foreground shadow-card",
+            "placeholder:text-subtle",
             "transition-colors",
-            "focus:outline-none focus:ring-2 focus:ring-slate-200",
+            "focus:outline-none focus:ring-2 focus:ring-border",
             "disabled:cursor-not-allowed disabled:opacity-50",
             "dark:bg-muted-bg dark:text-foreground dark:placeholder:text-muted",
             "dark:focus:ring-accent/20",
             chromeBorderClass(resolvedBorder),
             resolvedBorder &&
-              "focus:border-slate-400 dark:focus:border-accent",
+              "focus:border-subtle dark:focus:border-accent",
             error && chromeBorderErrorClass(resolvedBorder),
             error &&
               resolvedBorder &&
-              "focus:border-red-400 focus:ring-red-200",
+              "focus:border-destructive-400 focus:ring-destructive-200",
             prefix ? prefixInsetClassName : undefined,
             suffix ? suffixInsetClassName : undefined,
             className,
@@ -113,18 +113,18 @@ export function Input({
             {suffixInteractive ? (
               suffix
             ) : (
-              <span className="text-slate-400 dark:text-slate-500">{suffix}</span>
+              <span className="text-subtle">{suffix}</span>
             )}
           </div>
         )}
       </div>
       {error && (
-        <p id={`${inputId}-error`} className="text-xs text-red-600 dark:text-red-400">
+        <p id={`${inputId}-error`} className="text-xs text-destructive-600 dark:text-destructive-400">
           {error}
         </p>
       )}
       {hint && !error && (
-        <p id={`${inputId}-hint`} className="text-xs text-slate-500 dark:text-slate-400">
+        <p id={`${inputId}-hint`} className="text-xs text-muted">
           {hint}
         </p>
       )}

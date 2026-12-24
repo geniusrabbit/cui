@@ -65,22 +65,24 @@ export type ChartCardProps = {
 type ScalePreset = "linear" | "log2" | "log10";
 
 const defaultColors = [
-  "#3b82f6",
-  "#10b981",
-  "#f59e0b",
-  "#ef4444",
-  "#8b5cf6",
-  "#06b6d4",
+  "var(--chart-1)",
+  "var(--chart-2)",
+  "var(--chart-3)",
+  "var(--chart-4)",
+  "var(--chart-5)",
+  "var(--chart-6)",
 ];
 
 const barCursor = { className: "fill-surface-hover" };
 
 const tooltipContentStyle = {
-  backgroundColor: "#0f172a",
-  border: "1px solid #1e293b",
+  backgroundColor: "var(--chart-tooltip)",
+  border: "1px solid var(--chart-tooltip-border)",
   borderRadius: "8px",
   fontSize: "12px",
 };
+
+const tooltipLabelStyle = { color: "var(--chart-tooltip-foreground)" };
 
 function formatTooltipValue(value: unknown, log: boolean): string | number {
   if (log && (value == null || value === "")) return 0;
@@ -254,7 +256,7 @@ export function ChartCard({
     };
 
     const axisProps = {
-      tick: { fontSize: 11, fill: "#94a3b8" },
+      tick: { fontSize: 11, fill: "var(--chart-axis)" },
       axisLine: false as const,
       tickLine: false as const,
     };
@@ -279,9 +281,9 @@ export function ChartCard({
       if (plotLog && typeof raw === "number") return 0;
       return formatTooltipValue(value, plotLog);
     };
-    const tooltip = <Tooltip contentStyle={tooltipContentStyle} formatter={tooltipFormatter} />;
+    const tooltip = <Tooltip contentStyle={tooltipContentStyle} labelStyle={tooltipLabelStyle} formatter={tooltipFormatter} />;
     const barTooltip = (
-      <Tooltip contentStyle={tooltipContentStyle} formatter={tooltipFormatter} cursor={barCursor} />
+      <Tooltip contentStyle={tooltipContentStyle} labelStyle={tooltipLabelStyle} formatter={tooltipFormatter} cursor={barCursor} />
     );
 
     if (type === "bar") {
@@ -377,7 +379,7 @@ export function ChartCard({
   return (
     <div
       className={cn(
-        "rounded-xl bg-white p-4 dark:bg-slate-900",
+        "rounded-xl bg-surface p-4",
         chromeBorderClass(border),
         unavailable && "opacity-80",
         unavailable && border && "border-dashed",
@@ -388,10 +390,10 @@ export function ChartCard({
         <div className="flex min-w-0 items-center gap-2">
           {titleLeading ? <div className="shrink-0">{titleLeading}</div> : null}
           <div className="min-w-0">
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h3 className="text-sm font-semibold text-foreground">
               {titleText}
             </h3>
-            <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            <div className="mt-0.5 text-xs text-muted">
             <Dropdown
               align="left"
               disabled={loading}
@@ -449,7 +451,7 @@ export function ChartCard({
           aria-busy={loading || undefined}
         >
           <span
-            className="select-none text-2xl font-light tracking-[0.35em] text-slate-400 dark:text-slate-500"
+            className="select-none text-2xl font-light tracking-[0.35em] text-subtle"
             aria-hidden
           >
             {EMPTY_VALUE_PLACEHOLDER}

@@ -28,14 +28,14 @@ export function LimitStatCard({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-xl bg-white p-4 dark:bg-slate-900",
+        "relative overflow-hidden rounded-xl bg-surface p-4",
         chromeBorderClass(border),
         className,
       )}
     >
       {remainingPercent != null && (
         <>
-          <div className="absolute inset-x-0 top-0 h-1 bg-slate-200 dark:bg-slate-700" aria-hidden>
+          <div className="absolute inset-x-0 top-0 h-1 bg-border dark:bg-border-strong" aria-hidden>
             <div
               className="h-full"
               style={{
@@ -44,18 +44,18 @@ export function LimitStatCard({
               }}
             />
           </div>
-          <span className="absolute top-3 right-3 text-xs font-medium tabular-nums text-slate-500 dark:text-slate-400">
+          <span className="absolute top-3 right-3 text-xs font-medium tabular-nums text-muted">
             {remainingPercent.toFixed(2)}%
           </span>
         </>
       )}
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-400 dark:text-slate-500">
+      <p className="text-xs font-medium uppercase tracking-wide text-subtle">
         {label}
       </p>
-      <p className="mt-1 text-xl font-bold text-slate-900 dark:text-slate-100">
+      <p className="mt-1 text-xl font-bold text-foreground">
         {value}
       </p>
-      {sub && <p className="mt-0.5 text-xs text-slate-400">{sub}</p>}
+      {sub && <p className="mt-0.5 text-xs text-subtle">{sub}</p>}
     </div>
   );
 }

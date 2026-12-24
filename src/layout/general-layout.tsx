@@ -68,7 +68,7 @@ export function GeneralLayout({
       <header
         className={cn(
           'sticky top-0 z-40 flex items-center justify-between gap-2 px-4 pb-1.5 pt-1.5 lg:px-6',
-          'bg-gradient-to-b from-slate-50/90 via-slate-50/70 to-slate-50/0',
+          'bg-gradient-to-b from-background/90 via-background/70 to-background/0',
           'backdrop-blur-md backdrop-saturate-150',
           'dark:from-background/90 dark:via-background/65 dark:to-background/0',
         )}
@@ -82,7 +82,7 @@ export function GeneralLayout({
           <SidebarToggle className="shrink-0 border-0 lg:hidden" />
 
           {icon ? (
-            <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center self-center overflow-visible text-slate-600 dark:text-slate-200 [&_svg]:h-4 [&_svg]:w-4">
+            <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center self-center overflow-visible text-ink-600 dark:text-border-strong [&_svg]:h-4 [&_svg]:w-4">
               {icon}
             </span>
           ) : null}
@@ -95,10 +95,10 @@ export function GeneralLayout({
               onSave={titleEdit.onCommit}
               disabled={titleEdit.disabled}
               aria-label={titleEdit.ariaLabel ?? title}
-              className="h-7 min-w-0 py-0 text-sm font-medium leading-none text-slate-900 dark:text-foreground"
+              className="h-7 min-w-0 py-0 text-sm font-medium leading-none text-foreground"
             />
           ) : (
-            <h1 className="flex h-7 min-w-0 items-center truncate text-sm font-medium leading-none text-slate-900 dark:text-foreground">
+            <h1 className="flex h-7 min-w-0 items-center truncate text-sm font-medium leading-none text-foreground">
               {title}
             </h1>
           )}

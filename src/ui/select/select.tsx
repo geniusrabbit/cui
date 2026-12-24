@@ -67,7 +67,7 @@ export function Select({
               <button
                 type="button"
                 aria-label={labelInfo}
-                className="inline-flex text-slate-400 dark:text-muted"
+                className="inline-flex text-subtle"
               >
                 <InfoCircleIcon className="h-3.5 w-3.5" />
               </button>
@@ -81,15 +81,15 @@ export function Select({
           aria-invalid={!!error}
           aria-describedby={error ? `${selectId}-error` : hint ? `${selectId}-hint` : undefined}
           className={cn(
-            "block w-full appearance-none rounded-lg bg-white px-3 py-2 pr-8 text-sm text-slate-900 shadow-sm",
+            "block w-full appearance-none rounded-lg bg-surface px-3 py-2 pr-8 text-sm text-foreground shadow-card",
             "transition-colors",
-            "focus:outline-none focus:ring-2 focus:ring-slate-200",
+            "focus:outline-none focus:ring-2 focus:ring-border",
             "disabled:cursor-not-allowed disabled:opacity-50",
             "dark:bg-muted-bg dark:text-foreground",
             "dark:focus:ring-accent/20",
             chromeBorderClass(resolvedBorder),
             resolvedBorder &&
-              "focus:border-slate-400 dark:focus:border-accent",
+              "focus:border-subtle dark:focus:border-accent",
             error && chromeBorderErrorClass(resolvedBorder),
             className,
           )}
@@ -109,16 +109,16 @@ export function Select({
             : children}
         </select>
         <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
-          <ChevronDownFilledIcon className="h-4 w-4 text-slate-400" />
+          <ChevronDownFilledIcon className="h-4 w-4 text-subtle" />
         </div>
       </div>
       {error && (
-        <p id={`${selectId}-error`} className="text-xs text-red-600 dark:text-red-400">
+        <p id={`${selectId}-error`} className="text-xs text-destructive-600 dark:text-destructive-400">
           {error}
         </p>
       )}
       {hint && !error && (
-        <p id={`${selectId}-hint`} className="text-xs text-slate-500 dark:text-slate-400">{hint}</p>
+        <p id={`${selectId}-hint`} className="text-xs text-muted">{hint}</p>
       )}
     </div>
   );

@@ -21,7 +21,7 @@ export function PageBody({ description, action, error, children, className }: Pa
       {description || action ? (
         <div className="flex flex-wrap items-center justify-between gap-2">
           {description ? (
-            <p className="min-w-0 text-sm text-slate-500 dark:text-muted">{description}</p>
+            <p className="min-w-0 text-sm text-muted">{description}</p>
           ) : null}
           {action ? <div className="ml-auto flex flex-wrap items-center gap-2">{action}</div> : null}
         </div>

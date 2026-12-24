@@ -36,13 +36,13 @@ const toggleButtonClassName = (
     size === "sm" ? "px-3 py-1 text-xs" : "px-4 py-1.5 text-sm",
     active
       ? (activeClassName ??
-        "bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-slate-100")
-      : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200",
+        "bg-surface text-foreground shadow-card")
+      : "text-muted hover:text-ink-700 dark:hover:text-border-strong",
   );
 
 const toggleGroupShellClassName = (border?: ChromeBorder) =>
   cn(
-    "inline-flex flex-wrap gap-0.5 rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800",
+    "inline-flex flex-wrap gap-0.5 rounded-lg bg-surface-hover p-0.5",
     chromeBorderClass(border),
   );
 

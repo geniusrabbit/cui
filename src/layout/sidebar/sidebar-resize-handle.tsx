@@ -59,7 +59,7 @@ export function SidebarResizeHandle({
       className={cn(
         'absolute inset-y-0 right-0 z-40 w-1.5 cursor-col-resize touch-none',
         'after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-transparent after:transition-colors',
-        edgeActive && 'after:bg-slate-400 dark:after:bg-muted',
+        edgeActive && 'after:bg-subtle dark:after:bg-muted',
       )}
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => {

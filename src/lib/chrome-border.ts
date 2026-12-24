@@ -1,6 +1,6 @@
 export type ChromeBorder = boolean | "light" | "dark";
 
-const DEFAULT_LIGHT = "border-slate-200";
+const DEFAULT_LIGHT = "border-border";
 const DEFAULT_DARK = "dark:border-border";
 
 /**
@@ -23,7 +23,7 @@ export function chromeBorderErrorClass(
   border?: ChromeBorder,
 ): string | undefined {
   if (!border) return undefined;
-  if (border === "light") return "border-red-400 dark:border-0";
-  if (border === "dark") return "border-0 dark:border-red-500";
-  return "border-red-400 dark:border-red-500";
+  if (border === "light") return "border-destructive-400 dark:border-0";
+  if (border === "dark") return "border-0 dark:border-destructive-500";
+  return "border-destructive-400 dark:border-destructive-500";
 }

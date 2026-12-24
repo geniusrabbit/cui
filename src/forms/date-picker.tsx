@@ -175,7 +175,7 @@ export function DatePicker({
     <div className={cn('space-y-1', className)} ref={containerRef}>
       {label ? <Label>{label}</Label> : null}
       {description ? (
-        <p className="text-xs text-slate-500 dark:text-slate-400">{description}</p>
+        <p className="text-xs text-muted">{description}</p>
       ) : null}
 
       <div className={cn('relative', open && 'z-50')}>
@@ -185,29 +185,29 @@ export function DatePicker({
           disabled={disabled}
           aria-expanded={open}
           className={cn(
-            'flex w-full items-center gap-2 rounded-lg bg-white px-3 py-2 text-left text-sm',
+            'flex w-full items-center gap-2 rounded-lg bg-surface px-3 py-2 text-left text-sm',
             'transition-colors focus:outline-none',
             'dark:bg-surface',
             chromeBorderClass(resolvedBorder),
             resolvedBorder &&
-              'shadow-sm focus:border-slate-400 focus:ring-2 focus:ring-slate-200 dark:focus:border-slate-500 dark:focus:ring-slate-800',
+              'shadow-card focus:border-subtle focus:ring-2 focus:ring-border dark:focus:border-muted',
             resolvedBorder &&
               open &&
-              'border-slate-400 ring-2 ring-slate-200 dark:border-slate-500 dark:ring-slate-800',
-            !resolvedBorder && 'hover:bg-slate-50 dark:hover:bg-surface-hover',
-            !resolvedBorder && open && 'bg-slate-50 dark:bg-surface-hover',
+              'border-subtle ring-2 ring-border dark:border-muted',
+            !resolvedBorder && 'hover:bg-background dark:hover:bg-surface-hover',
+            !resolvedBorder && open && 'bg-background dark:bg-surface-hover',
             error && chromeBorderErrorClass(resolvedBorder),
             disabled && 'cursor-not-allowed opacity-50',
           )}
           onClick={() => (open ? closePicker() : openPicker())}
         >
-          <CalendarIcon className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
+          <CalendarIcon className="h-4 w-4 shrink-0 text-subtle" />
           <span
             className={cn(
               'min-w-0 flex-1 truncate',
               !value
-                ? 'text-slate-400 dark:text-slate-500'
-                : 'text-slate-900 dark:text-slate-100',
+                ? 'text-subtle'
+                : 'text-foreground',
             )}
           >
             {displayValue}
@@ -218,31 +218,30 @@ export function DatePicker({
           <div
             ref={popoverRef}
             className={cn(
-              'absolute max-w-[92vw] rounded-lg bg-white p-4 shadow-xl',
-              'dark:bg-slate-900 dark:shadow-2xl',
+              'absolute max-w-[92vw] rounded-lg bg-surface p-4 shadow-popover',
               'min-w-[18rem]',
               align === 'end' ? 'right-0' : 'left-0',
               opensUp ? 'bottom-0' : 'top-0',
             )}
           >
-            <div className="mb-4 flex items-center justify-between gap-3 border-b border-slate-100 pb-3 dark:border-slate-800">
+            <div className="mb-4 flex items-center justify-between gap-3 border-b border-surface-hover pb-3 dark:border-border">
               <button
                 type="button"
-                className="rounded-md p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                className="rounded-md p-1 text-muted hover:bg-surface-hover hover:text-ink-800 dark:hover:text-foreground"
                 aria-label={t("previousMonth")}
                 onClick={() => setViewMonth((month) => nextViewMonth(month, -1))}
               >
                 <ChevronLeftIcon className="h-4 w-4" />
               </button>
 
-              <div className="flex min-w-0 flex-1 items-center justify-center gap-2 text-sm font-medium text-slate-900 dark:text-slate-100">
-                <CalendarIcon className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
+              <div className="flex min-w-0 flex-1 items-center justify-center gap-2 text-sm font-medium text-foreground">
+                <CalendarIcon className="h-4 w-4 shrink-0 text-subtle" />
                 <span className="truncate">{draftDisplayValue}</span>
               </div>
 
               <button
                 type="button"
-                className="rounded-md p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                className="rounded-md p-1 text-muted hover:bg-surface-hover hover:text-ink-800 dark:hover:text-foreground"
                 aria-label={t("nextMonth")}
                 onClick={() => setViewMonth((month) => nextViewMonth(month, 1))}
               >
@@ -278,7 +277,7 @@ export function DatePicker({
         ) : null}
       </div>
 
-      {error ? <p className="text-xs text-red-600 dark:text-red-400">{error}</p> : null}
+      {error ? <p className="text-xs text-destructive-600 dark:text-destructive-400">{error}</p> : null}
     </div>
   );
 }
