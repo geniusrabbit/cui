@@ -138,7 +138,7 @@ Texts of the project itself stay in the project's own translations.
 
 ## Own colors
 
-Override the variables after the theme import. The full list is on the
+Override the variables after the theme import, or after `styles.css`. The full list is on the
 [Colors and type](#/components/colors) page.
 
 ```css
@@ -146,9 +146,16 @@ Override the variables after the theme import. The full list is on the
   --primary: #0f766e;
   --primary-hover: #115e59;
 }
-.dark {
+:root.dark {
   --primary: #2dd4bf;
   --primary-hover: #14b8a6;
   --primary-foreground: #042f2e;
 }
 ```
+
+- Write the dark theme as `:root.dark`. A plain `.dark` is weaker than the selector of cui and has no effect.
+- Many components use the Tailwind scales directly. Override those the same way: `--color-slate-*` for
+  text, borders and fills, `--color-blue-*` for switches and the active menu item, `--color-emerald-*`,
+  `--color-amber-*` and `--color-red-*` for statuses.
+- Chart series do not follow the variables. Pass `color` in `series` of `ChartCard`. The tooltip and the axis
+  labels of a chart, and the scroll-to-top button, have fixed colors.
