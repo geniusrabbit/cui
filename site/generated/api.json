@@ -1,0 +1,4279 @@
+{
+  "components": [
+    {
+      "name": "AdvancedTable",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "rows",
+          "type": "T[]",
+          "required": true,
+          "doc": "Rows of the current page. Sorting, filtering and paging happen on the server."
+        },
+        {
+          "name": "columns",
+          "type": "AdvancedTableColumn<T>[]",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onRowClick",
+          "type": "(row: T) => void",
+          "required": false
+        },
+        {
+          "name": "emptyState",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "doc": "Progress bar under the header. Existing rows stay; a spinner shows only without rows."
+        },
+        {
+          "name": "loadingMessage",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "rowKey",
+          "type": "(row: T, index: number) => string",
+          "required": false
+        },
+        {
+          "name": "selection",
+          "type": "AdvancedTableSelectionConfig<T>",
+          "required": false,
+          "doc": "Checkboxes and bulk actions."
+        },
+        {
+          "name": "density",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
+          "required": false,
+          "default": "\"md\"",
+          "doc": "Row and header cell padding. `lg` = original spacing; default is `md`."
+        },
+        {
+          "name": "sorting",
+          "type": "AdvancedTableSortingConfig",
+          "required": false,
+          "doc": "Server-side sorting — only sortable columns become interactive."
+        },
+        {
+          "name": "toolbarActions",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Custom toolbar actions shown in a bar above the table header. Hidden automatically when bulk selection bar is visible. While `loading`, these controls are inert. The refresh button stays outside that block."
+        },
+        {
+          "name": "onRefresh",
+          "type": "() => void | Promise<unknown>",
+          "required": false,
+          "doc": "Renders TableRefreshButton first in the toolbar. A returned promise keeps the spinner up and the other toolbar controls inert until it settles. `loading` does the same for the initial fetch."
+        },
+        {
+          "name": "toolbarEnd",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Trailing toolbar control, pinned to the right (`ml-auto`). Stays outside the inert filter block while `loading`."
+        },
+        {
+          "name": "body",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Replaces the `<table>` while keeping the toolbar, e.g. with a heatmap of the same data."
+        },
+        {
+          "name": "summaryRow",
+          "type": "T",
+          "required": false,
+          "doc": "Optional totals/summary row, always rendered as the first body row, reusing the same `columns` (render/accessor) — excluded from sorting, pagination, selection and row click."
+        },
+        {
+          "name": "summaryRowClassName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "renderExpanded",
+          "type": "(row: T) => ReactNode",
+          "required": false,
+          "doc": "When set, a leading chevron column is added and row click toggles an extra full-width row. Do not also pass `onRowClick`."
+        },
+        {
+          "name": "getSubRows",
+          "type": "(row: T) => T[]",
+          "required": false,
+          "doc": "Tree rows. Children render under the parent while it is expanded; the disclosure triangle sits in the first display column. Child keys are `parentKey/childKey`. Selection covers top-level `rows` only. Takes precedence over `renderExpanded`."
+        },
+        {
+          "name": "isRowExpandable",
+          "type": "(row: T) => boolean",
+          "required": false,
+          "doc": "Triangle before children exist. A row is expandable when this is true or `getSubRows` already returned children. Lazy drill-down uses it so the first expand can fetch."
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "(id: string, expanded: boolean) => void",
+          "required": false,
+          "doc": "Fired when a tree row opens or closes. `id` is the `parent/child` path."
+        },
+        {
+          "name": "treeColumnId",
+          "type": "string",
+          "required": false,
+          "doc": "Display column that holds the tree triangle. Defaults to the first column. Set it when the first column is a control."
+        },
+        {
+          "name": "defaultExpandedIds",
+          "type": "string[]",
+          "required": false,
+          "doc": "Row keys (tree: `parent/child` paths) open on first render."
+        },
+        {
+          "name": "expandedIds",
+          "type": "ReadonlySet<string>",
+          "required": false
+        },
+        {
+          "name": "columnGroups",
+          "type": "AdvancedTableColumnGroup[]",
+          "required": false,
+          "doc": "Optional spanning header groups over contiguous leaf columns. When set, thead becomes two rows (ungrouped columns use rowSpan=2)."
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false
+        },
+        {
+          "name": "rowClassName",
+          "type": "(row: T) => string",
+          "required": false,
+          "doc": "Extra class on each body `<tr>`. Summary, empty, and loading rows are skipped."
+        },
+        {
+          "name": "rowStyle",
+          "type": "(row: T) => CSSProperties",
+          "required": false,
+          "doc": "Extra style on each body `<tr>` (CSS variables). Summary, empty, and loading rows are skipped."
+        },
+        {
+          "name": "stickyHeader",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "doc": "Keep the header under the page header while the content column scrolls. Horizontal column stickiness is unchanged. Off inside modals, pickers, and form fields."
+        },
+        {
+          "name": "stickyHeaderOffset",
+          "type": "number",
+          "required": false,
+          "doc": "Pixels from the top of the content scrollport. Defaults to the page header height."
+        },
+        {
+          "name": "unpinColumnsBelowLg",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "doc": "Below the `lg` breakpoint, left/right column pins scroll with the table. The sticky header row stays. For wide tables on phones."
+        }
+      ]
+    },
+    {
+      "name": "AppLayout",
+      "module": "@geniusrabbit/cui",
+      "doc": "Application shell: menu, scrolling content column and overlay slot. Mount once, above the routes.",
+      "native": false,
+      "props": [
+        {
+          "name": "sections",
+          "type": "NavSection[]",
+          "required": true,
+          "doc": "Menu. Filter it by permissions before passing it in."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "brand",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Logo or product name at the top of the menu."
+        },
+        {
+          "name": "version",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Build version under the menu."
+        },
+        {
+          "name": "sidebarFooter",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Bottom of the menu, usually `UserMenu`."
+        },
+        {
+          "name": "headerTrailing",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Right side of every page header (clock, theme switch, balance)."
+        },
+        {
+          "name": "modal",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Overlay slot next to the content: the Next.js `@modal` slot or a routed `RightDrawer`."
+        }
+      ]
+    },
+    {
+      "name": "ApproveRejectMenu",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"approve\" | \"reject\"",
+          "required": true
+        },
+        {
+          "name": "labels",
+          "type": "ApproveRejectMenuLabels",
+          "required": true
+        },
+        {
+          "name": "startIcon",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "onSubmit",
+          "type": "(comment: string) => void | Promise<void>",
+          "required": true
+        },
+        {
+          "name": "blockedReason",
+          "type": "string",
+          "required": false,
+          "doc": "When set, the trigger still opens the panel but submit is hidden."
+        },
+        {
+          "name": "submitting",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "doc": "Open the comment panel on mount (row overflow hands off to this popover)."
+        },
+        {
+          "name": "anchorRef",
+          "type": "RefObject<HTMLElement | null>",
+          "required": false,
+          "doc": "Position the panel against this element. With `hideTrigger`, the icon button is omitted."
+        },
+        {
+          "name": "hideTrigger",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": false,
+          "doc": "Fired when the panel closes (outside click, Escape, or a successful submit)."
+        }
+      ]
+    },
+    {
+      "name": "Badge",
+      "module": "@geniusrabbit/cui",
+      "native": true,
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"error\" | \"success\" | \"warning\" | \"neutral\" | \"info\" | \"pending\"",
+          "required": false,
+          "default": "\"neutral\""
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "required": false,
+          "default": "\"sm\""
+        },
+        {
+          "name": "pill",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "doc": "Default pill (`rounded-full`). `false` → square (`rounded`) for codes."
+        }
+      ]
+    },
+    {
+      "name": "Button",
+      "module": "@geniusrabbit/cui",
+      "native": true,
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"ghost\" | \"success\" | \"primary\" | \"secondary\" | \"warn\" | \"danger\"",
+          "required": false,
+          "default": "\"primary\""
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "default": "\"md\""
+        },
+        {
+          "name": "startIcon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "endIcon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false,
+          "doc": "Outer stroke. Default off. Inside FormSection, secondary uses both themes (fill matches the section)."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "Callout",
+      "module": "@geniusrabbit/cui",
+      "native": true,
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "variant",
+          "type": "\"error\" | \"success\" | \"warning\"",
+          "required": false,
+          "default": "\"error\""
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "Card",
+      "module": "@geniusrabbit/cui",
+      "native": true,
+      "props": [
+        {
+          "name": "as",
+          "type": "ElementType",
+          "required": false,
+          "default": "\"div\""
+        },
+        {
+          "name": "header",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "padding",
+          "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "default": "\"md\""
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ChartCard",
+      "module": "@geniusrabbit/cui/charts",
+      "native": false,
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "data",
+          "type": "ChartDataPoint[]",
+          "required": true
+        },
+        {
+          "name": "series",
+          "type": "ChartSeries[]",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "type",
+          "type": "\"area\" | \"bar\" | \"line\"",
+          "required": false,
+          "default": "\"area\""
+        },
+        {
+          "name": "xAxisKey",
+          "type": "string",
+          "required": false,
+          "default": "\"date\""
+        },
+        {
+          "name": "scale",
+          "type": "ChartYScale",
+          "required": false,
+          "doc": "Starting Y scale. Omitted starts on log₂; pass `\"linear\"` for values of one order of magnitude."
+        },
+        {
+          "name": "onScaleChange",
+          "type": "(scale: \"linear\" | \"log2\" | \"log10\") => void",
+          "required": false,
+          "doc": "Preset picks. Persist it here if the choice should survive a reload."
+        },
+        {
+          "name": "titleLeading",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Sits immediately left of the title block."
+        },
+        {
+          "name": "plot",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Replaces the plot. The title, scale menu, and actions stay."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false,
+          "default": "240"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "unavailable",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "unavailableLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ChartGrid",
+      "module": "@geniusrabbit/cui",
+      "doc": "Pairs of `ChartCard` or `Card` from the `lg` breakpoint.",
+      "native": false,
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ConfirmDialog",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "onConfirm",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "confirmLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "\"danger\" | \"primary\"",
+          "required": false,
+          "default": "\"danger\""
+        }
+      ]
+    },
+    {
+      "name": "ConfirmProvider",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "CopyInput",
+      "module": "@geniusrabbit/cui",
+      "doc": "Read-only `Input` with a built-in copy-to-clipboard button.",
+      "native": true,
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false
+        },
+        {
+          "name": "prefix",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "prefixInteractive",
+          "type": "boolean",
+          "required": false,
+          "doc": "Lets the prefix receive clicks. Default prefixes stay inert."
+        },
+        {
+          "name": "prefixInsetClassName",
+          "type": "string",
+          "required": false,
+          "doc": "Left padding when `prefix` is set. Default `pl-9`."
+        },
+        {
+          "name": "suffixInsetClassName",
+          "type": "string",
+          "required": false,
+          "default": "\"pr-10\"",
+          "doc": "Right padding when `suffix` is set. Default `pr-9`."
+        },
+        {
+          "name": "containerClassName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLInputElement>",
+          "required": false
+        },
+        {
+          "name": "copyLabel",
+          "type": "string",
+          "required": false,
+          "doc": "Accessible label of the copy button."
+        },
+        {
+          "name": "copiedLabel",
+          "type": "string",
+          "required": false,
+          "doc": "Accessible label shown for 2 s after a successful copy."
+        }
+      ]
+    },
+    {
+      "name": "CuiProvider",
+      "module": "@geniusrabbit/cui",
+      "doc": "Mount once at the application root. Connects cui to the router and the language, and mounts notifications, confirm dialogs and window-wide file drop.",
+      "native": false,
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "linkComponent",
+          "type": "ElementType",
+          "required": false,
+          "default": "\"a\"",
+          "doc": "Router link (`next/link`, a React Router wrapper). Must accept `href`. Default `<a>`."
+        },
+        {
+          "name": "pathname",
+          "type": "string",
+          "required": false,
+          "default": "\"\"",
+          "doc": "Current path without the query string, from the router."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false,
+          "default": "\"en\"",
+          "doc": "`ru…` picks the built-in Russian copy, anything else English. Also names months and weekdays."
+        },
+        {
+          "name": "messages",
+          "type": "CuiMessagesOverride",
+          "required": false,
+          "doc": "Overrides for single strings, or a whole translation."
+        },
+        {
+          "name": "brandSpinner",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Replaces the round spinner in empty loading tables, e.g. an animated logo."
+        },
+        {
+          "name": "notificationPosition",
+          "type": "\"top-left\" | \"top-right\" | \"bottom-left\" | \"bottom-right\"",
+          "required": false,
+          "default": "\"bottom-right\""
+        },
+        {
+          "name": "notificationDuration",
+          "type": "number",
+          "required": false,
+          "default": "5000",
+          "doc": "Auto-dismiss of notifications, ms."
+        }
+      ]
+    },
+    {
+      "name": "CursorPagination",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "page",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "hasNextPage",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "onPrevious",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "onNext",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "DashboardLayout",
+      "module": "@geniusrabbit/cui",
+      "doc": "Overview page: one filter row, figures, charts.",
+      "native": false,
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "doc": "`StatGrid` first, then full-width charts, then `ChartGrid`."
+        },
+        {
+          "name": "heading",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Replaces the title `h1` with any node. For a path use `breadcrumbs`."
+        },
+        {
+          "name": "breadcrumbs",
+          "type": "HeaderCrumb[]",
+          "required": false,
+          "doc": "Path to this page. The last crumb is the page itself; replaces the title."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Same visual size as the title row (e.g. section icon or EntityStatusIndicator)."
+        },
+        {
+          "name": "titleEdit",
+          "type": "GeneralLayoutTitleEdit",
+          "required": false,
+          "doc": "When set, title renders as inline-editable. Omit = static title."
+        },
+        {
+          "name": "actions",
+          "type": "PageAction[]",
+          "required": false
+        },
+        {
+          "name": "trailing",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Right side of the header. Default: `headerTrailing` of `AppLayout`, or the UTC clock and theme switch."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Load error. Cards below stay mounted with `unavailable`."
+        },
+        {
+          "name": "toolbar",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Refresh and period, shared by every card on the page."
+        }
+      ]
+    },
+    {
+      "name": "DatePicker",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "dimPastDates",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "highlightWeekends",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "enableMonthYearPicker",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "{ apply?: string; }",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "DateRangePicker",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "value",
+          "type": "DateRangeValue",
+          "required": true
+        },
+        {
+          "name": "onChange",
+          "type": "(value: DateRangeValue) => void",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "allowEmptyEnd",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "allowEmptyStart",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "dimPastDates",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "highlightWeekends",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "independentCalendars",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "enableMonthYearPicker",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false
+        },
+        {
+          "name": "presets",
+          "type": "DateRangePreset[] | 'default'",
+          "required": false,
+          "doc": "Shortcuts to the left of the calendars. `\"default\"` is the common set in the language of `CuiProvider`; pass an array (see `createDefaultDateRangePresets`) for your own."
+        },
+        {
+          "name": "applyPresetOnSelect",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "doc": "When true (default), a preset click commits the range and closes the popover. When false, it only fills the draft selection."
+        },
+        {
+          "name": "labels",
+          "type": "{ from?: string; to?: string; endPlaceholder?: string; apply?: string; close?: string; cancel?: string; }",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "DateSortToggle",
+      "module": "@geniusrabbit/cui",
+      "doc": "Newest-first sort switch for list toolbars: Created at / Updated at.",
+      "native": false,
+      "props": [
+        {
+          "name": "value",
+          "type": "\"createdAt\" | \"updatedAt\"",
+          "required": true
+        },
+        {
+          "name": "onChange",
+          "type": "(value: ListDateSort) => void",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "DetailLayout",
+      "module": "@geniusrabbit/cui",
+      "doc": "One entity or a settings area split into tabs with their own URLs.",
+      "native": false,
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "doc": "Content of the current tab. A list inside a tab uses `<ListLayout bare>`."
+        },
+        {
+          "name": "heading",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Replaces the title `h1` with any node. For a path use `breadcrumbs`."
+        },
+        {
+          "name": "breadcrumbs",
+          "type": "HeaderCrumb[]",
+          "required": false,
+          "doc": "Path to this page. The last crumb is the page itself; replaces the title."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Same visual size as the title row (e.g. section icon or EntityStatusIndicator)."
+        },
+        {
+          "name": "titleEdit",
+          "type": "GeneralLayoutTitleEdit",
+          "required": false,
+          "doc": "When set, title renders as inline-editable. Omit = static title."
+        },
+        {
+          "name": "actions",
+          "type": "PageAction[]",
+          "required": false
+        },
+        {
+          "name": "trailing",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Right side of the header. Default: `headerTrailing` of `AppLayout`, or the UTC clock and theme switch."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "tabs",
+          "type": "LinkTab[]",
+          "required": false,
+          "doc": "One URL per tab. The active one follows `pathname` of `CuiProvider`."
+        }
+      ]
+    },
+    {
+      "name": "Dropdown",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "trigger",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "align",
+          "type": "\"left\" | \"right\"",
+          "required": false,
+          "default": "\"right\""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false,
+          "doc": "Fires after the menu opens or closes. Not called for the initial closed state."
+        }
+      ]
+    },
+    {
+      "name": "DropdownItem",
+      "module": "@geniusrabbit/cui",
+      "native": true,
+      "props": [
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "destructive",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "EmptyState",
+      "module": "@geniusrabbit/cui",
+      "doc": "Placeholder for an empty card grid, tab or page. Tables take a string in `emptyState`.",
+      "native": false,
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Button that fixes the emptiness, e.g. \"New source\"."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "EntityForm",
+      "module": "@geniusrabbit/cui",
+      "doc": "Create or edit form: error, sections, buttons. The same component works on a page and in a drawer.",
+      "native": false,
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "doc": "`FormSection` blocks."
+        },
+        {
+          "name": "onSubmit",
+          "type": "(event: FormEvent<HTMLFormElement>) => void",
+          "required": false,
+          "doc": "The browser submit is already prevented. Pass Formik's `handleSubmit` as is."
+        },
+        {
+          "name": "onCancel",
+          "type": "() => void",
+          "required": false,
+          "doc": "Leaves the form. Inside `RightDrawer` the drawer slides out and calls its own `onClose` instead."
+        },
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "required": false,
+          "doc": "Default \"Save changes\". On create pass the action, e.g. \"New source\"."
+        },
+        {
+          "name": "submitting",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "submitDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "doc": "Blocks the submit button, e.g. until something changes."
+        },
+        {
+          "name": "error",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Error of the whole request. Field errors go to the fields."
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "doc": "Locks every field and hides the submit button. Sections can still be expanded."
+        },
+        {
+          "name": "actionsStart",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Left side of the button row: delete, \"reset to defaults\"."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "EntityInlineListField",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "value",
+          "type": "string | string[]",
+          "required": true
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string | string[]) => void",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "options",
+          "type": "EntityMultiSelectOption[]",
+          "required": false,
+          "default": "[]"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "default": "t(\"search\")"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "doc": "Allow selecting multiple values. Defaults to true."
+        },
+        {
+          "name": "maxHeight",
+          "type": "string",
+          "required": false,
+          "default": "\"max-h-64\"",
+          "doc": "Max height of the scrollable list. Defaults to 'max-h-64'."
+        },
+        {
+          "name": "showSelectedCount",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "doc": "Show the count of selected items next to the label."
+        },
+        {
+          "name": "searchable",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "doc": "Show a search input inside the list. Defaults to true."
+        }
+      ]
+    },
+    {
+      "name": "EntityMultiSelectField",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "value",
+          "type": "string | string[]",
+          "required": true
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string | string[]) => void",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "options",
+          "type": "EntityMultiSelectOption[]",
+          "required": false,
+          "default": "[]"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "default": "t(\"searchAndSelect\")"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "allowCreate",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "enableBulkPaste",
+          "type": "boolean",
+          "required": false,
+          "default": "!allowCreate"
+        },
+        {
+          "name": "showChipValue",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "showSelectedCount",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "enableClearAll",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "clearAllTooltip",
+          "type": "string",
+          "required": false,
+          "default": "t(\"clearAll\")"
+        },
+        {
+          "name": "compact",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "doc": "Fixed single-line h-8 control for table toolbars — chips scroll horizontally."
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "\"exclude\"",
+          "required": false,
+          "doc": "Rose border and chips. Used by Include | Exclude when the field is excluding."
+        },
+        {
+          "name": "embedded",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "doc": "Frameless trigger for a composite field shell (see `EntityMultiSelectShell`)."
+        },
+        {
+          "name": "onQueryChange",
+          "type": "(query: string) => void",
+          "required": false,
+          "doc": "Fired whenever the typed search query changes, including resets to `\"\"` (after picking an option, clearing, or bulk-pasting)."
+        },
+        {
+          "name": "onOpen",
+          "type": "() => void",
+          "required": false,
+          "doc": "Fired once each time the listbox opens."
+        },
+        {
+          "name": "onEditingComplete",
+          "type": "(value: string | string[]) => void",
+          "required": false,
+          "doc": "Fired when an edit session ends, with the selection just written. A session ends when an open listbox closes (outside click, Escape, Clear all) or a single-select pick closes it. Chip add/remove on a closed listbox or `hideDropdown` also ends immediately. Multi-select clicks and chip removal while the listbox stays open wait until it closes."
+        },
+        {
+          "name": "hideDropdown",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "doc": "Chip input only — never open the listbox. Use with `allowCreate` for freeform values. Enter and comma still add chips."
+        }
+      ]
+    },
+    {
+      "name": "EntityStatusIndicator",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "status",
+          "type": "\"PENDING\" | \"APPROVED\" | \"REJECTED\" | string",
+          "required": true
+        },
+        {
+          "name": "active",
+          "type": "\"ACTIVE\" | \"PAUSED\" | string",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "private",
+          "type": "\"PUBLIC\" | \"PRIVATE\" | string",
+          "required": false
+        },
+        {
+          "name": "message",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "required": false,
+          "default": "\"md\"",
+          "doc": "Overlay badge scale. `sm` ≈ half of `md` — for compact page headers."
+        }
+      ]
+    },
+    {
+      "name": "EntityTreeMultiSelectField",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "value",
+          "type": "string | string[]",
+          "required": true
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string | string[]) => void",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "default": "t(\"searchAndSelect\")"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "allowCreate",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "enableBulkPaste",
+          "type": "boolean",
+          "required": false,
+          "default": "!allowCreate"
+        },
+        {
+          "name": "showChipValue",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "showSelectedCount",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "enableClearAll",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "clearAllTooltip",
+          "type": "string",
+          "required": false,
+          "default": "t(\"clearAll\")"
+        },
+        {
+          "name": "compact",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "doc": "Fixed single-line h-8 control for table toolbars — chips scroll horizontally."
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "\"exclude\"",
+          "required": false,
+          "doc": "Rose border and chips. Used by Include | Exclude when the field is excluding."
+        },
+        {
+          "name": "embedded",
+          "type": "boolean",
+          "required": false,
+          "doc": "Frameless trigger for a composite field shell (see `EntityMultiSelectShell`)."
+        },
+        {
+          "name": "onQueryChange",
+          "type": "(query: string) => void",
+          "required": false,
+          "doc": "Fired whenever the typed search query changes, including resets to `\"\"` (after picking an option, clearing, or bulk-pasting)."
+        },
+        {
+          "name": "onOpen",
+          "type": "() => void",
+          "required": false,
+          "doc": "Fired once each time the listbox opens."
+        },
+        {
+          "name": "onEditingComplete",
+          "type": "(value: string | string[]) => void",
+          "required": false,
+          "doc": "Fired when an edit session ends, with the selection just written. A session ends when an open listbox closes (outside click, Escape, Clear all) or a single-select pick closes it. Chip add/remove on a closed listbox or `hideDropdown` also ends immediately. Multi-select clicks and chip removal while the listbox stays open wait until it closes."
+        },
+        {
+          "name": "hideDropdown",
+          "type": "boolean",
+          "required": false,
+          "doc": "Chip input only — never open the listbox. Use with `allowCreate` for freeform values. Enter and comma still add chips."
+        },
+        {
+          "name": "options",
+          "type": "EntityMultiSelectTreeOption[]",
+          "required": false,
+          "default": "[]"
+        },
+        {
+          "name": "defaultExpandedDepth",
+          "type": "number",
+          "required": false,
+          "default": "0",
+          "doc": "Depth expanded by default when query is empty. Default: 0 (only roots)."
+        }
+      ]
+    },
+    {
+      "name": "FormFieldsLocked",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "locked",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "FormGrid",
+      "module": "@geniusrabbit/cui",
+      "doc": "Short related fields side by side. One column on phones.",
+      "native": false,
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "columns",
+          "type": "2 | 3",
+          "required": false,
+          "default": "2",
+          "doc": "Columns from the `md` breakpoint."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "FormLayout",
+      "module": "@geniusrabbit/cui",
+      "doc": "Full page for one create or edit form. The form column is capped at `max-w-4xl`.",
+      "native": false,
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "doc": "`EntityForm`, usually in a shared `*-content` component the drawer reuses."
+        },
+        {
+          "name": "heading",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Replaces the title `h1` with any node. For a path use `breadcrumbs`."
+        },
+        {
+          "name": "breadcrumbs",
+          "type": "HeaderCrumb[]",
+          "required": false,
+          "doc": "Path to this page. The last crumb is the page itself; replaces the title."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Same visual size as the title row (e.g. section icon or EntityStatusIndicator)."
+        },
+        {
+          "name": "titleEdit",
+          "type": "GeneralLayoutTitleEdit",
+          "required": false,
+          "doc": "When set, title renders as inline-editable. Omit = static title."
+        },
+        {
+          "name": "actions",
+          "type": "PageAction[]",
+          "required": false
+        },
+        {
+          "name": "trailing",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Right side of the header. Default: `headerTrailing` of `AppLayout`, or the UTC clock and theme switch."
+        }
+      ]
+    },
+    {
+      "name": "FormSection",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "bodyClassName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "defaultCollapsed",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "doc": "Dims the section and blocks all interaction (pointer + keyboard) with its fields via `inert`."
+        },
+        {
+          "name": "disabledMessage",
+          "type": "string",
+          "required": false,
+          "doc": "Short badge shown next to the title while `disabled` (e.g. \"Select ad format first\")."
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false
+        },
+        {
+          "name": "trailing",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Sits on the right of a non-collapsible title row."
+        },
+        {
+          "name": "expandKey",
+          "type": "number",
+          "required": false,
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "name": "GeneralLayout",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "heading",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Replaces the title `h1` with any node. For a path use `breadcrumbs`."
+        },
+        {
+          "name": "breadcrumbs",
+          "type": "HeaderCrumb[]",
+          "required": false,
+          "doc": "Path to this page. The last crumb is the page itself; replaces the title."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Same visual size as the title row (e.g. section icon or EntityStatusIndicator)."
+        },
+        {
+          "name": "titleEdit",
+          "type": "GeneralLayoutTitleEdit",
+          "required": false,
+          "doc": "When set, title renders as inline-editable. Omit = static title."
+        },
+        {
+          "name": "actions",
+          "type": "PageAction[]",
+          "required": false
+        },
+        {
+          "name": "trailing",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Right side of the header. Default: `headerTrailing` of `AppLayout`, or the UTC clock and theme switch."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "HeaderBreadcrumbs",
+      "module": "@geniusrabbit/cui",
+      "doc": "Breadcrumb row for `GeneralLayout` `heading`. The last crumb is the current page.",
+      "native": false,
+      "props": [
+        {
+          "name": "crumbs",
+          "type": "HeaderCrumb[]",
+          "required": true
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "doc": "Accessible name of the `nav`."
+        }
+      ]
+    },
+    {
+      "name": "InlineEdit",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "doc": "Current saved value"
+        },
+        {
+          "name": "onSave",
+          "type": "(value: string) => Promise<void> | void",
+          "required": true,
+          "doc": "Called when the user commits a new value (blur or Enter). May be async."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "doc": "Extra className applied to both the display container and the input"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "Input",
+      "module": "@geniusrabbit/cui",
+      "native": true,
+      "props": [
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "prefix",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "prefixInteractive",
+          "type": "boolean",
+          "required": false,
+          "doc": "Lets the prefix receive clicks. Default prefixes stay inert."
+        },
+        {
+          "name": "prefixInsetClassName",
+          "type": "string",
+          "required": false,
+          "default": "\"pl-9\"",
+          "doc": "Left padding when `prefix` is set. Default `pl-9`."
+        },
+        {
+          "name": "suffix",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "suffixInteractive",
+          "type": "boolean",
+          "required": false,
+          "doc": "Lets the suffix receive clicks. Default suffixes stay inert."
+        },
+        {
+          "name": "suffixInsetClassName",
+          "type": "string",
+          "required": false,
+          "default": "\"pr-9\"",
+          "doc": "Right padding when `suffix` is set. Default `pr-9`."
+        },
+        {
+          "name": "containerClassName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLInputElement>",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "KeyValueList",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "entries",
+          "type": "KeyValueEntry[]",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "Label",
+      "module": "@geniusrabbit/cui",
+      "native": true,
+      "props": [
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "LimitStatCard",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "sub",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "remainingPercent",
+          "type": "number | null",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "Link",
+      "module": "@geniusrabbit/cui",
+      "doc": "Renders `linkComponent` from `CuiProvider`, or a plain `<a>` without one.",
+      "native": true,
+      "props": [
+        {
+          "name": "href",
+          "type": "string | undefined",
+          "required": true
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLAnchorElement>",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "LinkTabs",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "tabs",
+          "type": "LinkTab[]",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ListLayout",
+      "module": "@geniusrabbit/cui",
+      "doc": "Page with one list.",
+      "native": false,
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "doc": "`AdvancedTable` or a card grid. Filters go in the table's `toolbarActions`."
+        },
+        {
+          "name": "heading",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Replaces the title `h1` with any node. For a path use `breadcrumbs`."
+        },
+        {
+          "name": "breadcrumbs",
+          "type": "HeaderCrumb[]",
+          "required": false,
+          "doc": "Path to this page. The last crumb is the page itself; replaces the title."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Same visual size as the title row (e.g. section icon or EntityStatusIndicator)."
+        },
+        {
+          "name": "titleEdit",
+          "type": "GeneralLayoutTitleEdit",
+          "required": false,
+          "doc": "When set, title renders as inline-editable. Omit = static title."
+        },
+        {
+          "name": "actions",
+          "type": "PageAction[]",
+          "required": false
+        },
+        {
+          "name": "trailing",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Right side of the header. Default: `headerTrailing` of `AppLayout`, or the UTC clock and theme switch."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Create button and other primary buttons above the list, aligned right."
+        },
+        {
+          "name": "error",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Load error. Shown as a red callout; keep the table mounted below it."
+        },
+        {
+          "name": "pagination",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "`Pagination` or `CursorPagination` under the list."
+        },
+        {
+          "name": "bare",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "doc": "Skips the page header. For a list inside a tab of another page."
+        }
+      ]
+    },
+    {
+      "name": "Modal",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "titleLeading",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Sits immediately before the title, e.g. a status dot."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg' | 'xl' | '3xl' | 'full'",
+          "required": false,
+          "default": "\"md\""
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "bodyClassName",
+          "type": "string",
+          "required": false,
+          "doc": "Inner body wrapper. Default `overflow-y-auto p-6`. Pass `p-0` + overflow for a custom scroll layout."
+        }
+      ]
+    },
+    {
+      "name": "NotificationItem",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onDismiss",
+          "type": "(id: string) => void",
+          "required": true
+        },
+        {
+          "name": "variant",
+          "type": "\"error\" | \"warning\" | \"info\" | \"primary\" | \"accent\"",
+          "required": false,
+          "default": "\"info\""
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Custom icon node — overrides the default variant icon"
+        },
+        {
+          "name": "image",
+          "type": "string",
+          "required": false,
+          "doc": "URL of an image shown below the text"
+        },
+        {
+          "name": "video",
+          "type": "string",
+          "required": false,
+          "doc": "URL of a video shown below the text"
+        },
+        {
+          "name": "link",
+          "type": "NotificationLink",
+          "required": false,
+          "doc": "Optional CTA link rendered at the bottom"
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "doc": "Show the dismiss ✕ button. Defaults to true"
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "doc": "Auto-dismiss after N ms. 0 = sticky. Falls back to provider default"
+        },
+        {
+          "name": "onMouseEnter",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "onMouseLeave",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "exiting",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "NotificationProvider",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "position",
+          "type": "\"top-left\" | \"top-right\" | \"bottom-left\" | \"bottom-right\"",
+          "required": false,
+          "default": "\"bottom-right\"",
+          "doc": "Corner where the stack appears. Default: `bottom-right`"
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "default": "5000",
+          "doc": "Auto-dismiss delay in ms. 0 = sticky. Default: 5000"
+        },
+        {
+          "name": "zClass",
+          "type": "string",
+          "required": false,
+          "default": "\"z-[200]\"",
+          "doc": "z-index class for the stack container. Default: `z-[200]`"
+        }
+      ]
+    },
+    {
+      "name": "PageActionsMenu",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "actions",
+          "type": "PageAction[]",
+          "required": true
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "Pagination",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "page",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "onPageChange",
+          "type": "(page: number) => void",
+          "required": true
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "required": false,
+          "default": "20"
+        },
+        {
+          "name": "pageSizeOptions",
+          "type": "number[]",
+          "required": false
+        },
+        {
+          "name": "onPageSizeChange",
+          "type": "(pageSize: number) => void",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "doc": "Keeps the bar mounted and blocks page-size and page controls."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ProcessingStatus",
+      "module": "@geniusrabbit/cui",
+      "doc": "Badge for processing status. Returns null when PROCESSED. Animated dots only for in-flight statuses (UNDEFINED / PROGRESS). ERROR / DELETED are terminal — static badge, no dots.",
+      "native": false,
+      "props": [
+        {
+          "name": "status",
+          "type": "\"UNDEFINED\" | \"PROGRESS\" | \"PROCESSED\" | \"ERROR\" | \"DELETED\"",
+          "required": true,
+          "doc": "Renders nothing when PROCESSED."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "RangeSlider",
+      "module": "@geniusrabbit/cui",
+      "native": true,
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "onChange",
+          "type": "(value: number) => void",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false,
+          "default": "0"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "default": "100"
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false,
+          "default": "1"
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "required": false,
+          "doc": "Readout next to the label. Defaults to `{value}%`."
+        }
+      ]
+    },
+    {
+      "name": "RightDrawer",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "width",
+          "type": "\"form\" | \"narrow\"",
+          "required": false,
+          "default": "\"form\"",
+          "doc": "`form` is the create/edit width. `narrow` is a side checklist."
+        }
+      ]
+    },
+    {
+      "name": "RunPauseButton",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "active",
+          "type": "string",
+          "required": true,
+          "doc": "`\"ACTIVE\"` shows Pause, anything else shows Run."
+        },
+        {
+          "name": "danger",
+          "type": "boolean",
+          "required": false,
+          "doc": "Colors the Pause icon red: the item runs but hit a limit."
+        },
+        {
+          "name": "rejected",
+          "type": "boolean",
+          "required": false,
+          "doc": "Colors both icons red: the item is rejected."
+        },
+        {
+          "name": "pending",
+          "type": "boolean",
+          "required": false,
+          "doc": "Colors both icons gray: the item waits for approval."
+        },
+        {
+          "name": "onRun",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "onPause",
+          "type": "() => void",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "SearchBar",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "onSearch",
+          "type": "(value: string) => void",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "default": "\"\""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "debounceMs",
+          "type": "number",
+          "required": false,
+          "default": "300"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "SectionHeader",
+      "module": "@geniusrabbit/cui",
+      "native": true,
+      "props": [
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "Select",
+      "module": "@geniusrabbit/cui",
+      "native": true,
+      "props": [
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "labelInfo",
+          "type": "string",
+          "required": false,
+          "doc": "Hover text for an info icon after the required mark."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "options",
+          "type": "SelectOption[]",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "placeholderDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "doc": "When true (default), the empty placeholder option cannot be re-selected."
+        },
+        {
+          "name": "containerClassName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "SelectionActionsMenu",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "actionsLabel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onCancel",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "actions",
+          "type": "SelectionAction[]",
+          "required": true
+        },
+        {
+          "name": "cancelDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "actionsDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "Sidebar",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "sections",
+          "type": "NavSection[]",
+          "required": true
+        },
+        {
+          "name": "brand",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Logo or product name beside the collapse button. Hidden while collapsed."
+        },
+        {
+          "name": "version",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Build version under the menu. Hidden while collapsed."
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Pinned to the bottom, usually `UserMenu`."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "SidebarProvider",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "SidebarToggle",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "Spinner",
+      "module": "@geniusrabbit/cui",
+      "native": true,
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "default": "\"h-5 w-5\""
+        },
+        {
+          "name": "variant",
+          "type": "'default' | 'brand'",
+          "required": false,
+          "default": "\"default\"",
+          "doc": "`brand` shows `brandSpinner` from `CuiProvider`, when set."
+        }
+      ]
+    },
+    {
+      "name": "StatCard",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string | number | null",
+          "required": false
+        },
+        {
+          "name": "trend",
+          "type": "Trend",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "unavailable",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "unavailableLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "StatGrid",
+      "module": "@geniusrabbit/cui",
+      "doc": "Row of `StatCard`: one, two, then four columns.",
+      "native": false,
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "StatusSignal",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "status",
+          "type": "StatusSignalStatus",
+          "required": true
+        },
+        {
+          "name": "active",
+          "type": "string",
+          "required": false,
+          "doc": "When set, colors follow the EntityStatusIndicator cascade (green only when APPROVED + ACTIVE). Omit for approve-only entities."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "default": "\"md\""
+        },
+        {
+          "name": "pulse",
+          "type": "\"low\" | \"medium\" | \"high\"",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "Switch",
+      "module": "@geniusrabbit/cui",
+      "native": true,
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "TableRefreshButton",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "onRefresh",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "TableRowActions",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "actions",
+          "type": "TableRowAction[]",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Visible controls (Edit and other primary buttons). The overflow menu follows them."
+        },
+        {
+          "name": "menuLabel",
+          "type": "string",
+          "required": false,
+          "doc": "Defaults to `common.actions`."
+        },
+        {
+          "name": "menuRef",
+          "type": "Ref<HTMLDivElement>",
+          "required": false,
+          "doc": "Anchor for a popover that opens from an overflow item, e.g. `ApproveRejectMenu`."
+        }
+      ]
+    },
+    {
+      "name": "TableRowActionsMenu",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "actions",
+          "type": "TableRowAction[]",
+          "required": true
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "Tabs",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "tabs",
+          "type": "Tab[]",
+          "required": true
+        },
+        {
+          "name": "defaultTab",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "activeTab",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onTabChange",
+          "type": "(tabId: string) => void",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "contentClassName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "'underline' | 'pills'",
+          "required": false,
+          "default": "\"underline\""
+        }
+      ]
+    },
+    {
+      "name": "Tag",
+      "module": "@geniusrabbit/cui",
+      "native": true,
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "variant",
+          "type": "\"solid\" | \"ghost\"",
+          "required": false,
+          "default": "\"solid\""
+        }
+      ]
+    },
+    {
+      "name": "Textarea",
+      "module": "@geniusrabbit/cui",
+      "native": true,
+      "props": [
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "containerClassName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ThemeToggle",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ToggleGroup",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "options",
+          "type": "ToggleGroupOption<T>[]",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "T",
+          "required": true
+        },
+        {
+          "name": "onChange",
+          "type": "(value: T) => void",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "required": false,
+          "default": "\"sm\""
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "ToggleGroupMulti",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "options",
+          "type": "ToggleGroupOption<T>[]",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "T[]",
+          "required": true
+        },
+        {
+          "name": "onChange",
+          "type": "(value: T[]) => void",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "required": false,
+          "default": "\"sm\""
+        },
+        {
+          "name": "minSelected",
+          "type": "number",
+          "required": false,
+          "default": "1",
+          "doc": "Minimum number of selected options — defaults to 1."
+        },
+        {
+          "name": "border",
+          "type": "ChromeBorder",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "Tooltip",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "content",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "ReactElement",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "UserMenu",
+      "module": "@geniusrabbit/cui",
+      "doc": "User block for `sidebarFooter` of `AppLayout`. Shrinks to the avatar with a collapsed menu.",
+      "native": false,
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "actions",
+          "type": "PageAction[]",
+          "required": true,
+          "doc": "Menu rows: settings, account switch, sign out."
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "required": false,
+          "doc": "Account or role under the name."
+        },
+        {
+          "name": "avatarUrl",
+          "type": "string | null",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "UtcClock",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": []
+    },
+    {
+      "name": "WindowFileDropProvider",
+      "module": "@geniusrabbit/cui",
+      "native": false,
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "AdvancedTableAction",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onClick",
+          "type": "(row: T) => void",
+          "required": true
+        },
+        {
+          "name": "variant",
+          "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "showLabel",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "AdvancedTableBulkAction",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"",
+          "required": false
+        },
+        {
+          "name": "isAvailable",
+          "type": "(rows: T[]) => boolean",
+          "required": false,
+          "doc": "Hides the action while it applies to none of the selected rows. Default: always shown."
+        },
+        {
+          "name": "onClick",
+          "type": "(rows: T[]) => void | Promise<void>",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "AdvancedTableColumn",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "header",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "accessor",
+          "type": "keyof T",
+          "required": false
+        },
+        {
+          "name": "render",
+          "type": "(row: T) => ReactNode",
+          "required": false
+        },
+        {
+          "name": "actions",
+          "type": "AdvancedTableAction<T>[]",
+          "required": false
+        },
+        {
+          "name": "align",
+          "type": "\"left\" | \"center\" | \"right\"",
+          "required": false
+        },
+        {
+          "name": "headerClassName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "cellClassName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "sortable",
+          "type": "boolean",
+          "required": false,
+          "doc": "Enables server-side sort UI when `sorting` prop is passed to AdvancedTable."
+        },
+        {
+          "name": "truncate",
+          "type": "boolean",
+          "required": false,
+          "doc": "Ellipsis overflow for text cells (`max-w-xs truncate` on `<td>`). For compound cells (flex + controls), also put `min-w-0 truncate` on the text node."
+        },
+        {
+          "name": "sticky",
+          "type": "\"left\" | \"right\"",
+          "required": false,
+          "doc": "Freeze column on horizontal scroll. Prefer leading `left` / trailing `right` pins. The freeze edge always gets a 1px rule (right of the last left pin, left of the first right pin) painted on the sticky cell so it stays with the column."
+        },
+        {
+          "name": "divider",
+          "type": "\"before\" | \"after\" | \"both\"",
+          "required": false,
+          "doc": "Vertical rule on this leaf column edge (section separators). Freeze-edge rules come from `sticky`."
+        }
+      ]
+    },
+    {
+      "name": "AdvancedTableColumnGroup",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "header",
+          "type": "string",
+          "required": true,
+          "doc": "Label in the spanning header cell. Empty string = blank span."
+        },
+        {
+          "name": "columnIds",
+          "type": "string[]",
+          "required": true,
+          "doc": "Contiguous leaf column ids from `columns` (table order)."
+        },
+        {
+          "name": "divider",
+          "type": "\"before\" | \"after\" | \"both\"",
+          "required": false,
+          "doc": "Vertical rule on the group edge; mirrored onto body cells of edge columns."
+        },
+        {
+          "name": "headerClassName",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "AdvancedTableSelectionConfig",
+      "props": [
+        {
+          "name": "groups",
+          "type": "AdvancedTableSelectionGroup<T>[]",
+          "required": false
+        },
+        {
+          "name": "bulkActions",
+          "type": "AdvancedTableBulkAction<T>[]",
+          "required": false
+        },
+        {
+          "name": "selectVariant",
+          "type": "\"ghost\" | \"default\" | \"outline\"",
+          "required": false,
+          "doc": "Split-checkbox control styling. `ghost` — no border/bg, hover fill only (typical in table headers)."
+        },
+        {
+          "name": "isRowSelectable",
+          "type": "(row: T) => boolean",
+          "required": false,
+          "doc": "When set, rows that return false get an empty checkbox cell and stay out of select-all, All / None, groups, and the bulk-action set."
+        },
+        {
+          "name": "selectNested",
+          "type": "boolean",
+          "required": false,
+          "doc": "Tree tables (`getSubRows`): also put checkboxes on visible child rows. Ids are the `parent/child` paths; collapsing a branch drops its checks. Default false: top-level rows only."
+        }
+      ]
+    },
+    {
+      "name": "AdvancedTableSelectionGroup",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "match",
+          "type": "(row: T) => boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "AdvancedTableSortingConfig",
+      "props": [
+        {
+          "name": "sort",
+          "type": "AdvancedTableSortState",
+          "required": true
+        },
+        {
+          "name": "onSortChange",
+          "type": "(sort: AdvancedTableSortState) => void",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "AdvancedTableSortState",
+      "props": [
+        {
+          "name": "columnId",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "direction",
+          "type": "\"desc\" | \"asc\"",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "ApproveRejectMenuLabels",
+      "props": [
+        {
+          "name": "triggerAria",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "commentLabel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "commentPlaceholder",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "submit",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "ChartSeries",
+      "props": [
+        {
+          "name": "key",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ConfirmDialogOptions",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "confirmLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "\"danger\" | \"primary\"",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "CuiContextValue",
+      "props": [
+        {
+          "name": "linkComponent",
+          "type": "ElementType",
+          "required": true,
+          "doc": "Component rendered for every internal link. Receives `href` and anchor props."
+        },
+        {
+          "name": "pathname",
+          "type": "string",
+          "required": true,
+          "doc": "Current path without the query string. Marks active menu items and tabs."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": true,
+          "doc": "BCP 47 tag used for month and weekday names."
+        },
+        {
+          "name": "messages",
+          "type": "CuiMessages",
+          "required": true
+        },
+        {
+          "name": "brandSpinner",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Replaces the round spinner in empty loading tables."
+        }
+      ]
+    },
+    {
+      "name": "DateRangePreset",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "getRange",
+          "type": "() => DateRangePresetRange",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "DateRangePresetLabels",
+      "props": [
+        {
+          "name": "today",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "yesterday",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "thisWeek",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "thisMonth",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lastMonth",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "last30Days",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "last90Days",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "thisYear",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lastYear",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "DateRangeValue",
+      "props": [
+        {
+          "name": "start",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "EntityMultiSelectOption",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "aliases",
+          "type": "string[]",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "GeneralLayoutTitleEdit",
+      "props": [
+        {
+          "name": "onCommit",
+          "type": "(next: string) => void | Promise<void>",
+          "required": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "HeaderCrumb",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "LinkTab",
+      "props": [
+        {
+          "name": "href",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "exact",
+          "type": "boolean",
+          "required": false,
+          "doc": "Match only the exact pathname. Default matches href and href/…"
+        }
+      ]
+    },
+    {
+      "name": "NavItem",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "icon",
+          "type": "NavigationIconName | ReactNode",
+          "required": false,
+          "doc": "Name from `navigationIcons`, or any node (sized `h-4 w-4`)."
+        },
+        {
+          "name": "children",
+          "type": "NavItem[]",
+          "required": false,
+          "doc": "One nested level."
+        }
+      ]
+    },
+    {
+      "name": "NavSection",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "items",
+          "type": "NavItem[]",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "NotificationData",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "variant",
+          "type": "\"error\" | \"warning\" | \"info\" | \"primary\" | \"accent\"",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Custom icon node — overrides the default variant icon"
+        },
+        {
+          "name": "image",
+          "type": "string",
+          "required": false,
+          "doc": "URL of an image shown below the text"
+        },
+        {
+          "name": "video",
+          "type": "string",
+          "required": false,
+          "doc": "URL of a video shown below the text"
+        },
+        {
+          "name": "link",
+          "type": "NotificationLink",
+          "required": false,
+          "doc": "Optional CTA link rendered at the bottom"
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "required": false,
+          "doc": "Show the dismiss ✕ button. Defaults to true"
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "doc": "Auto-dismiss after N ms. 0 = sticky. Falls back to provider default"
+        }
+      ]
+    },
+    {
+      "name": "NotificationLink",
+      "props": [
+        {
+          "name": "href",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "PageAction",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "destructive",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "shortcut",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "separated",
+          "type": "boolean",
+          "required": false,
+          "doc": "Draws a full-width rule above this item."
+        }
+      ]
+    },
+    {
+      "name": "ResolvedEntityStatusDot",
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"gray\" | \"red\" | \"amber\" | \"green\"",
+          "required": true
+        },
+        {
+          "name": "pulse",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "key",
+          "type": "\"PENDING\" | \"REJECTED\" | \"ACTIVE\" | \"PAUSED\" | \"UNKNOWN\"",
+          "required": true,
+          "doc": "i18n key under `status.*` (Pending / Rejected / Active / Paused)."
+        }
+      ]
+    },
+    {
+      "name": "SelectionAction",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "destructive",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "SelectOption",
+      "props": [
+        {
+          "name": "value",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "doc": "Shown but not selectable."
+        }
+      ]
+    },
+    {
+      "name": "Tab",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "content",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "TableRowAction",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "doc": "Soft navigation. Opens a drawer intercept the same way as an Edit `Link`."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "destructive",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

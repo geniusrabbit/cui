@@ -1,0 +1,423 @@
+/*
+ * Tokens, dark theme and animations of cui.
+ * Import after Tailwind:  @import "tailwindcss"; @import "@geniusrabbit/cui/theme.css";
+ * Without Tailwind in the project import the compiled "@geniusrabbit/cui/styles.css" instead.
+ */
+@source "./";
+
+@custom-variant dark (&:where(.dark, .dark *));
+/* Tailwind reapplies the built-in hover variant after @custom-variant, so this name stays. */
+@custom-variant dropdown-open ([data-dropdown-open] &);
+@source inline("dropdown-open:bg-slate-800 dark:dropdown-open:bg-accent-hover dropdown-open:bg-slate-50 dark:dropdown-open:bg-surface-hover dropdown-open:text-slate-900 dropdown-open:bg-slate-100 dark:dropdown-open:text-foreground dropdown-open:bg-amber-600 dropdown-open:bg-red-700 dark:dropdown-open:bg-red-500 dropdown-open:text-slate-800 dropdown-open:bg-black/50");
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-bg: var(--muted-bg);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --font-sans: var(--font-geist-sans, ui-sans-serif, system-ui, sans-serif);
+  --font-mono: var(--font-geist-mono, ui-monospace, monospace);
+}
+
+/* ───────────────────────────────────────────
+   CSS Variables — Light theme
+─────────────────────────────────────────── */
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --primary: #0f172a;
+  --primary-hover: #1e293b;
+  --primary-foreground: #ffffff;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-foreground: #ffffff;
+  --muted: #64748b;
+  --muted-bg: #f1f5f9;
+  --destructive: #ef4444;
+  --success: #22c55e;
+  --warning: #f59e0b;
+}
+
+/* ───────────────────────────────────────────
+   CSS Variables — Dark theme (Binance-inspired)
+─────────────────────────────────────────── */
+:root.dark {
+  --background: #181a20;
+  --foreground: #eaecef;
+  --surface: #1e2329;
+  --surface-hover: #2b3139;
+  --border: #2b3139;
+  --border-strong: #474d57;
+  --primary: #fcd535;
+  --primary-hover: #f0b90b;
+  --primary-foreground: #181a20;
+  --accent: #fcd535;
+  --accent-hover: #f0b90b;
+  --accent-foreground: #181a20;
+  --muted: #848e9c;
+  --muted-bg: #181a20;
+  --destructive: #f6465d;
+  --success: #0ecb81;
+  --warning: #fcd535;
+
+  --color-slate-950: #181a20;
+  --color-slate-900: #1e2329;
+  --color-slate-800: #2b3139;
+  --color-slate-700: #474d57;
+  --color-slate-600: #5e6673;
+  --color-slate-500: #848e9c;
+  --color-slate-400: #848e9c;
+  --color-slate-300: #b7bdc6;
+  --color-slate-200: #474d57;
+  --color-slate-100: #eaecef;
+  --color-slate-50: #2b3139;
+
+  --color-emerald-400: #0ecb81;
+  --color-emerald-500: #0ecb81;
+  --color-emerald-600: #0ecb81;
+  --color-red-400: #f6465d;
+  --color-red-500: #f6465d;
+  --color-red-600: #f6465d;
+  --color-amber-400: #fcd535;
+  --color-amber-500: #fcd535;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --background: #181a20;
+    --foreground: #eaecef;
+    --surface: #1e2329;
+    --surface-hover: #2b3139;
+    --border: #2b3139;
+    --border-strong: #474d57;
+    --primary: #fcd535;
+  --primary-hover: #f0b90b;
+  --primary-foreground: #181a20;
+  --accent: #fcd535;
+    --accent-hover: #f0b90b;
+    --accent-foreground: #181a20;
+    --muted: #848e9c;
+    --muted-bg: #181a20;
+    --destructive: #f6465d;
+    --success: #0ecb81;
+    --warning: #fcd535;
+
+    --color-slate-950: #181a20;
+    --color-slate-900: #1e2329;
+    --color-slate-800: #2b3139;
+    --color-slate-700: #474d57;
+    --color-slate-600: #5e6673;
+    --color-slate-500: #848e9c;
+    --color-slate-400: #848e9c;
+    --color-slate-300: #b7bdc6;
+    --color-slate-200: #474d57;
+    --color-slate-100: #eaecef;
+    --color-slate-50: #2b3139;
+
+    --color-emerald-400: #0ecb81;
+    --color-emerald-500: #0ecb81;
+    --color-emerald-600: #0ecb81;
+    --color-red-400: #f6465d;
+    --color-red-500: #f6465d;
+    --color-red-600: #f6465d;
+    --color-amber-400: #fcd535;
+    --color-amber-500: #fcd535;
+  }
+}
+
+/* Page defaults. `--font-geist-sans` / `--font-geist-mono` come from next/font or @fontsource. */
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans, ui-sans-serif, system-ui, sans-serif);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes table-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+/* StatusSignal — ping once every 3s (medium frequency) */
+@keyframes ping-medium {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  25% {
+    transform: scale(2);
+    opacity: 0;
+  }
+  33.3%,
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* StatusSignal — ping once every 10s (low frequency) */
+@keyframes ping-low {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  7.5% {
+    transform: scale(2);
+    opacity: 0;
+  }
+  10%,
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* ProcessingStatus — animated dots: dot1 → dot2 → dot3 appear, then all disappear together */
+@keyframes proc-dot-1 {
+  0% {
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes proc-dot-2 {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0;
+  }
+  26% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes proc-dot-3 {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0;
+  }
+  51% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Wrapper for HTML without classes, e.g. rendered Markdown. */
+.markdown-content {
+  @apply text-sm leading-relaxed text-slate-700 dark:text-slate-300;
+}
+
+.markdown-content > :first-child {
+  @apply mt-0;
+}
+
+.markdown-content > :last-child {
+  @apply mb-0;
+}
+
+.markdown-content h1 {
+  @apply mt-8 mb-3 text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100;
+}
+
+.markdown-content h2 {
+  @apply mt-8 mb-2 text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100;
+}
+
+.markdown-content h3,
+.markdown-content h4 {
+  @apply mt-6 mb-2 text-sm font-semibold text-slate-900 dark:text-slate-100;
+}
+
+.markdown-content p {
+  @apply my-3;
+}
+
+.markdown-content ul {
+  @apply my-3 list-disc space-y-1 pl-5;
+}
+
+.markdown-content ol {
+  @apply my-3 list-decimal space-y-1 pl-5;
+}
+
+.markdown-content li {
+  @apply my-0.5;
+}
+
+.markdown-content li > ul,
+.markdown-content li > ol {
+  @apply my-1;
+}
+
+.markdown-content strong {
+  @apply font-semibold text-slate-900 dark:text-slate-100;
+}
+
+.markdown-content em {
+  @apply italic;
+}
+
+.markdown-content a {
+  @apply text-accent underline decoration-accent/40 underline-offset-2 hover:text-accent-hover;
+}
+
+.markdown-content hr {
+  @apply my-6 border-0 border-t border-slate-200 dark:border-border;
+}
+
+.markdown-content blockquote {
+  @apply my-3 border-l-2 border-slate-200 pl-4 text-slate-600 italic dark:border-border dark:text-muted;
+}
+
+.markdown-content code {
+  @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.8125rem] dark:bg-slate-800;
+}
+
+.markdown-content pre:not(.shiki) {
+  @apply my-3 overflow-x-auto rounded-lg bg-slate-100 p-3 font-mono text-[0.8125rem] dark:bg-slate-800;
+}
+
+.markdown-content pre.shiki {
+  @apply my-3 overflow-x-auto rounded-lg p-3 font-mono text-[0.8125rem];
+}
+
+.markdown-content .shiki,
+.markdown-content .shiki span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+  font-style: var(--shiki-light-font-style);
+  font-weight: var(--shiki-light-font-weight);
+  text-decoration: var(--shiki-light-text-decoration);
+}
+
+html.dark .markdown-content .shiki,
+html.dark .markdown-content .shiki span {
+  color: var(--shiki-dark);
+  background-color: var(--shiki-dark-bg);
+  font-style: var(--shiki-dark-font-style);
+  font-weight: var(--shiki-dark-font-weight);
+  text-decoration: var(--shiki-dark-text-decoration);
+}
+
+.markdown-content pre code {
+  @apply bg-transparent p-0;
+}
+
+.markdown-content table {
+  @apply my-3 w-full border-collapse text-left;
+}
+
+.markdown-content th {
+  @apply border-b border-slate-200 px-3 py-2 font-medium text-slate-900 dark:border-border dark:text-slate-100;
+}
+
+.markdown-content td {
+  @apply border-b border-slate-200 px-3 py-2 align-top dark:border-border;
+}
+
+.markdown-content .footnotes {
+  @apply mt-10 border-t border-slate-200 pt-4 text-xs text-slate-500 dark:border-border dark:text-muted;
+}
+
+.markdown-content .footnotes ol {
+  @apply my-0 list-decimal space-y-1 pl-5;
+}
+
+.markdown-content sup {
+  @apply text-[0.7rem];
+}
+
+/* Stuck table header. Scrolling cells stay under pinned columns on both edges. */
+thead[data-stuck] th {
+  position: relative;
+  z-index: 30;
+  background-color: var(--color-slate-100);
+}
+thead[data-stuck] th.sticky {
+  position: sticky;
+  z-index: 32;
+}
+.dark thead[data-stuck] th {
+  background-color: var(--color-slate-800);
+}
+
+/* `unpinColumnsBelowLg`: left pins scroll away below lg. The header row still sticks. */
+@media (width < 64rem) {
+  .unpin-columns-below-lg :is(th, td).sticky,
+  .unpin-columns-below-lg thead[data-stuck] th.sticky {
+    position: static;
+    left: auto;
+    right: auto;
+    z-index: auto;
+    box-shadow: none;
+  }
+  .unpin-columns-below-lg :is(th, td).sticky::after {
+    display: none;
+  }
+  .unpin-columns-below-lg thead[data-stuck] th {
+    position: static;
+    left: auto;
+    right: auto;
+  }
+}
+
+/* Chart grid. Light lines stay quiet on a white card; dark keeps the old slate. */
+.recharts-cartesian-grid-horizontal line {
+  stroke: #e2e8f0;
+}
+.dark .recharts-cartesian-grid-horizontal line {
+  stroke: #1e293b;
+}
