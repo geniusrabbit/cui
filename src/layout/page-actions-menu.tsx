@@ -52,7 +52,7 @@ export function PageActionItems({ actions }: { actions: PageAction[] }) {
                     : 'text-ink-700 hover:bg-surface-hover dark:text-foreground',
                 )}
               >
-                {action.icon ? <span className="h-4 w-4">{action.icon}</span> : null}
+                {action.icon ? <span className="flex h-4 w-4 shrink-0">{action.icon}</span> : null}
                 {label}
               </Link>
             </Fragment>

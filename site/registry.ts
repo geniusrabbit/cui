@@ -90,11 +90,12 @@ export const layouts: LayoutDoc[] = [
     description:
       "AppLayout holds the menu, the scrolling content column and the overlay slot. Mount it once above the routes.",
     demo: "/demo/dashboard",
-    files: ["demo-app.tsx", "router-link.tsx"],
+    files: ["demo-app.tsx", "demo-user-menu.tsx", "router-link.tsx"],
     rules: [
       "The menu comes in as data. Filter it by permissions before passing it in.",
       "Every page renders its own GeneralLayout header, directly or through a layout below.",
       "Drawers go to the modal slot, not inside a page.",
+      "UserMenu sits in sidebarFooter: current account, other accounts, settings, sign out.",
     ],
     api: ["AppLayout", "CuiProvider", "UserMenu", "GeneralLayout"],
   },

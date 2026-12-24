@@ -19,6 +19,8 @@ export type DropdownProps = {
   className?: string;
   border?: ChromeBorder;
   disabled?: boolean;
+  /** Makes the menu as wide as the trigger, but not narrower than 192px. For full-width triggers. */
+  matchWidth?: boolean;
   /** Fires after the menu opens or closes. Not called for the initial closed state. */
   onOpenChange?: (open: boolean) => void;
 };
@@ -56,6 +58,7 @@ const GAP = 4;
 const VIEWPORT_PAD = 8;
 /** Matches `min-w-40` until the panel has been measured. */
 const FALLBACK_WIDTH = 160;
+const MATCHED_MIN_WIDTH = 192;
 
 export function Dropdown({
   trigger,
@@ -64,10 +67,14 @@ export function Dropdown({
   className,
   border,
   disabled = false,
+  matchWidth = false,
   onOpenChange,
 }: DropdownProps) {
   const [open, setOpen] = useState(false);
-  const [position, setPosition] = useState({ top: 0, left: 0 });
+  const [position, setPosition] = useState<{ top: number; left: number; width?: number }>({
+    top: 0,
+    left: 0,
+  });
   const anchorRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const onOpenChangeRef = useRef(onOpenChange);
@@ -78,7 +85,8 @@ export function Dropdown({
     if (!anchorRef.current) return;
     const rect = anchorRef.current.getBoundingClientRect();
     const panel = panelRef.current;
-    const width = panel?.offsetWidth || FALLBACK_WIDTH;
+    const matchedWidth = matchWidth ? Math.max(rect.width, MATCHED_MIN_WIDTH) : undefined;
+    const width = matchedWidth ?? (panel?.offsetWidth || FALLBACK_WIDTH);
     const height = panel?.offsetHeight ?? 0;
     let top = rect.bottom + GAP;
     if (height > 0 && top + height > window.innerHeight - VIEWPORT_PAD) {
@@ -89,15 +97,20 @@ export function Dropdown({
     if (left + width > window.innerWidth - VIEWPORT_PAD) {
       left = Math.max(VIEWPORT_PAD, window.innerWidth - width - VIEWPORT_PAD);
     }
-    setPosition({ top, left });
-  }, [align]);
+    setPosition({ top, left, width: matchedWidth });
+  }, [align, matchWidth]);
 
   useLayoutEffect(() => {
     if (!open) return;
     updatePosition();
     window.addEventListener("scroll", updatePosition, true);
     window.addEventListener("resize", updatePosition);
+    // Rows can load after opening; a menu above the trigger must grow upwards.
+    const observer =
+      typeof ResizeObserver === "undefined" ? null : new ResizeObserver(updatePosition);
+    if (panelRef.current) observer?.observe(panelRef.current);
     return () => {
+      observer?.disconnect();
       window.removeEventListener("scroll", updatePosition, true);
       window.removeEventListener("resize", updatePosition);
     };
@@ -149,7 +162,7 @@ export function Dropdown({
           <div
             ref={panelRef}
             role="menu"
-            style={{ top: position.top, left: position.left }}
+            style={position}
             className={cn(
               "fixed z-[400] flex min-w-40 flex-col gap-1",
               dropdownPanelClassName,

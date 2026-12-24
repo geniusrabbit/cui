@@ -1,10 +1,10 @@
 import {
   AppLayout,
   CuiProvider,
-  UserMenu,
   type NavSection,
 } from "@geniusrabbit/cui";
 import { Navigate, Route, Routes, useLocation, useParams } from "react-router";
+import { DemoUserMenu } from "./demo-user-menu";
 import { DashboardPage } from "./pages/dashboard-page";
 import { SettingsPage } from "./pages/settings-page";
 import { SourceDetailPage } from "./pages/source-detail-page";
@@ -43,13 +43,7 @@ export function DemoApp() {
         sections={sections}
         brand={<span className="text-sm font-semibold text-foreground">Traffic Desk</span>}
         version="demo"
-        sidebarFooter={
-          <UserMenu
-            name="Alex Morgan"
-            subtitle="Manager"
-            actions={[{ id: "settings", label: "Settings", href: "/demo/settings" }]}
-          />
-        }
+        sidebarFooter={<DemoUserMenu />}
         modal={
           background ? (
             <Routes>

@@ -32,7 +32,7 @@ export { HeaderBreadcrumbs, type HeaderBreadcrumbsProps, type HeaderCrumb } from
 export { PageActionsMenu, type PageAction, type PageActionsMenuProps } from "./layout/page-actions-menu";
 export { SidebarToggle, type SidebarToggleProps } from "./layout/sidebar-toggle";
 export { ThemeToggle, type ThemeToggleProps } from "./layout/theme-toggle";
-export { UserMenu, type UserMenuProps } from "./layout/user-menu";
+export { UserMenu, type UserMenuAccount, type UserMenuProps } from "./layout/user-menu";
 export { UtcClock } from "./layout/utc-clock";
 export * from "./layout/sidebar";
 
