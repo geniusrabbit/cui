@@ -1184,6 +1184,13 @@
           "default": "false"
         },
         {
+          "name": "matchWidth",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "doc": "Makes the menu as wide as the trigger, but not narrower than 192px. For full-width triggers."
+        },
+        {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
           "required": false,
@@ -3394,12 +3401,6 @@
           "required": true
         },
         {
-          "name": "actions",
-          "type": "PageAction[]",
-          "required": true,
-          "doc": "Menu rows: settings, account switch, sign out."
-        },
-        {
           "name": "subtitle",
           "type": "string",
           "required": false,
@@ -3409,6 +3410,38 @@
           "name": "avatarUrl",
           "type": "string | null",
           "required": false
+        },
+        {
+          "name": "accounts",
+          "type": "UserMenuAccount[]",
+          "required": false,
+          "default": "[]",
+          "doc": "Other accounts of the user, without the current one."
+        },
+        {
+          "name": "onAccountSelect",
+          "type": "(id: string) => void",
+          "required": false,
+          "doc": "Switches to one of `accounts`."
+        },
+        {
+          "name": "actions",
+          "type": "PageAction[]",
+          "required": false,
+          "default": "[]",
+          "doc": "Rows between the accounts and \"Sign out\": settings, install. Give each an icon."
+        },
+        {
+          "name": "onSignOut",
+          "type": "() => void",
+          "required": false,
+          "doc": "Adds the \"Sign out\" row."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false,
+          "doc": "Fires after the menu opens or closes. Load `accounts` here if they are not known yet."
         }
       ]
     },
@@ -4271,6 +4304,26 @@
         {
           "name": "disabled",
           "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "UserMenuAccount",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "avatarUrl",
+          "type": "string | null",
           "required": false
         }
       ]

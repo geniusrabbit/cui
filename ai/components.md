@@ -315,6 +315,7 @@ One entity or a settings area split into tabs with their own URLs.
 | `className` | `string` |  |  |
 | `border` | `ChromeBorder` |  |  |
 | `disabled` | `boolean` | `false` |  |
+| `matchWidth` | `boolean` | `false` | Makes the menu as wide as the trigger, but not narrower than 192px. For full-width triggers. |
 | `onOpenChange` | `(open: boolean) => void` |  | Fires after the menu opens or closes. Not called for the initial closed state. |
 
 ## DropdownItem
@@ -955,9 +956,13 @@ User block for `sidebarFooter` of `AppLayout`. Shrinks to the avatar with a coll
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `name`* | `string` |  |  |
-| `actions`* | `PageAction[]` |  | Menu rows: settings, account switch, sign out. |
 | `subtitle` | `string` |  | Account or role under the name. |
 | `avatarUrl` | `string \| null` |  |  |
+| `accounts` | `UserMenuAccount[]` | `[]` | Other accounts of the user, without the current one. |
+| `onAccountSelect` | `(id: string) => void` |  | Switches to one of `accounts`. |
+| `actions` | `PageAction[]` | `[]` | Rows between the accounts and "Sign out": settings, install. Give each an icon. |
+| `onSignOut` | `() => void` |  | Adds the "Sign out" row. |
+| `onOpenChange` | `(open: boolean) => void` |  | Fires after the menu opens or closes. Load `accounts` here if they are not known yet. |
 
 ## UtcClock
 
@@ -1189,6 +1194,12 @@ User block for `sidebarFooter` of `AppLayout`. Shrinks to the avatar with a coll
 - `icon?: ReactNode`
 - `destructive?: boolean`
 - `disabled?: boolean`
+
+## UserMenuAccount
+
+- `id: string`
+- `name: string`
+- `avatarUrl?: string | null`
 
 # Icons
 

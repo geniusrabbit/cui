@@ -43,3 +43,21 @@ All layouts share the header of `GeneralLayout`:
 
 `sections` of `AppLayout` is plain data: groups of links, at most one nested level. Remove items without
 permission before passing it in. Group by area of work, not by database table.
+
+The bottom of the menu, `sidebarFooter`, is a `UserMenu`. It opens at the width of the block and always has the
+same order: current account, other accounts, `actions` with icons, "Sign out".
+
+```tsx
+<UserMenu
+  name={user.email}
+  subtitle={account.title}
+  avatarUrl={account.avatarUrl}
+  accounts={otherAccounts}
+  onAccountSelect={switchAccount}
+  actions={[{ id: "settings", label: "Settings", icon: <SettingsIcon />, href: "/settings" }]}
+  onSignOut={signOut}
+/>
+```
+
+- `accounts` does not include the current one. An empty list hides the section.
+- If the list needs a request, load it in `onOpenChange`.

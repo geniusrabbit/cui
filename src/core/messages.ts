@@ -100,6 +100,9 @@ export const en = {
     resizeMenu: "Resize menu",
     expandSection: "Expand {section}",
     collapseSection: "Collapse {section}",
+    currentAccount: "Current account",
+    switchAccount: "Switch to {name}",
+    signOut: "Sign out",
   },
   status: {
     APPROVED: "Approved",
@@ -229,6 +232,9 @@ export const ru: CuiMessages = {
     resizeMenu: "Изменить ширину меню",
     expandSection: "Развернуть {section}",
     collapseSection: "Свернуть {section}",
+    currentAccount: "Текущий аккаунт",
+    switchAccount: "Переключиться на {name}",
+    signOut: "Выйти",
   },
   status: {
     APPROVED: "Одобрено",

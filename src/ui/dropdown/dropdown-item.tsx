@@ -23,7 +23,7 @@ export function DropdownItem({ icon, destructive, children, className, ...props 
       )}
       {...props}
     >
-      {icon && <span className="h-4 w-4">{icon}</span>}
+      {icon && <span className="flex h-4 w-4 shrink-0">{icon}</span>}
       {children}
     </button>
   );

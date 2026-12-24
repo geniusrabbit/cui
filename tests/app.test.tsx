@@ -1,10 +1,11 @@
 import { screen } from "@testing-library/react";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import {
   AppLayout,
   DetailLayout,
   EMPTY_VALUE_PLACEHOLDER,
   StatCard,
+  UserMenu,
   useConfirm,
 } from "@geniusrabbit/cui";
 import { useState } from "react";
@@ -54,4 +55,38 @@ test("useConfirm resolves with the answer", async () => {
   await user.click(screen.getByRole("button", { name: /answer/ }));
   await user.click(screen.getByRole("button", { name: "Yes" }));
   expect(await screen.findByText("answer: true")).toBeInTheDocument();
+});
+
+test("the user menu switches accounts and signs out", async () => {
+  const onAccountSelect = vi.fn();
+  const onSignOut = vi.fn();
+  const { user } = renderCui(
+    <AppLayout
+      sections={[]}
+      sidebarFooter={
+        <UserMenu
+          name="alex@example.com"
+          subtitle="Traffic Desk"
+          accounts={[{ id: "2", name: "Northwind Media" }]}
+          onAccountSelect={onAccountSelect}
+          actions={[{ id: "settings", label: "Settings", href: "/settings" }]}
+          onSignOut={onSignOut}
+        />
+      }
+    >
+      content
+    </AppLayout>,
+  );
+  const trigger = screen.getByRole("button", { name: "alex@example.com" });
+
+  await user.click(trigger);
+  expect(screen.getByLabelText("Current account")).toHaveTextContent("Traffic Desk");
+  expect(screen.getByRole("link", { name: "Settings" })).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Switch to Northwind Media" }));
+  expect(onAccountSelect).toHaveBeenCalledWith("2");
+  expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+
+  await user.click(trigger);
+  await user.click(screen.getByRole("button", { name: "Sign out" }));
+  expect(onSignOut).toHaveBeenCalledOnce();
 });
