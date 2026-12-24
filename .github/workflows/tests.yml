@@ -13,7 +13,8 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # GitHub-hosted runners do not start on this account; the organization has its own.
+    runs-on: ${{ vars.CUI_RUNNER || 'geniusrabbit-hel1' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
