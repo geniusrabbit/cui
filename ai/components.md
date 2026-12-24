@@ -4,6 +4,17 @@ Generated from the source by `make api`. Do not edit by hand.
 
 Required props are marked `*`. "+ native" means the component also takes the attributes of its HTML element.
 
+## AccountPicker
+
+Choice of one account. A search field appears from eight accounts.
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `accounts`* | `AccountPickerOption[]` |  |  |
+| `value`* | `string \| null` |  |  |
+| `onChange`* | `(id: string) => void` |  |  |
+| `label`* | `string` |  | Question above the list. |
+
 ## AdvancedTable
 
 | Prop | Type | Default | Notes |
@@ -68,6 +79,55 @@ Application shell: menu, scrolling content column and overlay slot. Mount once, 
 | `anchorRef` | `RefObject<HTMLElement \| null>` |  | Position the panel against this element. With `hideTrigger`, the icon button is omitted. |
 | `hideTrigger` | `boolean` | `false` |  |
 | `onClose` | `() => void` |  | Fired when the panel closes (outside click, Escape, or a successful submit). |
+
+## AuthForm
+
+Short form for `AuthLayout`: one column and one full-width button.
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `children`* | `ReactNode` |  | Fields. Set `autoComplete` on each, password managers rely on it. |
+| `onSubmit`* | `(event: FormEvent<HTMLFormElement>) => void` |  | The browser submit is already prevented. Runs only when `required` and `type` checks pass. |
+| `submitLabel`* | `string` |  |  |
+| `submitting` | `boolean` | `false` |  |
+| `submitDisabled` | `boolean` | `false` | Blocks the button, e.g. until a captcha is solved. |
+| `error` | `ReactNode` |  | Error of the whole request, e.g. a wrong password. Field errors go to the fields. |
+| `notice` | `ReactNode` |  | Why the user is here, e.g. an expired session. Hidden while there is an error. |
+| `extra` | `ReactNode` |  | Small link above the button, e.g. "Forgot password?". |
+
+## AuthLayout
+
+Pages without a session: sign-in, registration, password reset, access for an application.
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `title`* | `string` |  | Heading above the card. |
+| `children`* | `ReactNode` |  | Card content: `AuthForm`, `ConnectAppForm` or `AuthMessage`. |
+| `description` | `ReactNode` |  |  |
+| `brand` | `ReactNode` |  | Logo with the product name. |
+| `promo` | `AuthPromo` |  | What the product does, in a left column from the `lg` width. Without it the card is centered. |
+| `footer` | `ReactNode` |  | Line under the card: a link to registration or back to sign-in. |
+
+## AuthMessage
+
+Replaces the form in `AuthLayout` once there is nothing left to fill in: a sent letter, an expired link.
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `title`* | `string` |  |  |
+| `variant` | `"success" \| "warning" \| "error"` | `"success"` |  |
+| `description` | `ReactNode` |  |  |
+| `action` | `ReactNode` |  |  |
+
+## Avatar
+
+Round picture of a user or an account. The name must stand next to it: the picture is decorative.
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `name`* | `string` |  | Its first letter replaces a missing or broken picture. |
+| `url` | `string \| null` |  |  |
+| `className` | `string` | `"h-8 w-8"` | Size. Default `h-8 w-8`. |
 
 ## Badge
 
@@ -170,6 +230,25 @@ Pairs of `ChartCard` or `Card` from the `lg` breakpoint.
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `children`* | `ReactNode` |  |  |
+
+## ConnectAppForm
+
+Access of an external application (MCP client, OAuth) to one account. Goes into `AuthLayout`.
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `app`* | `{ name: string; logoUrl?: string \| null }` |  | Who asks for access. The name comes from the application itself, so it proves nothing. |
+| `redirectUri`* | `string` |  | Where the access goes. Its host is always shown: this is what the user can check. |
+| `user`* | `{ name: string; avatarUrl?: string \| null }` |  | Signed-in user. |
+| `accounts`* | `AccountPickerOption[]` |  |  |
+| `accountId`* | `string \| null` |  |  |
+| `onAccountChange`* | `(id: string) => void` |  |  |
+| `onAllow`* | `() => void` |  |  |
+| `onDeny`* | `() => void` |  |  |
+| `onUserChange` | `() => void` |  | Signs out and returns to the same request. |
+| `permissions` | `string[]` | `[]` | What the application will be able to do, in plain words rather than scope names. |
+| `submitting` | `boolean` | `false` |  |
+| `error` | `ReactNode` |  |  |
 
 ## CopyInput
 
@@ -834,6 +913,21 @@ Row of `StatCard`: one, two, then four columns.
 | `children`* | `ReactNode` |  |  |
 | `className` | `string` |  |  |
 
+## StatusPage
+
+Not found, server error or maintenance. Fills the window on its own; inside `AppLayout` it keeps the menu. Renders without `CuiProvider` too, for static files of a web server.
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `kind`* | `StatusPageKind` |  | Picks the built-in text. |
+| `brand` | `ReactNode` |  | Logo with the product name. Not shown inside `AppLayout`. |
+| `title` | `string` |  |  |
+| `description` | `ReactNode` |  |  |
+| `homeHref` | `string` |  | "Go to the main page" link. Leave it out when that page is down too. |
+| `onRetry` | `() => void` |  | "Try again" button: `reset` of a Next.js `error.tsx` or a page reload. |
+| `actions` | `ReactNode` |  | Extra links, e.g. a status page or support. |
+| `details` | `ReactNode` |  | Request ID or time of the error. The user sends it to support. |
+
 ## StatusSignal
 
 | Prop | Type | Default | Notes |
@@ -974,6 +1068,14 @@ User block for `sidebarFooter` of `AppLayout`. Shrinks to the avatar with a coll
 
 # Types
 
+## AccountPickerOption
+
+- `id: string`
+- `name: string`
+- `description?: string` Second line: role, ID or the reason why the account is disabled.
+- `avatarUrl?: string | null`
+- `disabled?: boolean`
+
 ## AdvancedTableAction
 
 - `id: string`
@@ -1047,6 +1149,12 @@ User block for `sidebarFooter` of `AppLayout`. Shrinks to the avatar with a coll
 - `commentLabel: string`
 - `commentPlaceholder: string`
 - `submit: string`
+
+## AuthPromo
+
+- `title: string`
+- `description?: ReactNode`
+- `points?: { title: string; description?: ReactNode; icon?: ReactNode }[]`
 
 ## ChartSeries
 

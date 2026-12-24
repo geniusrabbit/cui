@@ -15,10 +15,12 @@ import { getDemoSource, layouts } from "../registry";
 export function LayoutPage() {
   const { id } = useParams();
   const [width, setWidth] = useState<"desktop" | "phone">("desktop");
+  const [demo, setDemo] = useState<string | null>(null);
   const layout = layouts.find((item) => item.id === id);
   if (!layout) return <Navigate to={`/layouts/${layouts[0].id}`} replace />;
   const Icon = navigationIcons[layout.icon as NavigationIconName];
-  const demoUrl = `#${layout.demo}`;
+  const states = typeof layout.demo === "string" ? [{ label: "", path: layout.demo }] : layout.demo;
+  const demoUrl = `#${states.find((state) => state.path === demo)?.path ?? states[0].path}`;
 
   return (
     <GeneralLayout title={layout.title} icon={<Icon />}>
@@ -27,6 +29,13 @@ export function LayoutPage() {
 
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
+            {states.length > 1 ? (
+              <ToggleGroup
+                value={demoUrl.slice(1)}
+                onChange={setDemo}
+                options={states.map((state) => ({ value: state.path, label: state.label }))}
+              />
+            ) : null}
             <ToggleGroup
               value={width}
               onChange={setWidth}
@@ -40,7 +49,7 @@ export function LayoutPage() {
             </Button>
           </div>
           <iframe
-            key={layout.demo}
+            key={demoUrl}
             title={`${layout.title} demo`}
             src={demoUrl}
             className="mx-auto block h-[44rem] rounded-lg border border-border bg-background"

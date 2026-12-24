@@ -1,6 +1,35 @@
 {
   "components": [
     {
+      "name": "AccountPicker",
+      "module": "@geniusrabbit/cui",
+      "doc": "Choice of one account. A search field appears from eight accounts.",
+      "native": false,
+      "props": [
+        {
+          "name": "accounts",
+          "type": "AccountPickerOption[]",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "required": true
+        },
+        {
+          "name": "onChange",
+          "type": "(id: string) => void",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "doc": "Question above the list."
+        }
+      ]
+    },
+    {
       "name": "AdvancedTable",
       "module": "@geniusrabbit/cui",
       "native": false,
@@ -297,6 +326,160 @@
           "type": "() => void",
           "required": false,
           "doc": "Fired when the panel closes (outside click, Escape, or a successful submit)."
+        }
+      ]
+    },
+    {
+      "name": "AuthForm",
+      "module": "@geniusrabbit/cui",
+      "doc": "Short form for `AuthLayout`: one column and one full-width button.",
+      "native": false,
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "doc": "Fields. Set `autoComplete` on each, password managers rely on it."
+        },
+        {
+          "name": "onSubmit",
+          "type": "(event: FormEvent<HTMLFormElement>) => void",
+          "required": true,
+          "doc": "The browser submit is already prevented. Runs only when `required` and `type` checks pass."
+        },
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "submitting",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "submitDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "doc": "Blocks the button, e.g. until a captcha is solved."
+        },
+        {
+          "name": "error",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Error of the whole request, e.g. a wrong password. Field errors go to the fields."
+        },
+        {
+          "name": "notice",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Why the user is here, e.g. an expired session. Hidden while there is an error."
+        },
+        {
+          "name": "extra",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Small link above the button, e.g. \"Forgot password?\"."
+        }
+      ]
+    },
+    {
+      "name": "AuthLayout",
+      "module": "@geniusrabbit/cui",
+      "doc": "Pages without a session: sign-in, registration, password reset, access for an application.",
+      "native": false,
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "doc": "Heading above the card."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "doc": "Card content: `AuthForm`, `ConnectAppForm` or `AuthMessage`."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "brand",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Logo with the product name."
+        },
+        {
+          "name": "promo",
+          "type": "AuthPromo",
+          "required": false,
+          "doc": "What the product does, in a left column from the `lg` width. Without it the card is centered."
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Line under the card: a link to registration or back to sign-in."
+        }
+      ]
+    },
+    {
+      "name": "AuthMessage",
+      "module": "@geniusrabbit/cui",
+      "doc": "Replaces the form in `AuthLayout` once there is nothing left to fill in: a sent letter, an expired link.",
+      "native": false,
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "variant",
+          "type": "\"success\" | \"warning\" | \"error\"",
+          "required": false,
+          "default": "\"success\""
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "Avatar",
+      "module": "@geniusrabbit/cui",
+      "doc": "Round picture of a user or an account. The name must stand next to it: the picture is decorative.",
+      "native": false,
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "doc": "Its first letter replaces a missing or broken picture."
+        },
+        {
+          "name": "url",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "default": "\"h-8 w-8\"",
+          "doc": "Size. Default `h-8 w-8`."
         }
       ]
     },
@@ -627,6 +810,81 @@
           "name": "children",
           "type": "ReactNode",
           "required": true
+        }
+      ]
+    },
+    {
+      "name": "ConnectAppForm",
+      "module": "@geniusrabbit/cui",
+      "doc": "Access of an external application (MCP client, OAuth) to one account. Goes into `AuthLayout`.",
+      "native": false,
+      "props": [
+        {
+          "name": "app",
+          "type": "{ name: string; logoUrl?: string | null }",
+          "required": true,
+          "doc": "Who asks for access. The name comes from the application itself, so it proves nothing."
+        },
+        {
+          "name": "redirectUri",
+          "type": "string",
+          "required": true,
+          "doc": "Where the access goes. Its host is always shown: this is what the user can check."
+        },
+        {
+          "name": "user",
+          "type": "{ name: string; avatarUrl?: string | null }",
+          "required": true,
+          "doc": "Signed-in user."
+        },
+        {
+          "name": "accounts",
+          "type": "AccountPickerOption[]",
+          "required": true
+        },
+        {
+          "name": "accountId",
+          "type": "string | null",
+          "required": true
+        },
+        {
+          "name": "onAccountChange",
+          "type": "(id: string) => void",
+          "required": true
+        },
+        {
+          "name": "onAllow",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "onDeny",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "onUserChange",
+          "type": "() => void",
+          "required": false,
+          "doc": "Signs out and returns to the same request."
+        },
+        {
+          "name": "permissions",
+          "type": "string[]",
+          "required": false,
+          "default": "[]",
+          "doc": "What the application will be able to do, in plain words rather than scope names."
+        },
+        {
+          "name": "submitting",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "error",
+          "type": "ReactNode",
+          "required": false
         }
       ]
     },
@@ -3047,6 +3305,60 @@
       ]
     },
     {
+      "name": "StatusPage",
+      "module": "@geniusrabbit/cui",
+      "doc": "Not found, server error or maintenance. Fills the window on its own; inside `AppLayout` it keeps the menu. Renders without `CuiProvider` too, for static files of a web server.",
+      "native": false,
+      "props": [
+        {
+          "name": "kind",
+          "type": "StatusPageKind",
+          "required": true,
+          "doc": "Picks the built-in text."
+        },
+        {
+          "name": "brand",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Logo with the product name. Not shown inside `AppLayout`."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "homeHref",
+          "type": "string",
+          "required": false,
+          "doc": "\"Go to the main page\" link. Leave it out when that page is down too."
+        },
+        {
+          "name": "onRetry",
+          "type": "() => void",
+          "required": false,
+          "doc": "\"Try again\" button: `reset` of a Next.js `error.tsx` or a page reload."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Extra links, e.g. a status page or support."
+        },
+        {
+          "name": "details",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Request ID or time of the error. The user sends it to support."
+        }
+      ]
+    },
+    {
       "name": "StatusSignal",
       "module": "@geniusrabbit/cui",
       "native": false,
@@ -3466,6 +3778,37 @@
   ],
   "types": [
     {
+      "name": "AccountPickerOption",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "doc": "Second line: role, ID or the reason why the account is disabled."
+        },
+        {
+          "name": "avatarUrl",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    {
       "name": "AdvancedTableAction",
       "props": [
         {
@@ -3753,6 +4096,26 @@
           "name": "submit",
           "type": "string",
           "required": true
+        }
+      ]
+    },
+    {
+      "name": "AuthPromo",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "points",
+          "type": "{ title: string; description?: ReactNode; icon?: ReactNode }[]",
+          "required": false
         }
       ]
     },

@@ -171,6 +171,7 @@ theme import, or after `styles.css`. The [Colors and type](#/components/colors) 
 | `--chart-1` to `--chart-6` | Chart series in order |
 | `--chart-axis`, `--chart-grid`, `--chart-tooltip`, `--chart-tooltip-border`, `--chart-tooltip-foreground` | The rest of a chart |
 | `--card-shadow`, `--popover-shadow`, `--dialog-shadow`, `--menu-shadow` | Shadows |
+| `--auth-background`, `--auth-glow-start`, `--auth-glow-end` | Backdrop of the sign-in pages |
 | `--overlay`, `--floating`, `--floating-hover`, `--floating-foreground` | Backdrop of dialogs, scroll-to-top button |
 
 - Write the dark theme as `:root.dark`. A plain `.dark` is weaker than the selector of cui and has no effect.

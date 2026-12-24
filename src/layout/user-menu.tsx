@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { useTranslations } from "../core/i18n";
 import { cn } from "../lib/cn";
+import { Avatar } from "../ui/avatar";
 import { Dropdown, DropdownItem, withDropdownOpenHover } from "../ui/dropdown";
 import { CheckIcon, LogOutIcon } from "../ui/icons";
 import { PageActionItems, type PageAction } from "./page-actions-menu";
@@ -30,31 +30,6 @@ export type UserMenuProps = {
   /** Fires after the menu opens or closes. Load `accounts` here if they are not known yet. */
   onOpenChange?: (open: boolean) => void;
 };
-
-function Avatar({ name, url, size }: { name: string; url?: string | null; size: string }) {
-  const [failedUrl, setFailedUrl] = useState<string | null>(null);
-  if (url && url !== failedUrl) {
-    return (
-      <img
-        src={url}
-        alt=""
-        className={cn("shrink-0 rounded-full object-cover", size)}
-        onError={() => setFailedUrl(url)}
-      />
-    );
-  }
-  return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        "flex shrink-0 items-center justify-center rounded-full bg-border text-xs font-semibold text-ink-700 dark:bg-border-strong dark:text-foreground",
-        size,
-      )}
-    >
-      {name.trim().charAt(0).toUpperCase() || "?"}
-    </span>
-  );
-}
 
 /** User block for `sidebarFooter` of `AppLayout`. Shrinks to the avatar with a collapsed menu. */
 export function UserMenu({
@@ -89,7 +64,7 @@ export function UserMenu({
             !compact && "w-full",
           )}
         >
-          <Avatar name={name} url={avatarUrl} size="h-8 w-8" />
+          <Avatar name={name} url={avatarUrl} className="h-8 w-8" />
           {compact ? null : (
             <span className="min-w-0 text-left">
               <span className="block truncate text-xs font-medium leading-none text-foreground">
@@ -113,7 +88,7 @@ export function UserMenu({
           aria-label={t("currentAccount")}
           onClick={(event) => event.stopPropagation()}
         >
-          <Avatar name={name} url={avatarUrl} size="h-6 w-6" />
+          <Avatar name={name} url={avatarUrl} className="h-6 w-6" />
           <div className="min-w-0 flex-1">
             <p className="truncate text-xs font-medium text-foreground">{name}</p>
             {subtitle ? <p className="truncate text-xs text-muted">{subtitle}</p> : null}
@@ -129,7 +104,7 @@ export function UserMenu({
                 aria-label={t("switchAccount", { name: account.name })}
                 onClick={() => onAccountSelect?.(account.id)}
               >
-                <Avatar name={account.name} url={account.avatarUrl} size="h-6 w-6" />
+                <Avatar name={account.name} url={account.avatarUrl} className="h-6 w-6" />
                 <span className="min-w-0 flex-1 truncate text-left">{account.name}</span>
               </DropdownItem>
             ))}
