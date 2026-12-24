@@ -53,7 +53,7 @@ function AppLayoutInner({
   modal,
 }: AppLayoutProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
-  const context = useMemo(() => ({ headerTrailing }), [headerTrailing]);
+  const context = useMemo(() => ({ headerTrailing, insideApp: true }), [headerTrailing]);
 
   return (
     <AppLayoutContext.Provider value={context}>

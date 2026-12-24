@@ -78,6 +78,7 @@ export function Select({
       <div className="relative">
         <select
           id={selectId}
+          required={required}
           aria-invalid={!!error}
           aria-describedby={error ? `${selectId}-error` : hint ? `${selectId}-hint` : undefined}
           className={cn(

@@ -13,6 +13,7 @@ Read before writing code:
 | Table page: filters, pages, bulk actions | `lists.md` |
 | Create or edit form, drawer | `forms.md` |
 | Figures and charts | `dashboards.md` |
+| Sign-in, connecting an application, 404, 50x, maintenance | `auth.md` |
 | Text, color, icons, spacing | `style.md` |
 | Exact props of a component | `components.md` |
 
@@ -27,7 +28,7 @@ Read before writing code:
 
 - Page chrome comes from a layout component. A page never draws its own header, menu or scroll area.
 - Tables are `AdvancedTable`. Never write `<table>`.
-- Forms are `EntityForm` with `FormSection`. Never write `<form>` or a row of buttons.
+- Forms are `EntityForm` with `FormSection`; only pages without a session use `AuthForm`. Never write `<form>` or a row of buttons.
 - Deletion asks through `useConfirm`. Results of actions go to `useNotification`. Load errors go to `Callout`.
 - Import from `@geniusrabbit/cui`, and `ChartCard` from `@geniusrabbit/cui/charts`. No deep imports.
 - Keep data loading in the page or in the `*-content` component. Tables and forms take props only.

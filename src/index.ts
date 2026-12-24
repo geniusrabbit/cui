@@ -35,9 +35,15 @@ export { ThemeToggle, type ThemeToggleProps } from "./layout/theme-toggle";
 export { UserMenu, type UserMenuAccount, type UserMenuProps } from "./layout/user-menu";
 export { UtcClock } from "./layout/utc-clock";
 export * from "./layout/sidebar";
+export { AuthLayout, type AuthLayoutProps, type AuthPromo } from "./layout/auth-layout";
+export { AuthForm, type AuthFormProps } from "./layout/auth-form";
+export { AuthMessage, type AuthMessageProps } from "./layout/auth-message";
+export { ConnectAppForm, type ConnectAppFormProps } from "./layout/connect-app-form";
+export { StatusPage, type StatusPageKind, type StatusPageProps } from "./layout/status-page";
 
 // Forms
 export { EntityForm, FormGrid, type EntityFormProps, type FormGridProps } from "./forms/entity-form";
+export { AccountPicker, type AccountPickerOption, type AccountPickerProps } from "./forms/account-picker";
 export { DatePicker, type DatePickerProps } from "./forms/date-picker";
 export { DateRangePicker, type DateRangePickerProps } from "./forms/date-range-picker";
 export { DateSortToggle, type DateSortToggleProps, type ListDateSort } from "./forms/date-sort-toggle";
@@ -68,6 +74,7 @@ export {
 // UI
 export * from "./ui/advanced-table";
 export * from "./ui/approve-reject-menu";
+export { Avatar, type AvatarProps } from "./ui/avatar";
 export * from "./ui/badge";
 export * from "./ui/button";
 export * from "./ui/callout";

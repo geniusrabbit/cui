@@ -9,6 +9,9 @@ One layout per page, picked by what the user does there.
 | watches how things go | `DashboardLayout` | [Dashboard](#/layouts/dashboard) |
 | works with one item in several aspects | `DetailLayout` with tabs | [Detail](#/layouts/detail) |
 | changes settings of the account | `FormLayout`; `DetailLayout` with tabs from the third group on | |
+| signs in, registers, resets a password | `AuthLayout` | [Sign-in](#/layouts/auth) |
+| gives an MCP client access to an account | `AuthLayout` with `ConnectAppForm` | [Connect](#/layouts/connect) |
+| gets a 404, a 50x or maintenance | `StatusPage` | [Errors](#/layouts/status) |
 | something none of these cover | `GeneralLayout` with free content | |
 
 ## How they nest

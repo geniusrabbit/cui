@@ -49,8 +49,8 @@ export type LayoutDoc = {
   title: string;
   icon: string;
   description: string;
-  /** Route inside the demo application. */
-  demo: string;
+  /** Route inside the demo application, or several states of the page to switch between. */
+  demo: string | { label: string; path: string }[];
   /** Files of `demo/pages` in reading order. */
   files: string[];
   rules: string[];
@@ -79,6 +79,7 @@ export const guides: Guide[] = [
   { id: "lists", title: "Lists", icon: "filter", file: "lists.md" },
   { id: "forms", title: "Forms", icon: "approval", file: "forms.md" },
   { id: "dashboards", title: "Dashboards", icon: "chart", file: "dashboards.md" },
+  { id: "auth", title: "Sign-in and errors", icon: "users", file: "auth.md" },
   { id: "style", title: "Style", icon: "categories", file: "style.md" },
 ];
 
@@ -173,6 +174,66 @@ export const layouts: LayoutDoc[] = [
       "A list inside a tab uses ListLayout with bare.",
     ],
     api: ["DetailLayout", "LinkTabs", "PageActionsMenu", "EntityStatusIndicator"],
+  },
+  {
+    id: "auth",
+    title: "Sign-in",
+    icon: "users",
+    description:
+      "AuthLayout with a short AuthForm: sign-in, registration, password reset. After the last step AuthMessage replaces the form.",
+    demo: [
+      { label: "Sign in", path: "/demo/auth/sign-in" },
+      { label: "Registration", path: "/demo/auth/sign-up" },
+      { label: "Forgot password", path: "/demo/auth/forgot-password" },
+      { label: "New password", path: "/demo/auth/new-password" },
+    ],
+    files: ["auth-pages.tsx"],
+    rules: [
+      "One column, one button. The link to the neighbour page is in the footer.",
+      "Every field has autoComplete, or password managers do not work.",
+      "Password reset answers the same for a known and an unknown email.",
+    ],
+    api: ["AuthLayout", "AuthForm", "AuthMessage"],
+  },
+  {
+    id: "connect",
+    title: "Connect an application",
+    icon: "oauth-clients",
+    description:
+      "Access for an MCP client or another OAuth application. Without a session the user signs in on the same page, then picks an account.",
+    demo: [
+      { label: "Signed out", path: "/demo/connect" },
+      { label: "Signed in", path: "/demo/connect/signed-in" },
+      { label: "Expired", path: "/demo/connect/expired" },
+    ],
+    files: ["connect-page.tsx", "auth-pages.tsx"],
+    rules: [
+      "The host that gets access is always visible. The name of the application can be faked.",
+      "Nothing is allowed without a click, even with one account.",
+      "Signing in keeps the same request. The user never starts over.",
+    ],
+    api: ["ConnectAppForm", "AccountPicker", "AuthLayout", "AuthMessage"],
+  },
+  {
+    id: "status",
+    title: "Errors and maintenance",
+    icon: "services",
+    description:
+      "StatusPage for 404, 500, 502, 503, 504 and maintenance, with built-in text. Inside AppLayout it keeps the menu.",
+    demo: [
+      { label: "404", path: "/demo/status/404" },
+      { label: "404 in the panel", path: "/demo/missing" },
+      { label: "500", path: "/demo/status/500" },
+      { label: "503", path: "/demo/status/503" },
+      { label: "Maintenance", path: "/demo/status/maintenance" },
+    ],
+    files: ["status-pages.tsx"],
+    rules: [
+      "Give a way out: the main page for 404, a retry for 50x.",
+      "Show the request ID in details, never the text of the exception.",
+      "502, 503 and 504 come when the application is down. The web server needs static copies of them.",
+    ],
+    api: ["StatusPage"],
   },
 ];
 

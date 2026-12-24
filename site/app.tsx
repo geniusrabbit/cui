@@ -8,6 +8,7 @@ import {
 import { useEffect, useState } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router";
 import { DemoApp } from "./demo/demo-app";
+import { DemoPublic } from "./demo/demo-public";
 import { RouterLink } from "./demo/router-link";
 import { ComponentsPage } from "./pages/components-page";
 import { GuidePage } from "./pages/guide-page";
@@ -82,5 +83,6 @@ export function App() {
 
   if (!menuReady) return null;
 
+  if (/^\/demo\/(auth|connect|status)(\/|$)/.test(pathname)) return <DemoPublic />;
   return pathname.startsWith("/demo") ? <DemoApp /> : <Docs />;
 }

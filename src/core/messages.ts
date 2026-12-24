@@ -104,6 +104,43 @@ export const en = {
     switchAccount: "Switch to {name}",
     signOut: "Sign out",
   },
+  connect: {
+    redirect: "Access goes to {target}",
+    chooseAccount: "Which account to connect?",
+    permissions: "The application will be able to",
+    allow: "Allow",
+    deny: "Deny",
+    signedInAs: "Signed in as {name}",
+    changeUser: "Use another login",
+  },
+  statusPage: {
+    home: "Go to the main page",
+    retry: "Try again",
+    404: {
+      title: "Page not found",
+      description: "The link may be old, or the page was moved or deleted.",
+    },
+    500: {
+      title: "Something went wrong",
+      description: "The error is on our side. Try again in a minute.",
+    },
+    502: {
+      title: "The server does not respond",
+      description: "It is probably restarting. Try again in a minute.",
+    },
+    503: {
+      title: "The service is temporarily unavailable",
+      description: "There are too many requests right now. Try again in a minute.",
+    },
+    504: {
+      title: "The server took too long to answer",
+      description: "Try again. If it happens often, contact support.",
+    },
+    maintenance: {
+      title: "Maintenance in progress",
+      description: "We are updating the service. It will be back soon.",
+    },
+  },
   status: {
     APPROVED: "Approved",
     PENDING: "Pending",
@@ -235,6 +272,43 @@ export const ru: CuiMessages = {
     currentAccount: "Текущий аккаунт",
     switchAccount: "Переключиться на {name}",
     signOut: "Выйти",
+  },
+  connect: {
+    redirect: "Доступ получит {target}",
+    chooseAccount: "Какой аккаунт подключить?",
+    permissions: "Приложение сможет",
+    allow: "Разрешить",
+    deny: "Отклонить",
+    signedInAs: "Вы вошли как {name}",
+    changeUser: "Сменить пользователя",
+  },
+  statusPage: {
+    home: "На главную",
+    retry: "Попробовать снова",
+    404: {
+      title: "Страница не найдена",
+      description: "Ссылка устарела, либо страницу перенесли или удалили.",
+    },
+    500: {
+      title: "Что-то пошло не так",
+      description: "Ошибка на нашей стороне. Попробуйте снова через минуту.",
+    },
+    502: {
+      title: "Сервер не отвечает",
+      description: "Скорее всего, он перезапускается. Попробуйте снова через минуту.",
+    },
+    503: {
+      title: "Сервис временно недоступен",
+      description: "Сейчас слишком много запросов. Попробуйте снова через минуту.",
+    },
+    504: {
+      title: "Сервер отвечает слишком долго",
+      description: "Попробуйте снова. Если это повторяется, напишите в поддержку.",
+    },
+    maintenance: {
+      title: "Идут технические работы",
+      description: "Мы обновляем сервис. Скоро он снова заработает.",
+    },
   },
   status: {
     APPROVED: "Одобрено",

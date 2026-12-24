@@ -15,6 +15,7 @@ import {
   SourceEditPage,
 } from "./pages/source-form-pages";
 import { SourceListPage } from "./pages/source-list-page";
+import { PanelNotFoundPage } from "./pages/status-pages";
 import { RouterLink, type DrawerState } from "./router-link";
 
 const sections: NavSection[] = [
@@ -62,7 +63,7 @@ export function DemoApp() {
           <Route path="demo/sources/:id/statistics" element={<SourceDetailPage tab="statistics" />} />
           <Route path="demo/settings" element={<SettingsPage />} />
           <Route path="demo/drawer/:id" element={<OpenInDrawer />} />
-          <Route path="*" element={<Navigate to="/demo/dashboard" replace />} />
+          <Route path="*" element={<PanelNotFoundPage />} />
         </Routes>
       </AppLayout>
     </CuiProvider>
